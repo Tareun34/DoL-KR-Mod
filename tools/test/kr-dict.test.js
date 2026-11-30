@@ -30,3 +30,9 @@ test('getChastityKr leaves empty and unknown values untouched', () => {
   assert.equal(KR.getChastityKr(undefined), undefined);
   assert.equal(KR.getChastityKr('odd thing'), 'odd thing');
 });
+
+test('getPenisDescKr translates every word of a named-NPC strap-on description', () => {
+  const KR = loadKR();
+  assert.equal(KR.getPenisDescKr('large dark red strap-on cock'), '큰 진한 빨간색 페니스 밴드');
+  assert.equal(KR.getPenisDescKr('light blue strap-on dildo'), '연한 파란색 딜도 페니스 밴드');
+});

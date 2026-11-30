@@ -1471,7 +1471,18 @@ window.KR.getPenisDescKr = function(desc) {
         "white": "흰색",
         "yellow": "노란색",
         "tan": "황갈색",
-        "brown": "갈색"
+        "brown": "갈색",
+        "grey": "회색",
+        "orange": "주황색",
+        "violet": "보라색",
+        /* 이름 있는 NPC의 페니스 밴드("large dark red strap-on cock")와 선물용 생성기가 쓰는 색 수식어 */
+        "dark": "진한",
+        "light": "연한",
+        "soft": "연한",
+        "pale": "옅은",
+        "deep": "짙은",
+        "bright": "밝은",
+        "custom": "맞춤"
     };
 
     if (dict[desc]) return dict[desc];
