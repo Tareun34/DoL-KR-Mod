@@ -1118,7 +1118,7 @@
 			날아간다.
 			<br>
 			<<if $exposed gte 2 and !hasSexStat("exhibitionism", 4)>>
-				<<insufficientStat "exhibitionism" "to fly exposed towards the town or farmlands">>
+				<<insufficientStat "exhibitionism" "노출된 채 마을이나 농지로 날아가기엔">>
 				<br>
 			<<else>>
 				<<farmicon>><<link [[농경지 (<<print getTimeString(_hoursPassed, _minutesPassed)>>)|Bird Tower Farmlands]]>><<set $fatigueMod to _fatigueMod>><<set $flightTime to _flightTime>><<bird_pass _flightTime>><<unset $birdPerch>><<endevent>><</link>><<flight_text>><<print _fatigueText>><<if $exposed gte 2>><<exhibitionist4>><</if>>

@@ -66,6 +66,7 @@
 - `<<beasttype>>`이 병합 때 `getBeastTypeKr` 호출을 잃어 "wolfgirl" 등 종류 키를 그대로 찍음(검은 늑대 이름 분기 포함). 옛 소스와 위젯별 `window.KR.` 호출 수를 대조해 같은 유형을 점검: `combatperson`의 이름 분기(`gatPersonNameDictKR`)와 `init.twee` 디버그 메시지 2곳도 복원. beast·ejaculation 파일의 감소분은 문장을 `<<beasttype _n>>`·`<<= …>>` 꼴로 다시 쓴 것이라 문제 없음.
 - 이름 있는 NPC 페니스 밴드 설명 "large dark red strap-on cock"을 `getPenisDescKr`가 단어별로 옮기다 "dark"가 사전에 없어 "큰 dark 빨간색 페니스 밴드"로 찍힘. 색 수식어(dark/light/soft/pale/deep/bright)와 grey/orange/violet/custom 추가. 테스트 보강.
 - 전투 대사 앞 서술 `<<He>> speaks.` 50줄·`<<He>> shouts.` 1줄(speech.twee)이 병합 때 옛 `<<He>>【이가】 말한다/외친다.`를 잃고 영어로 남음(병합 전 소스 비교로 확인) → 복원. 영문 0.5.13.8 신규 묶음(`$speechVaginaFlaunt`)의 `<<He>> coos.`는 같은 파일 관례대로 "달콤하게 속삭인다". 그 밖에 loc-school/fame 508("Good girl")·special-sydney/main 4799("Your girlfriend, huh?") 번역 누락 2줄 보충. 다른 파일에서 `<<he>>` 뒤 영어가 남은 자리는 전부 `/* */` 주석 안이라 게임에 안 보임.
+- `<<insufficientStat "스탯" "영어 구절">>`의 둘째 인자가 영어로 남은 12곳("You are not exhibitionist enough to fully expose yourself here"가 "to fully expose yourself here 노출증이 부족합니다."로 찍힘) → 기존 관례("…기엔")로 번역. 에이버리 호텔 5곳(여기서 알몸이 되기엔·상의를 벗고 들어가기엔·그런 제안을 받아들이기엔), 새 섬 날기, 동굴 술집, 온천, 카일라·휘트니(더 나아가기엔), 사창가 돼지 쇼, 거리 사진 촬영(허락하기엔).
 
 ## 묶음
 
