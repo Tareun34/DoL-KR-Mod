@@ -239,7 +239,7 @@
 			<</if>>
 		<<case "penis">>
 			<<set _leftOptions to "penis">>
-			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')"><<selectNpcWithPartInPosition "penis" "leftarm">><<set $lefttarget to $index>>당신의 왼손은 <<if $NPCList[$index]?.chastity.penis.includes("chastity")>>희롱하듯 자극하며<<else>>쥔 채<</if>> <<personselect $index>><<combatpersons>>의 <<= window.KR.getPenisDescKr($NPCList[$index].penisdesc)>>【을를】<<if $NPCList[$index].chastity.penis.includes("chastity")>> <<his>> $NPCList[$index].chastity.penis 너머로<</if>> 만지고 있다.</span>
+			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')"><<selectNpcWithPartInPosition "penis" "leftarm">><<set $lefttarget to $index>>당신의 왼손은 <<if $NPCList[$index]?.chastity.penis.includes("chastity")>>희롱하듯 자극하며<<else>>쥔 채<</if>> <<personselect $index>><<combatpersons>>의 <<= window.KR.getPenisDescKr($NPCList[$index].penisdesc)>>【을를】<<if $NPCList[$index].chastity.penis.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$index].chastity.penis)>> 너머로<</if>> 만지고 있다.</span>
 		<<case "grappled">>
 			<<if $orgasmdown gte 1>>
 				<<set _leftOptions to "bothBound">>
@@ -272,7 +272,7 @@
 			<</if>>
 		<<case "othervagina">>
 			<<set _leftOptions to "pussy">>
-			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')"><<selectNpcWithPartInPosition "vagina" "leftarm">><<set $lefttarget to $index>>당신의 왼손은 <<if $NPCList[$index].chastity.vagina.includes("chastity")>>애태우듯<<else>>쓰다듬듯<</if>> <<personselect $index>><<combatpersons>>의 보지<<if $NPCList[$index].chastity.vagina.includes("chastity")>>【을를】 <<his>> $NPCList[$index].chastity.vagina 너머로<</if>> 만지고 있다.</span>
+			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')"><<selectNpcWithPartInPosition "vagina" "leftarm">><<set $lefttarget to $index>>당신의 왼손은 <<if $NPCList[$index].chastity.vagina.includes("chastity")>>애태우듯<<else>>쓰다듬듯<</if>> <<personselect $index>><<combatpersons>>의 보지<<if $NPCList[$index].chastity.vagina.includes("chastity")>>【을를】 <<his>> <<= window.KR.getChastityKr($NPCList[$index].chastity.vagina)>> 너머로<</if>> 만지고 있다.</span>
 		<<case "vagina">>
 			<<set _leftOptions to "coverVagina">>
 			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신의 왼손이 <<pussy>>【을를】 보호하고 있다.</span>
@@ -323,19 +323,19 @@
 			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신의 왼손이 <<print $currentSexToyLeft.name>>【으로로】 <<penisSimple>>【을를】 훑고 있다.</span>
 		<<case "dildoOtherPussyTease">>
 			<<set _leftOptions to "dildoOtherPussyTease">>
-			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신은 왼손의 <<print $currentSexToyLeft.name>>【으로로】 <<combatpersons>>의 보지<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>【을를】 <<his>> $NPCList[$lefttarget].chastity.vagina 너머로<</if>> <<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>애태우고<<else>>쓰다듬고<</if>> 있다.</span>
+			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신은 왼손의 <<print $currentSexToyLeft.name>>【으로로】 <<combatpersons>>의 보지<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>【을를】 <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.vagina)>> 너머로<</if>> <<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>애태우고<<else>>쓰다듬고<</if>> 있다.</span>
 		<<case "dildoOtherPussyFuck">>
 			<<set _leftOptions to "dildoOtherPussyFuck">>
 			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')"><<selectNpcWithPartInPosition "vagina" "leftDildo">><<set $lefttarget to $index>>당신의 왼손이 <<combatpersons>>의 보지를 <<print $currentSexToyLeft.name>>【으로로】 유린한다.</span>
 		<<case "dildoOtherAnusTease">>
 			<<set _leftOptions to "dildoOtherAnusTease">>
-			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신은 왼손의 <<print $currentSexToyLeft.name>>【으로로】 <<combatpersons>>의 엉덩이<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>【을를】 <<his>> $NPCList[$lefttarget].chastity.vagina 너머로<</if>> <<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>애태우고<<else>>쓰다듬고<</if>> 있다.</span>
+			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신은 왼손의 <<print $currentSexToyLeft.name>>【으로로】 <<combatpersons>>의 엉덩이<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>【을를】 <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.vagina)>> 너머로<</if>> <<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>애태우고<<else>>쓰다듬고<</if>> 있다.</span>
 		<<case "dildoOtherAnusFuck">>
 			<<set _leftOptions to "dildoOtherAnusFuck">>
 			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')"><<selectNpcWithPartInPositionAnus "leftDildoAnus">><<set $lefttarget to $index>>당신의 왼손이 <<combatpersons>>의 엉덩이를 <<print $currentSexToyLeft.name>>【으로로】 유린한다.</span>
 		<<case "strokerOtherPenisTease">>
 			<<set _leftOptions to "strokerOtherPenisTease">>
-			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신은 왼손의 <<print $currentSexToyLeft.name>>【으로로】 <<combatpersons>>의 <<npcPenisSimple $lefttarget>><<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>【을를】 <<his>> $NPCList[$lefttarget].chastity.penis 너머로<</if>> <<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>애태우고<<else>>쓰다듬고<</if>> 있다.</span>
+			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신은 왼손의 <<print $currentSexToyLeft.name>>【으로로】 <<combatpersons>>의 <<npcPenisSimple $lefttarget>><<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>【을를】 <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.penis)>> 너머로<</if>> <<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>애태우고<<else>>쓰다듬고<</if>> 있다.</span>
 		<<case "strokerOtherPenisFuck">>
 			<<set _leftOptions to "strokerOtherPenisFuck">>
 			<span @class="($lastOptions.left isnot _leftOptions or _leftGold is true ?'gold':'')">당신의 왼손이 <<combatpersons>>의 <<npcPenisSimple $lefttarget>>【을를】 <<print $currentSexToyLeft.name>>【으로로】 유린한다.</span>
@@ -593,7 +593,7 @@
 			<</if>>
 		<<case "penis">>
 			<<set _rightOptions to "penis">>
-			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')"><<selectNpcWithPartInPosition "penis" "rightarm">><<set $righttarget to $index>>당신의 오른손은 <<if $NPCList[$index].chastity.penis.includes("chastity")>>희롱하듯 자극하며<<else>>쥔 채<</if>> <<personselect $index>><<combatpersons>>의 <<= window.KR.getPenisDescKr($NPCList[$index].penisdesc)>><<if $NPCList[$index].chastity.penis.includes("chastity")>>【을를】 <<his>> $NPCList[$index].chastity.penis 너머로<</if>> 만지고 있다.</span>
+			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')"><<selectNpcWithPartInPosition "penis" "rightarm">><<set $righttarget to $index>>당신의 오른손은 <<if $NPCList[$index].chastity.penis.includes("chastity")>>희롱하듯 자극하며<<else>>쥔 채<</if>> <<personselect $index>><<combatpersons>>의 <<= window.KR.getPenisDescKr($NPCList[$index].penisdesc)>><<if $NPCList[$index].chastity.penis.includes("chastity")>>【을를】 <<his>> <<= window.KR.getChastityKr($NPCList[$index].chastity.penis)>> 너머로<</if>> 만지고 있다.</span>
 		<<case "grappled">>
 			<<if $orgasmdown gte 1>>
 				<<set _rightOptions to "bothBound">>
@@ -626,7 +626,7 @@
 			<</if>>
 		<<case "othervagina">>
 			<<set _rightOptions to "pussy">>
-			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')"><<selectNpcWithPartInPosition "vagina" "rightarm">><<set $righttarget to $index>>오른손이 <<if $NPCList[$index].chastity.vagina.includes("chastity")>>희롱하듯 자극하며<<else>>쓰다듬으며<</if>> <<combatpersons>>의 보지를<<if $NPCList[$index].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$index].chastity.vagina 너머로<</if>> 만지고 있다.</span>
+			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')"><<selectNpcWithPartInPosition "vagina" "rightarm">><<set $righttarget to $index>>오른손이 <<if $NPCList[$index].chastity.vagina.includes("chastity")>>희롱하듯 자극하며<<else>>쓰다듬으며<</if>> <<combatpersons>>의 보지를<<if $NPCList[$index].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$index].chastity.vagina)>> 너머로<</if>> 만지고 있다.</span>
 		<<case "vagina">>
 			<<set _rightOptions to "coverVagina">>
 			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<pussy>>【을를】 보호하고 있다.</span>
@@ -677,19 +677,19 @@
 			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<penisSimple>>【을를】 훑고 있다.</span>
 		<<case "dildoOtherPussyTease">>
 			<<set _rightOptions to "dildoOtherPussyTease">>
-			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 보지를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$righttarget].chastity.vagina 너머로<</if>> <<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>>희롱하듯 자극하고<<else>>쓰다듬고<</if>> 있다.</span>
+			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 보지를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.vagina)>> 너머로<</if>> <<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>>희롱하듯 자극하고<<else>>쓰다듬고<</if>> 있다.</span>
 		<<case "dildoOtherPussyFuck">>
 			<<set _rightOptions to "dildoOtherPussyFuck">>
 			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')"><<selectNpcWithPartInPosition "vagina" "rightDildo">><<set $righttarget to $index>>오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 보지를 박고 있다.</span>
 		<<case "dildoOtherAnusTease">>
 			<<set _rightOptions to "dildoOtherAnusTease">>
-			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 엉덩이를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$righttarget].chastity.vagina 너머로<</if>> <<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>>희롱하듯 자극하고<<else>>쓰다듬고<</if>> 있다.</span>
+			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 엉덩이를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.vagina)>> 너머로<</if>> <<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>>희롱하듯 자극하고<<else>>쓰다듬고<</if>> 있다.</span>
 		<<case "dildoOtherAnusFuck">>
 			<<set _rightOptions to "dildoOtherAnusFuck">>
 			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')"><<selectNpcWithPartInPositionAnus "rightDildoAnus">><<set $righttarget to $index>>오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 엉덩이를 박고 있다.</span>
 		<<case "strokerOtherPenisTease">>
 			<<set _rightOptions to "strokerOtherPenisTease">>
-			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 <<npcPenisSimple $righttarget>>【을를】<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>> <<his>> $NPCList[$righttarget].chastity.penis 너머로<</if>> <<if $NPCList[$righttarget].chastity.penis.includes("chastity")>>희롱하듯 자극하고<<else>>쓰다듬고<</if>> 있다.</span>
+			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 <<npcPenisSimple $righttarget>>【을를】<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.penis)>> 너머로<</if>> <<if $NPCList[$righttarget].chastity.penis.includes("chastity")>>희롱하듯 자극하고<<else>>쓰다듬고<</if>> 있다.</span>
 		<<case "strokerOtherPenisFuck">>
 			<<set _rightOptions to "strokerOtherPenisFuck">>
 			<span @class="($lastOptions.right isnot _rightOptions or _rightGold is true ?'gold':'')">오른손이 <<print $currentSexToyRight.name>>【으로로】 <<combatpersons>>의 <<npcPenisSimple $righttarget>>【을를】 훑고 있다.</span>
@@ -1460,7 +1460,7 @@
 						<span @class="($lastOptions.penis isnot _penisOptions or _penisGold is true ?'gold':'')">당신은 당신의 <<penis>>【을를】 <<his>> <<if $enemytype is "beast">><<beasttype>> 보지<<else>>클리<</if>>에 꾹 누른다.</span>
 					<<case "otheranusrub">>
 						<<set _penisOptions to "penisAgainstAss">>
-						<span @class="($lastOptions.penis isnot _penisOptions or _penisGold is true ?'gold':'')"><<selectNpcWithPartInPositionAnus "otheranusfrot">><<set $penistarget to $index>>당신은 당신의 <<penis>>【을를】 <<his>> 엉덩이 골 사이에 끼운다<<if $NPCList[$penistarget].chastity.anus.includes("shield")>>, <<his>> $NPCList[$penistarget].chastity.anus 너머로 애태우며<</if>>.</span>
+						<span @class="($lastOptions.penis isnot _penisOptions or _penisGold is true ?'gold':'')"><<selectNpcWithPartInPositionAnus "otheranusfrot">><<set $penistarget to $index>>당신은 당신의 <<penis>>【을를】 <<his>> 엉덩이 골 사이에 끼운다<<if $NPCList[$penistarget].chastity.anus.includes("shield")>>, <<his>> <<= window.KR.getChastityKr($NPCList[$penistarget].chastity.anus)>> 너머로 애태우며<</if>>.</span>
 				<</switch>>
 		<</switch>>
 		<<if $lastOptions.penis isnot _penisOptions>>

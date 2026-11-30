@@ -276,7 +276,7 @@
 				<<submission 1>><<handstat>>
 				<<if $NPCList[$lefttarget].penis is 0>>
 					<<set $leftactiondefault to "leftwork">><<set $NPCList[$lefttarget].penis to "leftarm">><<set $leftarm to "penis">>
-					<span class="lblue">당신은 왼손으로 <<handtext>> <<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>어루만져<<else>>움켜쥐어<</if>> <<hisselect $lefttarget>> <<= window.KR.getPenisDescKr($NPCList[$lefttarget].penisdesc)>>【을를】 자극한다<<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>, <<hisselect $lefttarget>> $NPCList[$lefttarget].chastity.penis 위로<</if>>.</span>
+					<span class="lblue">당신은 왼손으로 <<handtext>> <<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>어루만져<<else>>움켜쥐어<</if>> <<hisselect $lefttarget>> <<= window.KR.getPenisDescKr($NPCList[$lefttarget].penisdesc)>>【을를】 자극한다<<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>>, <<hisselect $lefttarget>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.penis)>> 위로<</if>>.</span>
 				<<else>>
 					<span class="blue">당신은 왼손으로 <<hisselect $lefttarget>> <<= window.KR.getPenisDescKr($NPCList[$lefttarget].penisdesc)>>【을를】 움켜쥐려 하지만, 그 자지는 이미 차지되어 있다.</span>
 				<</if>>
@@ -291,7 +291,7 @@
 				<<submission 1>><<handstat>>
 				<<if $NPCList[$righttarget].penis is 0>>
 					<<set $NPCList[$righttarget].penis to "rightarm">><<set $rightarm to "penis">>
-					<span class="lblue">당신은 오른손으로 <<handtext>> <<if $NPCList[$righttarget].chastity.penis.includes("chastity")>>어루만져<<else>>움켜쥐어<</if>> <<hisselect $righttarget>> <<= window.KR.getPenisDescKr($NPCList[$righttarget].penisdesc)>>【을를】 자극한다<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>>, <<hisselect $righttarget>> $NPCList[$righttarget].chastity.penis 위로<</if>>.</span>
+					<span class="lblue">당신은 오른손으로 <<handtext>> <<if $NPCList[$righttarget].chastity.penis.includes("chastity")>>어루만져<<else>>움켜쥐어<</if>> <<hisselect $righttarget>> <<= window.KR.getPenisDescKr($NPCList[$righttarget].penisdesc)>>【을를】 자극한다<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>>, <<hisselect $righttarget>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.penis)>> 위로<</if>>.</span>
 				<<else>>
 					<span class="blue">당신은 오른손으로 <<hisselect $righttarget>> <<= window.KR.getPenisDescKr($NPCList[$righttarget].penisdesc)>>【을를】 움켜쥐려 하지만, 그 자지는 이미 차지되어 있다.</span>
 				<</if>>
@@ -804,7 +804,7 @@
 				<<submission 1>><<handstat>>
 				<<if $NPCList[$lefttarget].vagina is 0>>
 					<<set $leftactiondefault to "leftclit">><<set $NPCList[$lefttarget].vagina to "leftarm">><<set $leftarm to "othervagina">><<personselect $lefttarget>>
-					<span class="lblue">당신은 왼손으로 <<handtext>> <<hisselect $lefttarget>> 보지를 움켜쥔다<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>. <<his>> $NPCList[$lefttarget].chastity.vagina 위로 느껴진다<</if>>.</span>
+					<span class="lblue">당신은 왼손으로 <<handtext>> <<hisselect $lefttarget>> 보지를 움켜쥔다<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>>. <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.vagina)>> 위로 느껴진다<</if>>.</span>
 				<<else>>
 					<span class="blue">당신은 왼손으로 <<hisselect $lefttarget>> 보지를 움켜쥐려 하지만, 그 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -819,7 +819,7 @@
 				<<submission 1>><<handstat>>
 				<<if $NPCList[$righttarget].vagina is 0>>
 					<<set $rightactiondefault to "rightclit">><<set $NPCList[$righttarget].vagina to "rightarm">><<set $rightarm to "othervagina">><<personselect $righttarget>>
-					<span class="lblue">당신은 오른손으로 <<handtext>> <<hisselect $righttarget>> 보지를 움켜쥔다<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>>. <<his>> $NPCList[$righttarget].chastity.vagina 위로 느껴진다<</if>>.</span>
+					<span class="lblue">당신은 오른손으로 <<handtext>> <<hisselect $righttarget>> 보지를 움켜쥔다<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>>. <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.vagina)>> 위로 느껴진다<</if>>.</span>
 				<<else>>
 					<span class="blue">당신은 오른손으로 <<hisselect $righttarget>> 보지를 움켜쥐려 하지만, 그 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2092,7 +2092,7 @@
 				<<submission 1>><<sextoystat>>
 				<<if $NPCList[$lefttarget].vagina is 0>>
 					<<set $leftactiondefault to "dildoOtherPussyFuck">><<set $leftarm to "dildoOtherPussyTease">><<personselect $lefttarget>>
-					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 보지를<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$lefttarget].chastity.vagina 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 보지를<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.vagina)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<else>>
 					<span class="blue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 보지를 애태우려 하지만, 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2107,7 +2107,7 @@
 				<<submission 1>><<sextoystat>>
 				<<if $NPCList[$righttarget].vagina is 0>>
 					<<set $rightactiondefault to "dildoOtherPussyFuck">><<set $rightarm to "dildoOtherPussyTease">><<personselect $righttarget>>
-					<span class="lblue">당신은 오른손으로 <<hisselect $righttarget>> 보지를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$righttarget].chastity.vagina 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 오른손으로 <<hisselect $righttarget>> 보지를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.vagina)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<else>>
 					<span class="blue">당신은 오른손에 든 $currentSexToyRight.name【으로로】 <<hisselect $righttarget>> 보지를 애태우려 하지만, 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2203,10 +2203,10 @@
 				<<submission 1>><<sextoystat>>
 				<<if $NPCList[$lefttarget].vagina is 0>>
 					<<set $leftactiondefault to "dildoOtherAnusFuck">><<set $NPCList[$lefttarget].vagina to "leftDildoAnus">><<set $leftarm to "dildoOtherAnusFuck">><<personselect $lefttarget>>
-					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 엉덩이를<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$lefttarget].chastity.vagina 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 엉덩이를<<if $NPCList[$lefttarget].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.vagina)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<elseif $NPCList[$lefttarget].penis is 0>>
 					<<set $leftactiondefault to "dildoOtherAnusFuck">><<set $NPCList[$lefttarget].penis to "leftDildoAnus">><<set $leftarm to "dildoOtherAnusFuck">><<personselect $lefttarget>>
-					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 엉덩이를<<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>> <<his>> $NPCList[$lefttarget].chastity.penis 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 엉덩이를<<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.penis)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<else>>
 					<span class="blue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> 엉덩이를 애태우려 하지만, 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2221,10 +2221,10 @@
 				<<submission 1>><<sextoystat>>
 				<<if $NPCList[$righttarget].vagina is 0>>
 					<<set $rightactiondefault to "dildoOtherAnusFuck">><<set $NPCList[$righttarget].vagina to "rightDildoAnus">><<set $rightarm to "dildoOtherAnusFuck">><<personselect $righttarget>>
-					<span class="lblue">당신은 오른손으로 <<hisselect $righttarget>> 엉덩이를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$righttarget].chastity.vagina 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 오른손으로 <<hisselect $righttarget>> 엉덩이를<<if $NPCList[$righttarget].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.vagina)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<elseif $NPCList[$righttarget].penis is 0>>
 					<<set $rightactiondefault to "dildoOtherAnusFuck">><<set $NPCList[$righttarget].penis to "rightDildoAnus">><<set $rightarm to "dildoOtherAnusFuck">><<personselect $righttarget>>
-					<span class="lblue">당신은 오른손으로 <<hisselect $righttarget>> 엉덩이를<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>> <<his>> $NPCList[$righttarget].chastity.penis 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 오른손으로 <<hisselect $righttarget>> 엉덩이를<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.penis)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<else>>
 					<span class="blue">당신은 오른손에 든 $currentSexToyRight.name【으로로】 <<hisselect $righttarget>> 엉덩이를 애태우려 하지만, 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2241,7 +2241,7 @@
 				<<submission 1>><<sextoystat>>
 				<<if $NPCList[$lefttarget].penis is 0>>
 					<<set $leftactiondefault to "strokerOtherPenisTease">><<set $NPCList[$lefttarget].penis to "leftStroker">><<set $leftarm to "strokerOtherPenisFuck">><<personselect $lefttarget>>
-					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> <<npcPenis $lefttarget>>【을를】<<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>> <<his>> $NPCList[$lefttarget].chastity.penis 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> <<npcPenis $lefttarget>>【을를】<<if $NPCList[$lefttarget].chastity.penis.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$lefttarget].chastity.penis)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<else>>
 					<span class="blue">당신은 왼손에 든 $currentSexToyLeft.name【으로로】 <<hisselect $lefttarget>> <<npcPenis $lefttarget>>【을를】 애태우려 하지만, 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2256,7 +2256,7 @@
 				<<submission 1>><<sextoystat>>
 				<<if $NPCList[$righttarget].penis is 0>>
 					<<set $rightactiondefault to "strokerOtherPenisTease">><<set $NPCList[$righttarget].penis to "rightStroker">><<set $rightarm to "strokerOtherPenisFuck">><<personselect $righttarget>>
-					<span class="lblue">당신은 오른손에 든 $currentSexToyRight.name【으로로】 <<hisselect $righttarget>> <<npcPenis $righttarget>>【을를】<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>> <<his>> $NPCList[$righttarget].chastity.penis 너머로<</if>> <<handtext>> 애태운다.</span>
+					<span class="lblue">당신은 오른손에 든 $currentSexToyRight.name【으로로】 <<hisselect $righttarget>> <<npcPenis $righttarget>>【을를】<<if $NPCList[$righttarget].chastity.penis.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$righttarget].chastity.penis)>> 너머로<</if>> <<handtext>> 애태운다.</span>
 				<<else>>
 					<span class="blue">당신은 오른손에 든 $currentSexToyRight.name【으로로】 <<hisselect $righttarget>> <<npcPenis $righttarget>>【을를】 애태우려 하지만, 입구는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2486,7 +2486,7 @@
 				<<submission 2>>
 				<<if $NPCList[$feettarget].penis is 0>>
 					<<set $feetactiondefault to "grabrub">><<set $NPCList[$feettarget].penis to "feet">><<set $feetuse to "penis">><<feetstat>>
-					<span class="lblue">당신은 <<feettext>> <<if $NPCList[$feettarget].chastity.penis.includes("chastity")>><<hisselect $feettarget>> $NPCList[$feettarget].chastity.penis 너머로 <<hisselect $feettarget>> <<= window.KR.getPenisDescKr($NPCList[$feettarget].penisdesc)>>에 발을 비빈다<<else>>양발 사이로 <<hisselect $feettarget>> <<= window.KR.getPenisDescKr($NPCList[$feettarget].penisdesc)>>【을를】 움켜쥔다<</if>>.</span>
+					<span class="lblue">당신은 <<feettext>> <<if $NPCList[$feettarget].chastity.penis.includes("chastity")>><<hisselect $feettarget>> <<= window.KR.getChastityKr($NPCList[$feettarget].chastity.penis)>> 너머로 <<hisselect $feettarget>> <<= window.KR.getPenisDescKr($NPCList[$feettarget].penisdesc)>>에 발을 비빈다<<else>>양발 사이로 <<hisselect $feettarget>> <<= window.KR.getPenisDescKr($NPCList[$feettarget].penisdesc)>>【을를】 움켜쥔다<</if>>.</span>
 				<<else>>
 					<span class="blue">당신은 양발로 <<hisselect $feettarget>> <<= window.KR.getPenisDescKr($NPCList[$feettarget].penisdesc)>>【을를】 잡으려 하지만, 그 자지는 이미 차지되어 있다.</span>
 				<</if>>
@@ -2552,7 +2552,7 @@
 			<<if combatSkillCheck("feet", $feettarget)>>
 				<<submission 2>>
 				<<if $NPCList[$feettarget].vagina is 0>>
-					<<set $feetactiondefault to "vaginagrabrub">><<set $feetuse to "othervagina">><<set $NPCList[$feettarget].vagina to "feet">><<feetstat>><span class="lblue">당신은 <<hisselect $feettarget>> 보지에<<if $NPCList[$feettarget].chastity.vagina.includes("chastity")>> <<hisselect $feettarget>> $NPCList[$feettarget].chastity.vagina 너머로<</if>> 발을 대고 <<feettext>> 누른다.</span>
+					<<set $feetactiondefault to "vaginagrabrub">><<set $feetuse to "othervagina">><<set $NPCList[$feettarget].vagina to "feet">><<feetstat>><span class="lblue">당신은 <<hisselect $feettarget>> 보지에<<if $NPCList[$feettarget].chastity.vagina.includes("chastity")>> <<hisselect $feettarget>> <<= window.KR.getChastityKr($NPCList[$feettarget].chastity.vagina)>> 너머로<</if>> 발을 대고 <<feettext>> 누른다.</span>
 				<<else>>
 					<span class="blue">당신은 <<hisselect $feettarget>> 보지에 발을 눌러대려 하지만, 입구는 이미 차지되어 있다.</span>
 				<</if>>

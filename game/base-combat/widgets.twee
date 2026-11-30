@@ -773,7 +773,7 @@
 			<<if ($NPCList[$_condomnpc].penis is "vaginaentrance" or $NPCList[$_condomnpc].penis is "vaginaimminent") and $NPCList[$_condomnpc].condom.worn is false and !$NPCList[$_condomnpc].penisdesc.includes("strap-on")>>
 				<<personselect $_condomnpc>>
 				<<if $NPCList[$_condomnpc].chastity.penis.includes("chastity")>>
-					<<He>>【은는】 콘돔을 씌우려 하지만, $NPCList[$_condomnpc].chastity.penis 위로 잘 씌워지지 않는 것 같다. <span class="red"><<He>>【은는】 빠르게 포기한다.</span>
+					<<He>>【은는】 콘돔을 씌우려 하지만, <<= window.KR.getChastityKr($NPCList[$_condomnpc].chastity.penis)>> 위로 잘 씌워지지 않는 것 같다. <span class="red"><<He>>【은는】 빠르게 포기한다.</span>
 					<<set $NPCList[$_condomnpc].condom.willUse to false>>
 				<<else>>
 					<span class="green"><<He_Short>>【이가】 자기 자지 위에 <<condomDesc $_condomnpc $_condomArticle>>【을를】 씌운다.</span>

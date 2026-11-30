@@ -1472,14 +1472,14 @@
 	<<silently>>
 		<<if Number.isInteger($player.breastsize)>>
 			<<if $player.breastsize lte 0>>
-				<<set _text_output to "nipples">>
+				<<set _text_output to "유두만 있는 가슴">>
 			<<else>>
-				<<set _text_output to `${setup.breastsizes[$player.breastsize]} `>>
+				<<set _text_output to "">>
 				<<if !_breastSensitivityDescribed or _args[0]>><<silently>><<breastsensitivity>><</silently>><<set _text_output += _text_output2>><</if>>
-				<<set _text_output += "breasts">>
+				<<set _text_output += window.KR.getBreastSizeKr(setup.breastsizes[$player.breastsize]) + " 가슴">>
 			<</if>>
 		<<elseif $options.debugdisable is "f">>
-			<<set _text_output to "ERROR - $$player.breastsize is not a number: $player.breastsize">>
+			<<set _text_output to "오류 - $$player.breastsize 값이 숫자가 아닙니다: $player.breastsize">>
 		<</if>>
 	<</silently>>
 	<<print _text_output>>
@@ -1542,7 +1542,7 @@
 	<!-- _text_output now has top (either worn under_upper name, or breasts desc) -->
 
 	<<if !_underOutfit and $worn.under_lower.name isnot "naked">> <!-- Two separate items, not an outfit -->
-		<<set _text_output += " and " + $_secondhalf>>
+		<<set _text_output += "【와과】 " + $_secondhalf>>
 	<</if>>
 <</silently>><<print _text_output>><</widget>>
 
@@ -2228,9 +2228,9 @@
 
 <<widget "pcSex">><<silently>>
 	<<switch $player.sex>>
-	<<case "f">><<set _text_output to "girl">>
-	<<case "m">><<set _text_output to "boy">>
-	<<case "h">><<set _text_output to "hermaphrodite">><<error { message: "pcSex got a bad case: scenes should have unique exceptions for case h!" } >>
+	<<case "f">><<set _text_output to "소녀">>
+	<<case "m">><<set _text_output to "소년">>
+	<<case "h">><<set _text_output to "자웅동체">><<error { message: "pcSex got a bad case: scenes should have unique exceptions for case h!" } >>
 	<</switch>>
 <</silently>><<print _text_output>><</widget>>
 
@@ -5047,19 +5047,19 @@
 			<<set _text_output to window.KR.getBeastTypeKr($NPCList[0].type) + "【와과】 " + window.KR.getBeastTypeKr($NPCList[1].type)>>
 		<<else>>
 			<<switch $NPCList[_na].type>>
-				<<case "lizardgirl" "lizardboy">><<set _text_output to "lizardgirls and lizardboys">>
-				<<case "wolfgirl" "wolfboy">><<set _text_output to "wolfgirls and wolfboys">>
-				<<case "doggirl" "dogboy">><<set _text_output to "doggirls and dogboys">>
-				<<case "dolphingirl" "dolphinboy">><<set _text_output to "dolphingirls and dolphinboys">>
-				<<case "beargirl" "bearboy">><<set _text_output to "beargirls and bearboys">>
-				<<case "catgirl" "catboy">><<set _text_output to "catgirls and catboys">>
-				<<case "piggirl" "pigboy">><<set _text_output to "piggirls and pigboys">>
-				<<case "boargirl" "boarboy">><<set _text_output to "boargirls and boarboys">>
-				<<case "cowgirl" "bullboy">><<set _text_output to "cowgirls and bullboys">>
-				<<case "foxgirl" "foxboy">><<set _text_output to "foxgirls and foxboys">>
-				<<case "spidergirl" "spiderboy">><<set _text_output to "spidergirls and spiderboys">>
-				<<case "snakegirl" "snakeboy">><<set _text_output to "snakegirls and snakeboys">>
-				<<default>><<set _text_output to "creatures">>
+				<<case "lizardgirl" "lizardboy">><<set _text_output to "리자드걸과 리자드보이들">>
+				<<case "wolfgirl" "wolfboy">><<set _text_output to "늑대소녀와 늑대소년들">>
+				<<case "doggirl" "dogboy">><<set _text_output to "개소녀와 개소년들">>
+				<<case "dolphingirl" "dolphinboy">><<set _text_output to "돌고래소녀와 돌고래소년들">>
+				<<case "beargirl" "bearboy">><<set _text_output to "곰소녀와 곰소년들">>
+				<<case "catgirl" "catboy">><<set _text_output to "고양이소녀와 고양이소년들">>
+				<<case "piggirl" "pigboy">><<set _text_output to "돼지소녀와 돼지소년들">>
+				<<case "boargirl" "boarboy">><<set _text_output to "멧돼지소녀와 멧돼지소년들">>
+				<<case "cowgirl" "bullboy">><<set _text_output to "소 소녀와 소 소년들">>
+				<<case "foxgirl" "foxboy">><<set _text_output to "여우소녀와 여우소년들">>
+				<<case "spidergirl" "spiderboy">><<set _text_output to "거미소녀와 거미소년들">>
+				<<case "snakegirl" "snakeboy">><<set _text_output to "뱀소녀와 뱀소년들">>
+				<<default>><<set _text_output to "생물들">>
 			<</switch>>
 		<</if>>
 	<</if>>
@@ -5649,12 +5649,12 @@
 	<<set $_bgender to _args[1] ? _args[1] : $farm_work[_args[0]].gender>>
 	<<if $farm_work[_args[0]].monster>>
 		<<if $_bgender is "m">>
-			<<set _text_output to "himself">>
+			<<set _text_output to "자신">>
 		<<else>>
-			<<set _text_output to "herself">>
+			<<set _text_output to "자신">>
 		<</if>>
 	<<else>>
-		<<set _text_output to "itself">>
+		<<set _text_output to "자신">>
 	<</if>>
 	<<print _text_output>>
 <</widget>>
@@ -6023,7 +6023,7 @@
 	<<elseif $NPCList[$_npcGen].chastity.penis is "chastity cage">>
 		<<set _text_output to "구속된 자지">>
 	<<elseif $NPCList[$_npcGen].chastity.penis.includes("chastity")>>
-		<<set _text_output to $NPCList[$_npcGen].chastity.penis>>
+		<<set _text_output to window.KR.getChastityKr($NPCList[$_npcGen].chastity.penis)>>
 	<<elseif npcHasStrapon($_npcGen)>>
 		<<set _text_output to either("페니스 밴드","페니스 밴드")>>
 	<<else>>
@@ -6041,7 +6041,7 @@
 	<<elseif $NPCList[$_npcGen].chastity.penis is "chastity cage">>
 		<<set _text_output to "구속된 자지">>
 	<<elseif $NPCList[$_npcGen].chastity.penis.includes("chastity")>>
-		<<set _text_output to $NPCList[$_npcGen].chastity.penis>>
+		<<set _text_output to window.KR.getChastityKr($NPCList[$_npcGen].chastity.penis)>>
 	<<elseif npcHasStrapon($_npcGen)>>
 		<<set _text_output to either("페니스 밴드","페니스 밴드")>>
 	<<else>>
@@ -6056,7 +6056,7 @@
 		<<set _text_output to `<span class="red">오류-npcPenisColored-${$_npcGen}</span>`>>
 	<<elseif $NPCList[$_npcGen].chastity.penis.includes("chastity")>>
 		<<set $_ppcolor to "grey">>
-		<<set _text_output to $NPCList[$_npcGen].chastity.penis>>
+		<<set _text_output to window.KR.getChastityKr($NPCList[$_npcGen].chastity.penis)>>
 	<<elseif npcHasStrapon($_npcGen)>>
 		<<set $_ppcolor to $NPCList[$_npcGen].strapon.color>>
 		<<if $_ppcolor is "fleshy">><<set $_ppcolor to "tan">><</if>>
@@ -6450,7 +6450,7 @@ Argument 2, where appropriate, determines whether it's the player undressing the
 <<widget "nightMonsterText">>
 	<<silently>>
 	<<if resolveIfNamedBeastIsMonster("nightmonster")>>
-		<<set _text_output to "horned " + ($NPCName[31].pronoun is "m" ? "man" : "woman")>>
+		<<set _text_output to "뿔 달린 " + ($NPCName[31].pronoun is "m" ? "남자" : "여자")>>
 	<<else>>
 		<<set _text_output to either("크리처", "괴물", "야수")>>
 	<</if>>

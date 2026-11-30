@@ -2606,7 +2606,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<if $rng gte 101>>
 					<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 						<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-							<<He>>【이가】 콘돔을 끼우려고 하지만, <<his>> $NPCList[_n].chastity.penis 위로 씌울 수 없는 것 같다. <span class="red"><<He>>【은는】 빠르게 포기한다.</span>
+							<<He>>【이가】 콘돔을 끼우려고 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 씌울 수 없는 것 같다. <span class="red"><<He>>【은는】 빠르게 포기한다.</span>
 							<<set $NPCList[_n].condom.willUse to false>>
 						<<else>>
 							<span class="green"><<He>>【이가】 <<his>> 페니스에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -2638,7 +2638,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<if $rng gte 101>>
 				<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 					<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-						<<He>>【이가】 콘돔을 끼우려고 하지만, <<his>> $NPCList[_n].chastity.penis 위로 씌울 수 없는 것 같다. <span class="red"><<He>>【은는】 빠르게 포기한다.</span>
+						<<He>>【이가】 콘돔을 끼우려고 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 씌울 수 없는 것 같다. <span class="red"><<He>>【은는】 빠르게 포기한다.</span>
 						<<set $NPCList[_n].condom.willUse to false>>
 					<<else>>
 						<span class="green"><<He>>【이가】 <<his>> 페니스에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -2821,7 +2821,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<elseif $worn.under_lower.vagina_exposed is 1>>
 						<<if $rng gte 51>>
 							<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> $NPCList[_n].chastity.penis【을를】 당신의 <<pussy>>에 문지른다<<if playerChastity("vagina")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
+								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>>【을를】 당신의 <<pussy>>에 문지른다<<if playerChastity("vagina")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
 								<<sex 25 "genital" _n>><<set $speechNPCChastity to 1>>
 							<<elseif playerChastity("vagina")>>
 								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 <<pussy>>에, 당신의 $worn.genitals.name 너머로 문지른다.
@@ -3082,7 +3082,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<elseif $worn.under_lower.vagina_exposed is 1>>
 						<<if $rng gte 51>>
 							<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> $NPCList[_n].chastity.penis【을를】 당신의 <<pussy>>에 문지른다<<if playerChastity("vagina")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
+								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>>【을를】 당신의 <<pussy>>에 문지른다<<if playerChastity("vagina")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
 								<<sex 25 "genitals" _n>><<set $speechNPCChastity to 1>>
 							<<elseif playerChastity("vagina")>>
 								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 <<pussy>>에, 당신의 $worn.genitals.name 너머로 문지른다.
@@ -3292,7 +3292,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<elseif $worn.under_lower.anus_exposed is 1>>
 						<<if $rng gte 51>>
 							<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> $NPCList[_n].chastity.penis【을를】 당신의 항문에 문지른다<<if playerChastity("anus")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
+								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>>【을를】 당신의 항문에 문지른다<<if playerChastity("anus")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
 								<<sex 25 "anal" _n>><<set $speechNPCChastity to 1>>
 							<<elseif playerChastity("anus")>>
 								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 항문에, 당신의 $worn.genitals.name 너머로 문지른다.
@@ -3570,7 +3570,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<elseif $worn.under_lower.anus_exposed is 1>>
 						<<if $rng gte 51>>
 							<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> $NPCList[_n].chastity.penis【을를】 당신의 항문에 문지른다<<if playerChastity("anus")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
+								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>>【을를】 당신의 항문에 문지른다<<if playerChastity("anus")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
 								<<sex 25 "anal" _n>><<set $speechNPCChastity to 1>>
 							<<elseif playerChastity("anus")>>
 								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 항문에, 당신의 $worn.genitals.name 너머로 문지른다.
@@ -3767,7 +3767,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<span class="lblue"><<He>>【은는】 <<his>> <<= npcHasStrapon(_n) ? "페니스 밴드" : "자지">>【을를】 당신의 입에서 떼어낸다.</span>
 					<<set $NPCList[_n].penis to 0>><<set $mouthuse to 0>><<set $mouthstate to 0>>
 				<<elseif $NPCList[_n].chastity.penis.includes("chastity")>>
-					<span class="purple"><<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> $NPCList[_n].chastity.penis【을를】 당신의 입에 밀어붙인다.</span>
+					<span class="purple"><<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>>【을를】 당신의 입에 밀어붙인다.</span>
 					<<sex 25 "mouth" _n>><<set $speechNPCChastity to 1>>
 				<<elseif $worn.face.type.includes("face_covering") or $worn.face.type.includes("gag")>>
 					<<if $enemyanger lt $enemyangermax/2>>
@@ -3939,7 +3939,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<elseif $worn.under_lower.vagina_exposed is 1>>
 						<<if $rng gte 71>>
 							<<if $NPCList[_n].chastity.anus.includes("shield")>>
-								<<if $npcSub>>당신은<<else>><<He>>【은는】<</if>> <<his>> $NPCList[_n].chastity.anus【을를】 당신의 <<penis>>에 문지른다<<if playerChastity("penis")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
+								<<if $npcSub>>당신은<<else>><<He>>【은는】<</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.anus)>>【을를】 당신의 <<penis>>에 문지른다<<if playerChastity("penis")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
 								<<sex 25 "genital" _n>><<set $speechNPCChastity to 1>>
 							<<elseif playerChastity("penis")>>
 								<<if $worn.genitals.name is "chastity parasite">>
@@ -4199,7 +4199,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<elseif $worn.under_lower.vagina_exposed is 1>>
 						<<if $rng gte 51>>
 							<<if $NPCList[_n].chastity.vagina.includes("chastity")>>
-								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> $NPCList[_n].chastity.vagina【을를】<<if playerChastity("penis")>><<set $worn.genitals.integrity -= 10>> 당신의 $worn.genitals.name 너머로<</if>> 당신의 <<penis>>에 비빈다.
+								<<if $npcSub>>당신은<<else>><<He>>【은는】 <</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.vagina)>>【을를】<<if playerChastity("penis")>><<set $worn.genitals.integrity -= 10>> 당신의 $worn.genitals.name 너머로<</if>> 당신의 <<penis>>에 비빈다.
 								<<sex 25 "genital" _n>><<set $speechNPCChastity to 1>>
 							<<elseif playerChastity("penis")>>
 								<<if $worn.genitals.name is "chastity parasite">>
@@ -4539,7 +4539,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<elseif $worn.under_lower.vagina_exposed is 1>>
 						<<if $rng gte 51>>
 							<<if $NPCList[_n].chastity.anus.includes("shield")>>
-								<<if $npcSub>>당신은<<else>><<He>>【은는】<</if>> <<his>> $NPCList[_n].chastity.anus【을를】 당신의 <<penis>>에 문지른다<<if playerChastity("penis")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
+								<<if $npcSub>>당신은<<else>><<He>>【은는】<</if>> <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.anus)>>【을를】 당신의 <<penis>>에 문지른다<<if playerChastity("penis")>><<set $worn.genitals.integrity -= 10>>, 당신의 $worn.genitals.name 너머로<</if>>.
 								<<sex 25 "genital" _n>><<set $speechNPCChastity to 1>>
 							<<elseif playerChastity("penis")>>
 								<<if $worn.genitals.name is "chastity parasite">>
@@ -6028,7 +6028,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<if $player.vaginaExist and $vaginause is 0 and ($anususe isnot 0 or random(0,100) gte 50)>>
 			<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 				<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
+					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 					<<set $NPCList[_n].condom.willUse to false>>
 				<<else>>
 					<span class="green"><<He>>【이가】 <<his>> 자지에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -6072,7 +6072,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				/* Do intended function. Switch player into DP state and set NPC state */
 				<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 					<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-						<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
+						<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 						<<set $NPCList[_n].condom.willUse to false>>
 					<<else>>
 						<span class="green"><<He>>【이가】 <<his>> 자지에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -6100,7 +6100,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<elseif $settings.analEnabled and $anususe is 0 and $bottomuse is 0>>
 			<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 				<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
+					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 					<<set $NPCList[_n].condom.willUse to false>>
 				<<else>>
 					<span class="green"><<He>>【이가】 <<his>> 자지에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -6152,7 +6152,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			/* Otherwise do the intended function */
 				<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 					<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-						<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
+						<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 						<<set $NPCList[_n].condom.willUse to false>>
 					<<else>>
 						<span class="green"><<He>>【이가】 <<his>> 자지에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -6233,7 +6233,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<if $anususe is 0 and $settings.analEnabled>>
 			<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 				<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
+					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 					<<set $NPCList[_n].condom.willUse to false>>
 				<<else>>
 					<span class="green"><<He>>【이가】 <<his>> 자지에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -6267,7 +6267,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<if $player.vaginaExist and $vaginause is 0 and (!$player.penisExist or $anususe isnot 0 or random(0,100) gte 50)>>
 			<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 				<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
+					<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 					<<set $NPCList[_n].condom.willUse to false>>
 				<<else>>
 					<span class="green"><<He>>【이가】 <<his>> 자지에 <<condomDesc _n>>【을를】 씌운다.</span>
@@ -6300,7 +6300,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<if $anususe is 0 and $settings.analEnabled>>
 				<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 					<<if $NPCList[_n].chastity.penis.includes("chastity")>>
-						<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> $NPCList[_n].chastity.penis 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
+						<<He>>【이가】 콘돔을 쓰려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[_n].chastity.penis)>> 위로 넘길 수 없는 듯하다. <span class="red"><<He>>【이가】 이내 포기한다.</span>
 						<<set $NPCList[_n].condom.willUse to false>>
 					<<else>>
 						<span class="green"><<He>>【이가】 <<his>> 자지에 <<condomDesc _n>>【을를】 씌운다.</span>

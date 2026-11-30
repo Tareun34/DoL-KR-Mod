@@ -57,6 +57,13 @@
 - 제외: `game/base-debug/`, `game/base-system/overlays/`(치트·옵션 등 UI), `<<link "…">>`·`<<button "…">>` 문자열 라벨(닫기·보기 등 버튼), 명사 라벨(오기=고집, 고기, 유축기, 휘트니 내기, 포획: 갈매기, 인형뽑기), 카드 덱 편집기 "저장 후 닫기", 에이버리 테스트 링크, 침실 "디버그 모드 끄기".
 - 과학·역사 교실 "수업 전에 휴식한다"→"수업 시작까지 휴식한다", "과학/역사 공부하기"→"과학을/역사를 공부한다"(도서관 네 과목 포함).
 
+## 전투 중 영어 신체 부위(2026-11-30)
+
+- `<<breasts>>` 위젯이 병합 때 영문판 구조로 밀려 "nipples"/"large breasts"를 그대로 찍었음(전투·일반 서술 전부). 새 구조(민감도 서술 내장)는 유지하고 "유두만 있는 가슴"/"민감한 큰 가슴"으로 복원.
+- 같은 방식으로 영어가 남아 있던 출력 위젯: `hawkText`(harpy→하피), `steed_type`(centaurs→켄타우로스), `your_bird_text`(hawk→매), `beastsplural`(13종 "…소녀와 …소년들"을 옛 표기로 복원, 뱀 추가), `nightMonsterText`(horned man/woman→뿔 달린 남자/여자), `pcSex`(소녀/소년/자웅동체), `farm_himself`(자신), `underoutfit`(" and "→【와과】).
+- NPC 정조구 이름(`$NPCList[n].chastity.penis/vagina/anus`: chastity belt/cage, anal shield)은 병합 전부터 영어로 찍히던 자리. `window.KR.getChastityKr`(정조대/정조 케이지/애널 실드)를 추가해 산문 50곳과 `npcPenis*` 3곳을 감쌈. 테스트 `tools/test/kr-dict.test.js`.
+- 한글 문장 안에 남아 있던 영어 문법 위젯 `<<lowerhas>>`/`<<underlowerhas>>`(has/have 출력) 3곳 제거.
+
 ## 묶음
 
 | 묶음 | 단계 | 파일 | 산문 줄 | 상태 | 메모 |

@@ -272,7 +272,7 @@
 						<</if>>
 						<<if $NPCList[$anustarget].condom?.willUse is true and $NPCList[$anustarget].condom.worn is false and !$NPCList[$anustarget].penisdesc.includes("strap-on")>>
 							<<if $NPCList[$anustarget].chastity.penis.includes("chastity")>>
-								<<He>>【은는】 콘돔을 끼우려 하지만, <<his>> $NPCList[$anustarget].chastity.penis 위로 잘 씌워지지 않는 것 같다. <span class="red"><<He>>【은는】 이내 포기해버린다.</span>
+								<<He>>【은는】 콘돔을 끼우려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[$anustarget].chastity.penis)>> 위로 잘 씌워지지 않는 것 같다. <span class="red"><<He>>【은는】 이내 포기해버린다.</span>
 								<<set $NPCList[$anustarget].condom.willUse to false>>
 							<<else>>
 								<span class="green"><<He>>【은는】 <<condomDesc $anustarget>>【을를】 <<his>> 자지에 씌운다.</span>
@@ -353,7 +353,7 @@
 				<span class="lblue">당신은 <<personselect $anusdoubletarget>><<combatperson>> 위로 올라타 당신의 <<bottom>>【으로로】 <<his>> <<npcPenis $anusdoubletarget>>【을를】 누르고, <<personselect $anustarget>><<combatpersons>> <<npcPenisSimple $anustarget>> 옆으로 밀어 넣는다.</span>
 				<<if $NPCList[$anusdoubletarget].condom?.willUse is true and $NPCList[$anusdoubletarget].condom.worn is false and !$NPCList[$anusdoubletarget].penisdesc.includes("strap-on")>>
 					<<if $NPCList[$anusdoubletarget].chastity.penis.includes("chastity")>>
-						<<He>>【은는】 콘돔을 끼우려 하지만, <<his>> $NPCList[$anusdoubletarget].chastity.penis 위로 잘 씌워지지 않는 것 같다. <span class="red"><<He>>【은는】 이내 포기해버린다.</span>
+						<<He>>【은는】 콘돔을 끼우려 하지만, <<his>> <<= window.KR.getChastityKr($NPCList[$anusdoubletarget].chastity.penis)>> 위로 잘 씌워지지 않는 것 같다. <span class="red"><<He>>【은는】 이내 포기해버린다.</span>
 						<<set $NPCList[$anusdoubletarget].condom.willUse to false>>
 					<<else>>
 						<span class="green"><<He>>【은는】 <<condomDesc $anusdoubletarget>>【을를】 <<his>> 자지에 씌운다.</span>

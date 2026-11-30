@@ -337,14 +337,14 @@
 					<</if>>
 					<<if $NPCList[$vaginatarget].condom?.willUse is true and $NPCList[$vaginatarget].condom.worn is false and !$NPCList[$vaginatarget].penisdesc.includes("strap-on")>>
 						<<if $NPCList[$vaginatarget].chastity.penis.includes("chastity")>>
-							<<He>>【은는】 콘돔을 쓰려 애쓰지만, <<his>> $NPCList[$vaginatarget].chastity.penis 너머로 씌울 수 없었다. <span class="red"><<He>>【은는】 재빨리 포기한다.</span>
+							<<He>>【은는】 콘돔을 쓰려 애쓰지만, <<his>> <<= window.KR.getChastityKr($NPCList[$vaginatarget].chastity.penis)>> 너머로 씌울 수 없었다. <span class="red"><<He>>【은는】 재빨리 포기한다.</span>
 							<<set $NPCList[$vaginatarget].condom.willUse to false>>
 						<<else>>
 							<span class="green"><<He>>【은는】 <<condomDesc $vaginatarget>>【을를】 <<his>> 자지에 씌운다.</span>
 							<<equipNPCCondom $vaginatarget>>
 						<</if>>
 					<</if>>
-					<span class="lblue">당신은 <<combatperson>> 위에 올라타, 당신의 <<pussy>>【으로로】 <<his>> <<print window.KR.getPenisDescKr($NPCList[$vaginatarget].penisdesc)>>에 입을 맞춘다<<if $NPCList[$vaginatarget].chastity.penis.includes("chastity")>> (<<his>> $NPCList[$vaginatarget].chastity.penis 너머로)<</if>>.</span>
+					<span class="lblue">당신은 <<combatperson>> 위에 올라타, 당신의 <<pussy>>【으로로】 <<his>> <<print window.KR.getPenisDescKr($NPCList[$vaginatarget].penisdesc)>>에 입을 맞춘다<<if $NPCList[$vaginatarget].chastity.penis.includes("chastity")>> (<<his>> <<= window.KR.getChastityKr($NPCList[$vaginatarget].chastity.penis)>> 너머로)<</if>>.</span>
 					<<if $NPCList[$vaginatarget].type is "plant" and $NPCList[$vaginatarget].penissize gte 4 and canImpregnateParasite("vagina")>>
 						<span class="red">어째서인지 모를 두려움이 엄습한다.</span>
 					<</if>>
@@ -374,7 +374,7 @@
 				<<if $rightarm is "vagina">>
 					<<set $rightarm to 0>>
 				<</if>>
-				<span class="lblue">당신은 <<combatpersons>>의 보지에 자신의 것을<<if $NPCList[$vaginatarget].chastity.vagina.includes("chastity")>> <<his>> $NPCList[$vaginatarget].chastity.vagina 너머로<</if>> 포개어 입맞춤한다.</span>
+				<span class="lblue">당신은 <<combatpersons>>의 보지에 자신의 것을<<if $NPCList[$vaginatarget].chastity.vagina.includes("chastity")>> <<his>> <<= window.KR.getChastityKr($NPCList[$vaginatarget].chastity.vagina)>> 너머로<</if>> 포개어 입맞춤한다.</span>
 				<<if $enemytype is "beast">><<set $NPCList[$vaginatarget].stance to "top">><</if>>
 				<<set $NPCList[$vaginatarget].location.genitals to "genitals">>
 				<<namedNpcReaction $vaginatarget "initiative">>
@@ -471,14 +471,14 @@
 			<</if>>
 			<<if $NPCList[$vaginadoubletarget].condom?.willUse is true and $NPCList[$vaginadoubletarget].condom.worn is false and !$NPCList[$vaginadoubletarget].penisdesc.includes("strap-on")>>
 				<<if $NPCList[$vaginadoubletarget].chastity.penis.includes("chastity")>>
-					<<He>>【은는】 콘돔을 씌우려 애쓰지만, <<his>> $NPCList[$vaginadoubletarget].chastity.penis 너머로 제대로 덮을 수 없다. <span class="red"><<He>>【은는】 이내 체념한다.</span>
+					<<He>>【은는】 콘돔을 씌우려 애쓰지만, <<his>> <<= window.KR.getChastityKr($NPCList[$vaginadoubletarget].chastity.penis)>> 너머로 제대로 덮을 수 없다. <span class="red"><<He>>【은는】 이내 체념한다.</span>
 					<<set $NPCList[$vaginadoubletarget].condom.willUse to false>>
 				<<else>>
 					<span class="green"><<He>>【은는】 <<condomDesc $vaginadoubletarget>>【을를】 자신의 자지에 씌운다.</span>
 					<<equipNPCCondom $vaginadoubletarget>>
 				<</if>>
 			<</if>>
-			<span class="lblue">당신은 <<personselect $vaginadoubletarget>><<combatperson>> 위에 올라타 <<his>> <<= window.KR.getPenisDescKr($NPCList[$vaginadoubletarget].penisdesc)>>에 <<pussy>>【을를】 갖다 대어 입을 맞추고, <<if $NPCList[$vaginadoubletarget].chastity.penis.includes("chastity")>><<his>> $NPCList[$vaginadoubletarget].chastity.penis 너머로 <</if>><<personselect $vaginatarget>><<combatpersons>> <<npcPenisSimple $vaginatarget>>까지 함께 맞댄다.</span>
+			<span class="lblue">당신은 <<personselect $vaginadoubletarget>><<combatperson>> 위에 올라타 <<his>> <<= window.KR.getPenisDescKr($NPCList[$vaginadoubletarget].penisdesc)>>에 <<pussy>>【을를】 갖다 대어 입을 맞추고, <<if $NPCList[$vaginadoubletarget].chastity.penis.includes("chastity")>><<his>> <<= window.KR.getChastityKr($NPCList[$vaginadoubletarget].chastity.penis)>> 너머로 <</if>><<personselect $vaginatarget>><<combatpersons>> <<npcPenisSimple $vaginatarget>>까지 함께 맞댄다.</span>
 			<<if $enemytype is "beast">><<set $NPCList[$vaginadoubletarget].stance to "top">><</if>>
 			<<set $NPCList[$vaginadoubletarget].location.genitals to "genitals">>
 		<<else>>

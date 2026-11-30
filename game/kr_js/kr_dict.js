@@ -1577,6 +1577,16 @@ window.KR.getToolKr = function(tool) {
     }
 };
 
+/* NPC 정조구($NPCList[n].chastity.penis/vagina/anus, npc-generation.twee에서 영문으로 저장) 한글 표시용. 저장값은 영문 유지, 출력 시점에만 거친다. 매칭 안 되는 값은 원본 그대로 반환. */
+window.KR.getChastityKr = function(name) {
+    switch (name) {
+        case "chastity belt": return "정조대";
+        case "chastity cage": return "정조 케이지";
+        case "anal shield": return "애널 실드";
+        default: return name;
+    }
+};
+
 /*
  * 옷장 이름($wardrobes.*.name, update-clothes.js에서 영문으로 저장) 한글 표시용. 저장값은 영문 유지,
  * 출력 시점에만 getWardrobeNameKr로 감싼다. 매칭 안 되는 값은 원본 그대로 반환.
