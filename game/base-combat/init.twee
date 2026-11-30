@@ -974,9 +974,9 @@
 						<br><br>
 					<</if>>
 				<<elseif $debug and $NPCList[_mancombatcontrol].active isnot "active">>
-					<br>디버그 메시지:<br>NPC _mancombatcontrol, $NPCList[_mancombatcontrol].fullDescription【은는】 활성화되어 있지 않습니다.<br>
+					<br>디버그 메시지:<br>NPC _mancombatcontrol, <<print window.KR.getDescriptionKr($NPCList[_mancombatcontrol].fullDescription)>>【은는】 활성화되어 있지 않습니다.<br>
 				<<elseif $debug and $NPCList[_mancombatcontrol].stance is "defeated">>
-					<br>디버그 메시지:<br>NPC _mancombatcontrol, $NPCList[_mancombatcontrol].fullDescription【은는】 패배했습니다.<br>
+					<br>디버그 메시지:<br>NPC _mancombatcontrol, <<print window.KR.getDescriptionKr($NPCList[_mancombatcontrol].fullDescription)>>【은는】 패배했습니다.<br>
 				<</if>>
 			<</for>>
 			<<if $oxygen lt $oxygenmax and $underwater isnot 1 and _strangle is 1>>

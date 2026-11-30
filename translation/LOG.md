@@ -63,6 +63,7 @@
 - 같은 방식으로 영어가 남아 있던 출력 위젯: `hawkText`(harpy→하피), `steed_type`(centaurs→켄타우로스), `your_bird_text`(hawk→매), `beastsplural`(13종 "…소녀와 …소년들"을 옛 표기로 복원, 뱀 추가), `nightMonsterText`(horned man/woman→뿔 달린 남자/여자), `pcSex`(소녀/소년/자웅동체), `farm_himself`(자신), `underoutfit`(" and "→【와과】).
 - NPC 정조구 이름(`$NPCList[n].chastity.penis/vagina/anus`: chastity belt/cage, anal shield)은 병합 전부터 영어로 찍히던 자리. `window.KR.getChastityKr`(정조대/정조 케이지/애널 실드)를 추가해 산문 50곳과 `npcPenis*` 3곳을 감쌈. 테스트 `tools/test/kr-dict.test.js`.
 - 한글 문장 안에 남아 있던 영어 문법 위젯 `<<lowerhas>>`/`<<underlowerhas>>`(has/have 출력) 3곳 제거.
+- `<<beasttype>>`이 병합 때 `getBeastTypeKr` 호출을 잃어 "wolfgirl" 등 종류 키를 그대로 찍음(검은 늑대 이름 분기 포함). 옛 소스와 위젯별 `window.KR.` 호출 수를 대조해 같은 유형을 점검: `combatperson`의 이름 분기(`gatPersonNameDictKR`)와 `init.twee` 디버그 메시지 2곳도 복원. beast·ejaculation 파일의 감소분은 문장을 `<<beasttype _n>>`·`<<= …>>` 꼴로 다시 쓴 것이라 문제 없음.
 
 ## 묶음
 

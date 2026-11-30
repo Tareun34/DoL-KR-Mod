@@ -1841,7 +1841,7 @@
 			<<set _text_output to window.KR.getDescriptionKr(window.KR.getNpcTitleKr($description))>>
 		<</if>>
 	<<elseif $NPCList[$index].name_known is 1 and $NPCList[$index].name>>
-		<<set _text_output to $NPCList[$index].name>>
+		<<set _text_output to window.KR.gatPersonNameDictKR($NPCList[$index].name)>>
 	<<elseif $enemytype is "beast">>
 		<<set _text_output to window.KR.getBeastTypeKr($NPCList[$index].type)>>
 	<<elseif $role and $role isnot "normal">>
@@ -5010,9 +5010,9 @@
 		<<set _na to 0>>
 	<</if>>
 	<<if $NPCList[_na].name_known is 1 and $NPCList[_na].fullDescription is "Black Wolf">>
-		<<set _text_output to $NPCList[_na].fullDescription>>
+		<<set _text_output to window.KR.getDescriptionKr($NPCList[_na].fullDescription)>>
 	<<else>>
-		<<set _text_output to $NPCList[_na].type>>
+		<<set _text_output to window.KR.getBeastTypeKr($NPCList[_na].type)>>
 	<</if>>
 <</silently>><<print _text_output>><</widget>>
 
