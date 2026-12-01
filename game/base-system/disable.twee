@@ -14,7 +14,7 @@
 		<<set $penisuse to 0>><<set $penisstate to 0>>
 		<<if $NPCList[$penistarget].vagina is "frot">>
 			<<set $NPCList[$penistarget].vagina to 0>>
-			<<set $NPCList[$penistarget].location.genitals to 0>>
+			<<run npcReleaseGenitalLocation($NPCList[$penistarget])>>
 		<</if>>
 	<</if>>
 
@@ -23,11 +23,11 @@
 		<<set $penisstate to 0>>
 		<<if $NPCList[$penistarget].vagina is "otheranusfrot">>
 			<<set $NPCList[$penistarget].vagina to 0>>
-			<<set $NPCList[$penistarget].location.genitals to 0>>
+			<<run npcReleaseGenitalLocation($NPCList[$penistarget])>>
 		<</if>>
 		<<if $NPCList[$penistarget].penis is "otheranusfrot">>
 			<<set $NPCList[$penistarget].penis to 0>>
-			<<set $NPCList[$penistarget].location.genitals to 0>>
+			<<run npcReleaseGenitalLocation($NPCList[$penistarget])>>
 		<</if>>
 	<</if>>
 
@@ -39,7 +39,7 @@
 		<<set $bottomuse to 0>><<set $anusstate to 0>><<set $anususe to 0>>
 		<<if $NPCList[$anustarget].penis is "cheeks">>
 			<<set $NPCList[$anustarget].penis to 0>>
-			<<set $NPCList[$anustarget].location.genitals to 0>>
+			<<run npcReleaseGenitalLocation($NPCList[$anustarget])>>
 		<</if>>
 	<</if>>
 
@@ -62,7 +62,7 @@
 		<<set $thighuse to 0>>
 		<<if $NPCList[$thightarget].penis is "thighs">>
 			<<set $NPCList[$thightarget].penis to 0>>
-			<<set $NPCList[$thightarget].location.genitals to 0>>
+			<<run npcReleaseGenitalLocation($NPCList[$thightarget])>>
 		<</if>>
 	<</if>>
 
@@ -85,7 +85,7 @@
 		<<set $chestuse to 0>>
 		<<if $NPCList[$chesttarget].penis is "chest">>
 			<<set $NPCList[$chesttarget].penis to 0>>
-			<<set $NPCList[$chesttarget].location.genitals to 0>>
+			<<run npcReleaseGenitalLocation($NPCList[$chesttarget])>>
 		<</if>>
 	<</if>>
 

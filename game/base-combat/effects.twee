@@ -2541,7 +2541,7 @@
 			<<elseif $NPCList[$feettarget].penis is "feet">>
 				<<set $feetactiondefault to "grab">><<personselect $feettarget>>
 				<span class="blue">당신은 양발 사이에 <<hisselect $feettarget>> 자지를 비벼대려 하지만 <<he>>【은는】 피해버린다.</span>
-				<<set $feetuse to 0>><<set $NPCList[$feettarget].penis to 0>><<set $NPCList[$feettarget].location.genitals to 0>>
+				<<set $feetuse to 0>><<set $NPCList[$feettarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$feettarget])>>
 			<</if>>
 		<</if>>
 
@@ -3803,7 +3803,7 @@
 					<<elseif $NPCList[$mouthtarget].penis is "mouthimminent">>
 						<<set $NPCList[$mouthtarget].penis to "mouthentrance">><<set $mouthstate to "entrance">><span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
 					<<elseif $NPCList[$mouthtarget].penis is "mouthentrance">>
-						<<set $NPCList[$mouthtarget].penis to 0>><<set $mouthstate to 0>><<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[$mouthtarget].location.genitals to 0>>
+						<<set $NPCList[$mouthtarget].penis to 0>><<set $mouthstate to 0>><<set $mouthuse to 0>><<set $mouthstate to 0>><<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
 						<span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
 					<</if>>
 				<<else>>
@@ -3841,7 +3841,7 @@
 				<<if combatSkillCheck("oral", $mouthtarget, $NPCList[$mouthtarget].fullDescription)>>
 					<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $pullaway to 1>>
 					<<set $NPCList[$mouthtarget].vagina to 0>><span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
-					<<set $NPCList[$mouthtarget].location.genitals to 0>>
+					<<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
 				<<else>>
 					<<if $consensual is 1>>
 						<<set $consensual to 0>><<molested>><<controlloss>>
@@ -3864,7 +3864,7 @@
 					아무 효과도 없다.
 				<<else>>
 					<<he>>【은는】 <<if $enemytype is "man">>비명을 지르며<<elseif $enemytype is "beast">>으르렁거리며<<else>>날카로운 비명을 지르며<</if>> 고통스러워하며 물러난다.
-					<<set $NPCList[$mouthtarget].penis to 0>><<set $NPCList[$mouthtarget].location.genitals to 0>>
+					<<set $NPCList[$mouthtarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
 					<<defiance 20 $mouthtarget>><<attackstat>><<control 15>><<set $mouthuse to 0>><<set $penisbitten to 1>><<set $mouthstate to 0>>
 					<<if $transformationParts.traits.fangs isnot "disabled">>
 						<<defiance 20 $mouthtarget>>
@@ -3882,7 +3882,7 @@
 			<<else>>
 				<<set $mouthaction to 0>><<set $mouthactiondefault to "bitepussy">><<personselect $mouthtarget>>
 				당신은 <<hisselect $mouthtarget>> 음순을 꽉 깨문다. <<He>>【은는】 <<if $enemytype is "man">>비명을 지르며<<elseif $enemytype is "beast">>으르렁거리며<<else>>날카로운 비명을 지르며<</if>> 고통스러워하며 물러난다.
-				<<set $NPCList[$mouthtarget].vagina to 0>><<set $NPCList[$mouthtarget].location.genitals to 0>>
+				<<set $NPCList[$mouthtarget].vagina to 0>><<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
 				<<defiance 20 $mouthtarget>><<attackstat>><<control 15>><<set $mouthuse to 0>><<set $penisbitten to 1>><<set $mouthstate to 0>><<set $speechPlayerHits to 1>>
 				<<if $transformationParts.traits.fangs isnot "disabled">>
 					<<defiance 20 $mouthtarget>>
@@ -3949,7 +3949,7 @@
 				<<set $mouthstate to 0>><<set $mouthuse to 0>>
 				<<if $NPCList[$mouthtarget].penis is "mouthotheranus">><<set $NPCList[$mouthtarget].penis to 0>><</if>>
 				<<if $NPCList[$mouthtarget].vagina is "mouthotheranus">><<set $NPCList[$mouthtarget].vagina to 0>><</if>>
-				<<set $NPCList[$mouthtarget].location.genitals to 0>>
+				<<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
 			<<else>>
 				<span class="red">하지만, <<combatperson>>【은는】 이를 허락하지 않고,</span> 당신의 얼굴을 <<his>> 엉덩이에 강제로 파묻게 한다.
 				<<violence 1>>
@@ -5439,16 +5439,16 @@
 				<<set $NPCList[_npcA].penis to "vaginaentrancedouble">><<set $NPCList[_npcA].speechvaginaescape to 1>>
 
 			<<elseif $NPCList[_npcA].penis is "vaginaentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
-				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].location.genitals to 0>><<set $NPCList[_npcA].speechvaginaescape to 1>><<set $enemyanger += 15>>
-				<<set $NPCList[_npcA].penis to 0>>
+				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].speechvaginaescape to 1>><<set $enemyanger += 15>>
+				<<set $NPCList[_npcA].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcA])>>
 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcA].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcA].penisdesc)>>에서 빠져나온다.</span>
 			<</if>>
 			<<if $NPCList[_npcB].penis is "vaginaimminentdouble">>
 				<<set $NPCList[_npcB].penis to "vaginaentrancedouble">><<set $NPCList[_npcB].speechvaginaescape to 1>>
 
 			<<elseif $NPCList[_npcB].penis is "vaginaentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular vaginal */
-				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].location.genitals to 0>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
-				<<set $NPCList[_npcB].penis to 0>>
+				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
+				<<set $NPCList[_npcB].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcB])>>
 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcB].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcB].penisdesc)>>에서 빠져나온다.</span>
 			<</if>>
 
@@ -5787,16 +5787,16 @@
 				<<set $NPCList[$anustarget].penis to "anusentrancedouble">><<set $NPCList[$anustarget].speechanusescape to 1>>
 
 			<<elseif $NPCList[_npcA].penis is "anusentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
-				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].location.genitals to 0>><<set $NPCList[_npcA].speechanusescape to 1>><<set $enemyanger += 15>>
-				<<set $NPCList[_npcA].penis to 0>>
+				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].speechanusescape to 1>><<set $enemyanger += 15>>
+				<<set $NPCList[_npcA].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcA])>>
 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcA].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcA].penisdesc)>>에서 빠져나온다.</span>
 			<</if>>
 			<<if $NPCList[_npcB].penis is "anusimminentdouble">>
 				<<set $NPCList[_npcB].penis to "anusentrancedouble">><<set $NPCList[_npcB].speechanusescape to 1>>
 
 			<<elseif $NPCList[_npcB].penis is "anusentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
-				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].location.genitals to 0>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
-				<<set $NPCList[_npcB].penis to 0>>
+				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
+				<<set $NPCList[_npcB].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcB])>>
 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcB].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcB].penisdesc)>>에서 빠져나온다.</span>
 			<</if>>
 
@@ -5977,7 +5977,7 @@
 					<span class="blue">당신은 허벅지 사이에 <<hisselect $thightarget>> 자지를 끼우려 시도하지만 <<he>>【은는】 대신 그것을 당신의 <<genitals>> 쪽으로 향하게 한다.</span>
 				<<else>>
 					<<personselect $thightarget>>
-					<<set $NPCList[$thightarget].penis to 0>><<set $NPCList[$thightarget].location.genitals to 0>>
+					<<set $NPCList[$thightarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$thightarget])>>
 					<span class="blue">당신은 허벅지 사이에 <<hisselect $thightarget>> 자지를 끼우려 시도하지만 <<he>>【은는】 그것을 치워버린다.</span>
 				<</if>>
 			<</if>>
@@ -5992,7 +5992,7 @@
 				<<set $NPCList[$thightarget].penis to "vaginaentrance">><<set $vaginastate to "entrance">><<set $vaginause to "penis">>
 				<span class="blue"><<He>>【은는】 당신의 <<genitals>> 쪽으로 향하게 한다.</span>
 			<<else>>
-				<<set $NPCList[$thightarget].penis to 0>><<set $NPCList[$thightarget].location.genitals to 0>>
+				<<set $NPCList[$thightarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$thightarget])>>
 			<</if>>
 		<</if>>
 

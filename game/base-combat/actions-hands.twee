@@ -1750,7 +1750,7 @@
 							"그리고 <<him>>의 아래에서 빠져나올 수 있을 만큼 <<his>> 골반을 들어 올린다.",
 							"그리고 얼굴에서 <<him>>【을를】 기울여 떨어뜨려 낸다."
 						)>>
-						<<set _npc.vagina to 0>><<set _npc.location.genitals to 0>>
+						<<set _npc.vagina to 0>><<run npcReleaseGenitalLocation(_npc)>>
 					<<elseif $mouthstate is "nipple">>
 						<<print either(
 							"그리고 <<his>> <<= window.KR.getBreastSizeKr(_npc.breastdesc)>>에서 입을 빼낸다.",
@@ -1801,7 +1801,7 @@
 						<<if _npc.vagina is "mouthotheranus">>
 							<<set _npc.vagina to 0>>
 						<</if>>
-						<<set _npc.location.genitals to 0>>
+						<<run npcReleaseGenitalLocation(_npc)>>
 					<</if>>
 				</span>
 				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $mouthaction to 0>><<set $head to 0>>

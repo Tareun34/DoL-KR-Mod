@@ -3990,7 +3990,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<else>>
 				<span class="purple"><<He>>【은는】 당신의 얼굴에서 엉덩이를 뗀다.</span>
 				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[_n].penis to 0>>
-				<<set $NPCList[_n].location.genitals = 0>>
+				<<run npcReleaseGenitalLocation($NPCList[_n])>>
 			<</if>>
 		<</if>>
 
@@ -4737,7 +4737,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<else>>
 				<span class="purple"><<He>>【은는】 당신의 얼굴에서 엉덩이를 뗀다.</span>
 				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[_n].penis to 0>>
-				<<set $NPCList[_n].location.genitals = 0>>
+				<<run npcReleaseGenitalLocation($NPCList[_n])>>
 			<</if>>
 		<</if>>
 
