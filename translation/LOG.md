@@ -69,6 +69,7 @@
 - `<<insufficientStat "스탯" "영어 구절">>`의 둘째 인자가 영어로 남은 12곳("You are not exhibitionist enough to fully expose yourself here"가 "to fully expose yourself here 노출증이 부족합니다."로 찍힘) → 기존 관례("…기엔")로 번역. 에이버리 호텔 5곳(여기서 알몸이 되기엔·상의를 벗고 들어가기엔·그런 제안을 받아들이기엔), 새 섬 날기, 동굴 술집, 온천, 카일라·휘트니(더 나아가기엔), 사창가 돼지 쇼, 거리 사진 촬영(허락하기엔).
 - 에이버리 성관계(`Avery Hotel Sex` 등)에서 `<<speech-avery>>` 안 `<<addinlineevent>>`가 "Cannot read properties of undefined (reading 'push')"로 터짐. 영문 0.5.13.8이 speech-avery를 `<<addSpeechLine>>` 체계로 다시 썼는데, 병합 때 옛 한글 소스의 `avery_speech_grinding_horny` 블록(이벤트 풀 밖에서 호출되는 옛 체계)이 하나 남아 있었음. 영문에 대응 대사가 없어 블록 삭제. 다른 speech 파일에는 `addinlineevent` 잔재 없음(loc-manors/skulduggery는 영문에도 있는 정상 사용).
 - (2026-12-01, herm) 양성 NPC가 입에 자지·자지 위에 보지를 동시에 올리는 불가능 자세 수정. 원인: 자지·보지가 `location.genitals` 슬롯 하나를 공유하는데 발/허벅지/입 등에서 한쪽만 놓을 때 슬롯을 무조건 0으로 비워 다른 쪽이 걸려 있어도 새 부위에 올라탈 수 있었음(원본은 성기 하나뿐이라 무해). `npcReleaseGenitalLocation(npc)`(base-combat/combat.js) 추가해 두 성기 모두 유휴일 때만 비우도록 effects·actions-hands·disable·man-combat 22곳 교체, npc-behaviour `npc_attempt_sex`/`npctakevirginity` 시작 위치 표시 누락 3곳 보강. tools/test/herm-location.test.js 추가.
+- (2026-12-01) special-avery/cards.twee 666: 베일리 대사 "한 판만 더." 뒤 `<<he>>`(그녀가) → "베일리가 말한다", "가야 할 곳이 있다" → "가야 할 데가 있거든." 화자 불명확·서술체 대사 보정.
 
 ## 묶음
 
