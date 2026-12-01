@@ -70,6 +70,7 @@
 - 에이버리 성관계(`Avery Hotel Sex` 등)에서 `<<speech-avery>>` 안 `<<addinlineevent>>`가 "Cannot read properties of undefined (reading 'push')"로 터짐. 영문 0.5.13.8이 speech-avery를 `<<addSpeechLine>>` 체계로 다시 썼는데, 병합 때 옛 한글 소스의 `avery_speech_grinding_horny` 블록(이벤트 풀 밖에서 호출되는 옛 체계)이 하나 남아 있었음. 영문에 대응 대사가 없어 블록 삭제. 다른 speech 파일에는 `addinlineevent` 잔재 없음(loc-manors/skulduggery는 영문에도 있는 정상 사용).
 - (2026-12-01, herm) 양성 NPC가 입에 자지·자지 위에 보지를 동시에 올리는 불가능 자세 수정. 원인: 자지·보지가 `location.genitals` 슬롯 하나를 공유하는데 발/허벅지/입 등에서 한쪽만 놓을 때 슬롯을 무조건 0으로 비워 다른 쪽이 걸려 있어도 새 부위에 올라탈 수 있었음(원본은 성기 하나뿐이라 무해). `npcReleaseGenitalLocation(npc)`(base-combat/combat.js) 추가해 두 성기 모두 유휴일 때만 비우도록 effects·actions-hands·disable·man-combat 22곳 교체, npc-behaviour `npc_attempt_sex`/`npctakevirginity` 시작 위치 표시 누락 3곳 보강. tools/test/herm-location.test.js 추가.
 - (2026-12-01) special-avery/cards.twee 666: 베일리 대사 "한 판만 더." 뒤 `<<he>>`(그녀가) → 화자 표기 제거, "한 판만 더. 가야 할 데가 있거든."으로 합침(사용자 제안). 앞 문장이 이미 베일리를 가리켜 중복.
+- (2026-12-01) 박물관 윈터 대사 말투 통일: 학교·호수·기절 장면에서는 해라체인데 loc-museum 4파일(main 59줄·bdsm 85줄·painting-snake 51줄·painting-ward 18줄)만 합쇼체였음 → 플레이어에게 하는 말을 해라체("~다/~지/~군/~해라", 2인칭 너/네)로 변환. 관객·퀸·방문객 등 어른 상대 대사, 플레이어 대사, 회상 속 어린/젊은 윈터 대사(painting-ward)는 존댓말 유지. painting-snake 158·180 서술문 합쇼체 실수("봅니다/멈춥니다")도 수정.
 
 ## 묶음
 
