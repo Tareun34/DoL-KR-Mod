@@ -10,11 +10,11 @@
 <<widget "pound_text">>
 	<<if victimsAlwaysMonsterForType("dog") or (monsterChanceForType("dog") gte $rng and $hallucinations gte 1) or (monsterChanceForType("dog") gte $rng and !monsterHallucinationsOnlyForType("dog"))>>
 		<<if beastMaleChanceForType("dog") is 100>>
-			<<set _text_output to "dogboys">>
+			<<set _text_output to "개 소년들">>
 		<<elseif beastMaleChanceForType("dog") is 0>>
-			<<set _text_output to "doggirls">>
+			<<set _text_output to "개 소녀들">>
 		<<else>>
-			<<set _text_output to "dogpeople">>
+			<<set _text_output to "개 수인들">>
 		<</if>>
 	<<else>>
 		<<set _text_output to "개들">>

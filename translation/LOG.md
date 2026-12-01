@@ -72,6 +72,7 @@
 - (2026-12-01) special-avery/cards.twee 666: 베일리 대사 "한 판만 더." 뒤 `<<he>>`(그녀가) → 화자 표기 제거, "한 판만 더. 가야 할 데가 있거든."으로 합침(사용자 제안). 앞 문장이 이미 베일리를 가리켜 중복.
 - (2026-12-01) 박물관 윈터 대사 말투 통일: 학교·호수·기절 장면에서는 해라체인데 loc-museum 4파일(main 59줄·bdsm 85줄·painting-snake 51줄·painting-ward 18줄)만 합쇼체였음 → 플레이어에게 하는 말을 해라체("~다/~지/~군/~해라", 2인칭 너/네)로 변환. 관객·퀸·방문객 등 어른 상대 대사, 플레이어 대사, 회상 속 어린/젊은 윈터 대사(painting-ward)는 존댓말 유지. painting-snake 158·180 서술문 합쇼체 실수("봅니다/멈춥니다")도 수정.
 - (2026-12-01) loc-mines/main.twee 289 `<<swarminit "slimes" "slime mass" "moving towards you" …>>` 0.5.13.8 신규 광산 슬라임 군집체 인자 영어 → 한글(슬라임 덩어리/당신을 향해 다가온다/당신을 포위한다/뿌리친다).
+- (2026-12-01) loc-pound/widgets.twee `pound_text` 수인 분기 "dogboys/doggirls/dogpeople" 영어 잔존(0.5.13.8 구조 변경으로 병합 시 누락) → "개 소년들/개 소녀들/개 수인들". settings.twee 751 "수인로 대체" 오타 → "수인으로".
 
 ## 묶음
 
