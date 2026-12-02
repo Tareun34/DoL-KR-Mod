@@ -74,6 +74,7 @@
 - (2026-12-01) loc-mines/main.twee 289 `<<swarminit "slimes" "slime mass" "moving towards you" …>>` 0.5.13.8 신규 광산 슬라임 군집체 인자 영어 → 한글(슬라임 덩어리/당신을 향해 다가온다/당신을 포위한다/뿌리친다).
 - (2026-12-01) loc-pound/widgets.twee `pound_text` 수인 분기 "dogboys/doggirls/dogpeople" 영어 잔존(0.5.13.8 구조 변경으로 병합 시 누락) → "개 소년들/개 소녀들/개 수인들". settings.twee 751 "수인로 대체" 오타 → "수인으로".
 - (2026-12-01) loc-school/library.twee 146·150: 영어 grand<<nnpc_daughter>>를 "손<<nnpc_daughter>>"로 옮겨 "손딸/손아들"이 나오던 것 → 그윌란 성별에 따라 "손녀/손자"로 출력하는 <<print>>로 교체.
+- (2026-12-02) base-system/skill-difficulties.twee 431 `_successVars` 키가 0.5.13.8 자동 병합으로 영어("Physique"…)로 되돌아갔는데 래퍼 위젯(<<physiquedifficulty>> 등 8종)은 한국어 이름("체격"…)을 넘겨서 `$physiqueSuccess`/`$tendingSuccess` 등이 한 번도 설정되지 않음 → 체격·의지력·춤·수영·운동·관리·가사·영어 판정 1,059곳이 "매우 쉬움"이어도 전부 실패(보호소 빗자루 이벤트에서 발견). 병합 전처럼 키를 한국어로 복원. 회귀 테스트 tools/test/test_skill_difficulty_success_vars.py 추가(래퍼 이름 ↔ 키 대조).
 
 ## 묶음
 
