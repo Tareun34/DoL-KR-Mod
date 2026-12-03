@@ -78,6 +78,7 @@
 - (2026-12-02) loc-sewers/widgets.twee 363 "Darling, please come home." · morgan.twee 78 "This is for your own good darling." → 모건은 플레이어를 자기 아이(찰스/샬럿)로 착각하므로 연인 호칭 "자기야" 대신 "아가야"(사용자 지적). 같은 파일의 다른 대사는 이미 "얘야/아가".
 - (2026-12-03) loc-danube-homes/work.twee 275 과외 제안 보수 "£10~£150" → 원문 0.5.13.8 "<<printmoney 1000>>~<<printmoney 7500>>"(£10~£75)로 수정. 옛 번역의 수치가 병합 후에도 남아 실제 지급(최대 £75)과 어긋났음(사용자 지적). 매크로 인자 변경이라 check_translation 구조 검사는 의도된 FAIL.
 - (2026-12-03) 모건 수유 링크 "젖을 먹인다" → "젖을 먹는다" (원문 Feed, 플레이어가 먹는 쪽이라 방향 수정; loc-sewers/morgan.twee:232).
+- (2026-12-03) 메르 가 선택지 "부두 (0:10)"(Mer Pier) → "낚시 부두 (0:10)" (Docks와 같은 이름이라 구분; loc-street/mer.twee).
 
 ## 묶음
 
