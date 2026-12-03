@@ -80,6 +80,7 @@
 - (2026-12-03) 모건 수유 링크 "젖을 먹인다" → "젖을 먹는다" (원문 Feed, 플레이어가 먹는 쪽이라 방향 수정; loc-sewers/morgan.twee:232).
 - (2026-12-03) 메르 가 선택지 "부두 (0:10)"(Mer Pier) → "낚시 부두 (0:10)" (Docks와 같은 이름이라 구분; loc-street/mer.twee).
 - (2026-12-03) Mer Pier(낚시 피어) 명칭을 "잔교"로 통일 (70줄, 14파일: special-fishing/pier·fishing-text·loc-pier·exhibitionism·orgasm·baitshop·mer). 원문 dock인 줄(coast-path 낡은 부두, 부두 노동자, fishing-text 992 docks)은 "부두" 유지. 메르 가 링크는 "잔교 (0:10)".
+- (2026-12-03) 학교 탈의실 "No one gives you a second glance, assuming you're one of the girls" 4곳을 "다들 당신을 여학생 중 한 명으로 여기는지, 아무도 눈여겨보지 않는다"로 손봄. 줄 끝에 따로 붙던 "지난 임신 소문 때문에"는 문장 앞으로 옮김 (loc-school/changing-rooms.twee).
 
 ## 묶음
 

@@ -295,14 +295,14 @@
 			($player.sex isnot "m" and $player.gender_appearance is "m" and $fame.pregnancy gte $daily.school.changingRoomPregnancyFame))>>
 			<br><br>
 			<<if playerBellyVisible()>>
-				당신의 <<print playerAwareTheyArePregnant() ? "임신" : "임신한 것처럼 보이는 배">> 때문에 아무도 당신을 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>> 중 한 명으로 여기고 쳐다보지 않는다.
+				당신의 <<print playerAwareTheyArePregnant() ? "임신" : "임신한 것처럼 보이는 배">> 때문에 다들 당신을 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>> 중 한 명으로 여기는지, 아무도 눈여겨보지 않는다.
 			<<else>>
 				<<if $player.gender_appearance is "m">>
-					몇몇 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>>들이 복잡한 표정으로 당신을 쳐다보다가 무시한다
+					당신의 지난 임신에 대한 온갖 소문 때문에, 몇몇 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>>들이 복잡한 표정으로 당신을 쳐다보다가 무시한다.
 				<<else>>
-					아무도 당신을 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>> 중 한 명으로 여기고 쳐다보지 않는다
+					당신의 지난 임신에 대한 온갖 소문 때문에 다들 당신을 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>> 중 한 명으로 여기는지, 아무도 눈여겨보지 않는다.
 				<</if>>
-				당신의 지난 임신에 대한 온갖 소문 때문에.
+
 			<</if>>
 		<<elseif $player.penisExist and $player.vaginaExist and $settings.nudeGenderPerception !== 0>>
 			<br><br>
@@ -329,7 +329,7 @@
 				몇몇 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>>들이 호기심과 혼란이 뒤섞인 표정으로 당신을 쳐다본다.
 			<<elseif $schoolrep.crossdress lt 3>>
 				<br><br>
-				아무도 당신을 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>> 중 한 명으로 여기고 쳐다보지 않는다.
+				다들 당신을 <<if $changingRoomGender is "boys">>남학생<<else>>여학생<</if>> 중 한 명으로 여기는지, 아무도 눈여겨보지 않는다.
 			<</if>>
 		<<elseif $daily.school.changingRoomGirlAllowed>>
 			<br><br>
