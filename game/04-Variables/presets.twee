@@ -42,14 +42,14 @@
 		<<settingsPreviewGroup "상점 설정" _importedSettings.general.shopDefaults>>
 		<<settingsPreviewGroup "옷장 설정" _importedSettings.general.wardrobeDefaults>>
 
-		<<for _beastType, _beastSettings range _importedSettings.general.settings.beastSettings>>
+		<<for _beastType, _beastSettings range (_importedSettings.general.settings.beastSettings ?? {})>>
 			<<beastSettingsPreview `settingNameFromVarName(_beastType)` _beastSettings>>
 		<</for>>
-		<<for _namedBeast, _namedBeastSettings range _importedSettings.general.settings.namedBeasts>>
+		<<for _namedBeast, _namedBeastSettings range (_importedSettings.general.settings.namedBeasts ?? {})>>
 			<<settingsPreviewGroup `settingNameFromVarName(_namedBeast)` _namedBeastSettings>>
 		<</for>>
 
-		<<for _npcName, _npcSettings range _importedSettings.npc>>
+		<<for _npcName, _npcSettings range (_importedSettings.npc ?? {})>>
 			<<settingsPreviewGroup _npcName _npcSettings>>
 		<</for>>
 	</div>
