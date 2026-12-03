@@ -195,7 +195,7 @@
 	<<set _fishSpot to _recommendableLocations.find(loc => !$fishing.record[_requestFishKey].foundIn.includes(loc)) ?? _recommendableLocations[0]>>
 	<<switch _fishSpot>>
 		<<case "fishingBeach">><<set _fishSpotPhrase to "해변가에서">>
-		<<case "fishingPier">><<set _fishSpotPhrase to "바로 밖 부두에서">>
+		<<case "fishingPier">><<set _fishSpotPhrase to "바로 밖 잔교에서">>
 		<<case "fishingCoastPath">><<set _fishSpotPhrase to "마을 외곽 절벽 아래에서">>
 		<<case "fishingMoor">><<set _fishSpotPhrase to "황무지 밖에서">>
 		<<case "fishingForestLake">><<set _fishSpotPhrase to "숲을 지나 호수에서">>

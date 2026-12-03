@@ -79,6 +79,7 @@
 - (2026-12-03) loc-danube-homes/work.twee 275 과외 제안 보수 "£10~£150" → 원문 0.5.13.8 "<<printmoney 1000>>~<<printmoney 7500>>"(£10~£75)로 수정. 옛 번역의 수치가 병합 후에도 남아 실제 지급(최대 £75)과 어긋났음(사용자 지적). 매크로 인자 변경이라 check_translation 구조 검사는 의도된 FAIL.
 - (2026-12-03) 모건 수유 링크 "젖을 먹인다" → "젖을 먹는다" (원문 Feed, 플레이어가 먹는 쪽이라 방향 수정; loc-sewers/morgan.twee:232).
 - (2026-12-03) 메르 가 선택지 "부두 (0:10)"(Mer Pier) → "낚시 부두 (0:10)" (Docks와 같은 이름이라 구분; loc-street/mer.twee).
+- (2026-12-03) Mer Pier(낚시 피어) 명칭을 "잔교"로 통일 (70줄, 14파일: special-fishing/pier·fishing-text·loc-pier·exhibitionism·orgasm·baitshop·mer). 원문 dock인 줄(coast-path 낡은 부두, 부두 노동자, fishing-text 992 docks)은 "부두" 유지. 메르 가 링크는 "잔교 (0:10)".
 
 ## 묶음
 

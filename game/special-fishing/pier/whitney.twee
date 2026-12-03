@@ -5,7 +5,7 @@
 <<set $whitneyFishingSeen to true>>
 <<run initFishingPier()>>
 
-당신이 도착했을 때 휘트니는 이미 부두에 와 있었고, <<nnpc_him "Whitney">> 곁에는 애플 사이다 상자가 뜯겨 있었다. <<nnpc_his "Whitney">> 친구 세 명은 난간을 따라 흩어져 손에 캔을 든 채 낚싯대를 드리우고 있었다.
+당신이 도착했을 때 휘트니는 이미 잔교에 와 있었고, <<nnpc_him "Whitney">> 곁에는 애플 사이다 상자가 뜯겨 있었다. <<nnpc_his "Whitney">> 친구 세 명은 난간을 따라 흩어져 손에 캔을 든 채 낚싯대를 드리우고 있었다.
 <<if $exposed gte 1>>
 	당신이 다가오자 <<nnpc_he "Whitney">>【이가】 힐끗 보더니 씩 웃는다. "야," <<nnpc_his "Whitney">> 친구들이 쳐다볼 정도로 큰 목소리로 <<nnpc_he "Whitney">>【이가】 말한다. "이거 봐라," <<nnpc_he "Whitney">>【이가】 당신 <<lewdness>> 쪽으로 턱짓하며 말한다.
 	<<fameexhibitionism 5>>
@@ -25,7 +25,7 @@
 <<set $daily.fishing.fishingPier.whitney.age to 0>>
 <<run fishingRecordNpcArrivalTime()>>
 
-애플 사이다 상자를 들고 부두를 걸어오는 휘트니가 보인다. <<nnpc_his "Whitney">> 친구 몇 명이 낚싯대를 든 채 그 뒤를 따르고 있다.
+애플 사이다 상자를 들고 잔교를 걸어오는 휘트니가 보인다. <<nnpc_his "Whitney">> 친구 몇 명이 낚싯대를 든 채 그 뒤를 따르고 있다.
 
 <<if $exposed gte 1>>
 	<<nnpc_He "Whitney">>【이가】 당신을 발견하더니 씩 웃고는 당신의 <<lewdness>> 쪽을 가리키며 말한다. "<<if $whitneyromance is 1>>우리<<else>>저<</if>> 걸레가 아주 꼴사납게도 차려입었네."<<fameexhibitionism 5>><<stress 4>><<gstress>>
@@ -228,7 +228,7 @@
 <</if>>
 <<effects>>
 <<effectsman>><<man>>
-<<alarmstate "<span class='red'>부두에 있는 그 누구도 말리지 않는다.</span>">>
+<<alarmstate "<span class='red'>잔교에 있는 그 누구도 말리지 않는다.</span>">>
 <<stateman>>
 <br><br>
 
@@ -280,7 +280,7 @@
 	휘트니가 휘청거리며 난간에 부딪히고는, 한 손으로 몸을 지탱한다.
 	<<npcincr Whitney dom -1>><<ldom>>
 
-	<<nnpc_He "Whitney">>【이가】 잠시 당신을 멍하니 쳐다본다. "됐어." <<nnpc_He "Whitney">>【이가】 친구들에게 가라는 듯 손짓한다. 그들은 말없이 짐을 챙겨 부두 아래쪽으로 사라진다.
+	<<nnpc_He "Whitney">>【이가】 잠시 당신을 멍하니 쳐다본다. "됐어." <<nnpc_He "Whitney">>【이가】 친구들에게 가라는 듯 손짓한다. 그들은 말없이 짐을 챙겨 잔교 아래쪽으로 사라진다.
 	<<set $daily.fishing.fishingPier.whitney.phase to "finished">>
 	<br><br>
 
@@ -342,7 +342,7 @@
 	<<ejaculation>> <<person>>【이가】 만족스러운 표정으로 당신의 위에서 내려온다.
 	<br><br>
 
-	"됐어." 휘트니가 자기 친구들을 향해 턱짓한다. "철수하자." <<nnpc_He "Whitney">>【이가】 속내를 알 수 없는 표정으로 당신을 마지막으로 한 번 훑어본다. 그러고는 친구들을 뒤에 거느린 채 부두를 따라 걸어간다.
+	"됐어." 휘트니가 자기 친구들을 향해 턱짓한다. "철수하자." <<nnpc_He "Whitney">>【이가】 속내를 알 수 없는 표정으로 당신을 마지막으로 한 번 훑어본다. 그러고는 친구들을 뒤에 거느린 채 잔교를 따라 걸어간다.
 	<<set $daily.fishing.fishingPier.whitney.phase to "finished">>
 	<br><br>
 
@@ -367,7 +367,7 @@
 	"내기 내용이 그게 아니었잖아." 휘트니가 천천히 일어난다. "아직 빚 안 갚았어, 걸레야." <<npcincr Whitney love -1>><<llove>>
 	<br><br>
 
-	휘트니가 자기 친구들에게 턱짓한다. "짐 챙겨." 녀석들은 말없이 짐을 챙겨 부두 아래쪽으로 사라진다.
+	휘트니가 자기 친구들에게 턱짓한다. "짐 챙겨." 녀석들은 말없이 짐을 챙겨 잔교 아래쪽으로 사라진다.
 	<<set $daily.fishing.fishingPier.whitney.phase to "finished">>
 	<br><br>
 
@@ -427,7 +427,7 @@
 
 <<effects>>
 <<effectsman>>
-<<alarmstate "<span class='red'>부두에 있는 그 누구도 말리지 않는다.</span>">>
+<<alarmstate "<span class='red'>잔교에 있는 그 누구도 말리지 않는다.</span>">>
 <<man>>
 <<stateman>>
 <br><br>
@@ -470,7 +470,7 @@
 	"오늘 볼일은 끝났어," 뒤돌아보지도 않은 채 휘트니가 친구들에게 말한다. "철수해."
 	<br><br>
 
-	<<tearful>> 당신이 녀석들이 짐을 챙겨 부두 아래쪽으로 사라지는 것을 바라본다.
+	<<tearful>> 당신이 녀석들이 짐을 챙겨 잔교 아래쪽으로 사라지는 것을 바라본다.
 	<br><br>
 
 	<<clotheson>>
@@ -510,7 +510,7 @@
 <</if>>
 <br><br>
 
-휘트니가 말없이 당신을 잠시 바라보다가, <<nnpc_his "Whitney">> 애플 사이다를 내려놓는다. <<nnpc_He "Whitney">>【이가】 한 걸음 다가와 잠시 당신의 시선을 똑바로 마주한다. "됐어." <<nnpc_He "Whitney">>【이가】 <<nnpc_his "Whitney">> 친구들을 향해 <<nnpc_his "Whitney">> 턱을 까딱인다. "철수하자." 네 명은 불평 한마디 없이 짐을 챙겨, 호기심 어린 시선을 던지며 부두 아래쪽으로 걸어간다.
+휘트니가 말없이 당신을 잠시 바라보다가, <<nnpc_his "Whitney">> 애플 사이다를 내려놓는다. <<nnpc_He "Whitney">>【이가】 한 걸음 다가와 잠시 당신의 시선을 똑바로 마주한다. "됐어." <<nnpc_He "Whitney">>【이가】 <<nnpc_his "Whitney">> 친구들을 향해 <<nnpc_his "Whitney">> 턱을 까딱인다. "철수하자." 네 명은 불평 한마디 없이 짐을 챙겨, 호기심 어린 시선을 던지며 잔교 아래쪽으로 걸어간다.
 <br><br>
 
 <<set $daily.fishing.fishingPier.whitney.phase to "finished">>
@@ -524,7 +524,7 @@
 <<if $speech_attitude is "meek">>
 	당신은 뒷걸음질 친다. "저기... 제발요. 하기 싫어요."
 <<elseif $speech_attitude is "bratty">>
-	"손끝 하나만 대봐, 이 부두 아래로 처박아 버릴 테니까."
+	"손끝 하나만 대봐, 이 잔교 아래로 처박아 버릴 테니까."
 <<else>>
 	당신은 한 걸음 물러선다. "싫어."
 <</if>>
@@ -554,7 +554,7 @@
 
 <<effects>>
 <<effectsman>>
-<<alarmstate "<span class='red'>부두에 있는 그 누구도 당신을 도와주지 않는다.</span>">>
+<<alarmstate "<span class='red'>잔교에 있는 그 누구도 당신을 도와주지 않는다.</span>">>
 <<man>>
 <<stateman>>
 <br><br>
@@ -610,7 +610,7 @@
 <<if $speech_attitude is "meek">>
 	당신은 뒷걸음질 친다. "저기... 제발요. 하기 싫어요."
 <<elseif $speech_attitude is "bratty">>
-	"손끝 하나만 대봐, 이 부두 아래로 처박아 버릴 테니까."
+	"손끝 하나만 대봐, 이 잔교 아래로 처박아 버릴 테니까."
 <<else>>
 	당신은 한 걸음 물러선다. "싫어."
 <</if>>
@@ -663,7 +663,7 @@
 	<<set $daily.fishing.fishingPier.whitney.phase to "finished">>
 	<br><br>
 
-	<<tearful>> 당신은 휘트니와 일행이 부두를 떠나는 모습을 바라본다.
+	<<tearful>> 당신은 휘트니와 일행이 잔교를 떠나는 모습을 바라본다.
 	<br><br>
 
 	<<clotheson>>
@@ -675,7 +675,7 @@
 	<<tearful>> <<person>>【이가】 턱을 문지르며 물러서는 동안, 당신은 바닥에서 몸을 일으킨다. 휘트니가 당신이 내던진 친구를 보며 비웃는다. "그 한심한 꼴은 이쯤 하고 꺼지자고. 짐 챙겨."
 	<br><br>
 
-	당신은 휘트니와 그 일행이 부두를 걸어 나가는 모습을 바라본다.
+	당신은 휘트니와 그 일행이 잔교를 걸어 나가는 모습을 바라본다.
 	<br><br>
 
 	<<set $daily.fishing.fishingPier.whitney.phase to "finished">>
@@ -717,7 +717,7 @@
 세 방향에서 손들이 달려든다. 당신은 몸을 옆으로 던지며 팔을 붙잡는 손아귀를 비틀어 빼낸다.
 
 <<if $athleticsSuccess>>
-	<span class="green">당신은 악전고투 끝에 뿌리친다.</span> 팔꿈치로 누군가의 갈비뼈를 가격하고 손목을 붙잡힌 채 빠져나와, 녀석들이 다시 다가오기도 전에 부두를 따라 전력 질주한다.
+	<span class="green">당신은 악전고투 끝에 뿌리친다.</span> 팔꿈치로 누군가의 갈비뼈를 가격하고 손목을 붙잡힌 채 빠져나와, 녀석들이 다시 다가오기도 전에 잔교를 따라 전력 질주한다.
 	<br><br>
 
 	등 뒤에서 휘트니가 소리치는 목소리가 들리지만, 쫓아오는 사람은 아무도 없다.
@@ -838,7 +838,7 @@
 :: Fishing Whitney Pier Kiss Fish Refuse
 <<effects>>
 <<if $athleticsSuccess>>
-	<span class="green">당신은 몸을 비틀어 휘트니의 손아귀에서 물고기를 쳐내어 떨어뜨린다.</span> 물고기는 부두 난간 너머로 빙글빙글 돌며 아래의 물속으로 사라진다.
+	<span class="green">당신은 몸을 비틀어 휘트니의 손아귀에서 물고기를 쳐내어 떨어뜨린다.</span> 물고기는 잔교 난간 너머로 빙글빙글 돌며 아래의 물속으로 사라진다.
 	<br><br>
 
 	<<nnpc_his "Whitney">> 친구들이 일제히 탄식을 내뱉는다. 휘트니는 물고기가 가라앉은 지점을 멍하니 바라본다. 그러더니 말없이 손을 뻗어 당신의 뒷통수를 찰싹 때린다. <<gpain>><<pain 2>>

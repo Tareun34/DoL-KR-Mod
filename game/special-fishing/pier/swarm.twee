@@ -61,9 +61,9 @@
 <<swarm>>
 
 <<if $swimdistance gte 5>>
-	따개비가 붙은 부두 말뚝까지는 헤엄쳐 갈 만한 거리다. 저기라면 기어오를 수 있을지도 모른다.
+	따개비가 붙은 잔교 말뚝까지는 헤엄쳐 갈 만한 거리다. 저기라면 기어오를 수 있을지도 모른다.
 <<elseif $swimdistance gte 3>>
-	부두 말뚝이 헤엄쳐 닿을 거리에 있다.
+	잔교 말뚝이 헤엄쳐 닿을 거리에 있다.
 <<elseif $swimdistance gte 0>>
 	말뚝이 손에 닿을 거리에 있다!
 <</if>>
@@ -80,7 +80,7 @@
 			<<set $daily.fishing.fishingPier.fisher.noticeSwarm to true>>
 			<<person1>><<person>>【은는】 소란에 깜짝 놀라 돌아서더니, 낚싯대를 내던지고 난간으로 달려가 당신을 향해 팔을 뻗은 채 웅크려 앉는다.
 		<<else>>
-			<<person1>><<person>>【은는】 아래쪽에서 벌어지는 사정을 모른 채, 부두 저 멀리서 계속 낚시를 하고 있다.
+			<<person1>><<person>>【은는】 아래쪽에서 벌어지는 사정을 모른 채, 잔교 저 멀리서 계속 낚시를 하고 있다.
 		<</if>>
 	<<else>>
 		<<if $swimdistance gte 5>>
@@ -155,7 +155,7 @@
 	<<if $daily.fishing.fishingPier.whitney.phase is "idle" and $whitneyromance isnot 1 and $rng lte 30>>
 		난간 위로 몸을 끌어올리는 순간, 휘트니의 발이 얼굴에 정통으로 꽂히며 당신을 다시 물속으로 밀어 넣는다.<<gpain>><<pain 4>>
 		<br><br>
-		휘트니가 허리를 숙이고 자지러지게 웃더니, 친구들을 향해 난간에서 비키라고 손짓한다. 녀석들은 당신을 놀려대며 부두를 따라 줄지어 사라진다.<<gstress>><<stress 4>>
+		휘트니가 허리를 숙이고 자지러지게 웃더니, 친구들을 향해 난간에서 비키라고 손짓한다. 녀석들은 당신을 놀려대며 잔교를 따라 줄지어 사라진다.<<gstress>><<stress 4>>
 		<br><br>
 		<<set $daily.fishing.fishingPier.whitney.phase to "finished">>
 
@@ -221,7 +221,7 @@
 	<<unset $pierSwarmClimbCount>>
 	<<passoutsea>>
 <<else>>
-	$swarm.type【이가】 결국 흩어지고, 당신은 부두 아래 홀로 물에 뜬 채 남겨진다.
+	$swarm.type【이가】 결국 흩어지고, 당신은 잔교 아래 홀로 물에 뜬 채 남겨진다.
 	<br><br>
 	<<tearful>> 당신은 물속에서 헤엄을 친다.
 	<br><br>

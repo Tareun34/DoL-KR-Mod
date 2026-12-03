@@ -890,7 +890,7 @@
 
 <<widget "orgasmFishingPier">>
 	<<orgasm>>
-	<<set _orgasmText to either("당신은 비어 있는 손으로 부두 난간을 붙잡는다", "당신은 난간에 몸을 바싹 밀착시킨다")>>
+	<<set _orgasmText to either("당신은 비어 있는 손으로 잔교 난간을 붙잡는다", "당신은 난간에 몸을 바싹 밀착시킨다")>>
 
 	<<if ["bet", "idle"].contains($daily.fishing.fishingPier.whitney.phase)>>
 		<<npcincr Whitney lust 2>>
@@ -902,7 +902,7 @@
 		<<loadNPC 0 "fishing_pier_npc_fisher">><<person1>>
 		<<= _orgasmText>>, 몸이 절정으로 경련한다. 몸을 추스르다 보니 <<person>>【이가】 당신을 지켜보고 있다. "훌륭한 손맛이었겠군," <<he>>【이가】 웃으며 빈 낚싯바늘을 감아올리며 외친다. <<gtrauma>><<gstress>><<trauma 6>><<stress 6>><<fameexhibitionism 10>>
 	<<elseif ["dawn", "day"].includes(Time.dayState)>>
-		<<= _orgasmText>>, 몸이 절정으로 경련한다. 정신을 차리고 보니 부두 곳곳의 시선이 당신에게 쏠려 있다.
+		<<= _orgasmText>>, 몸이 절정으로 경련한다. 정신을 차리고 보니 잔교 곳곳의 시선이 당신에게 쏠려 있다.
 		<<gtrauma>><<gstress>><<trauma 6>><<stress 6>><<fameexhibitionism 10>>
 	<<else>>
 		<<= _orgasmText>>, 경련이 잦아든다. 다행히 지금은 이런 모습을 볼 사람이 아무도 없다.

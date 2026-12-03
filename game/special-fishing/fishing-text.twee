@@ -5,7 +5,7 @@
 	<<if Weather.fog gte 0.3>>
 		<<switch _fishingLocation>>
 			<<case "fishingPier">>
-				<<set _fishingLocationText to "부두 판자가 발밑에서 부드럽게 삐걱거리고, 주변은 안개 속에 반쯤 가려져 있다">>
+				<<set _fishingLocationText to "잔교 판자가 발밑에서 부드럽게 삐걱거리고, 주변은 안개 속에 반쯤 가려져 있다">>
 			<<case "fishingBeach">>
 				<<set _fishingLocationText to "안개에 희미해진 해안선을 따라 파도가 밀려들고 밀려난다">>
 			<<case "fishingForestLake">>
@@ -20,7 +20,7 @@
 	<<else>>
 		<<switch _fishingLocation>>
 			<<case "fishingPier">>
-				<<set _fishingLocationText to "부두의 나무 판자가 발밑에서 부드럽게 삐걱거린다">>
+				<<set _fishingLocationText to "잔교의 나무 판자가 발밑에서 부드럽게 삐걱거린다">>
 			<<case "fishingBeach">>
 				<<set _fishingLocationText to "해안선을 따라 하얀 거품이 밀려들고 밀려난다">>
 			<<case "fishingForestLake">>
@@ -945,7 +945,7 @@
 	<<if _fishingLocation is "fishingPier">>
 		/* Generic */
 		<<addinlineevent 1>>
-			부두에 파도가 <<print either("부딪히는", "부서지는")>> 것을 바라본다.<<stress -1>><<lstress>>
+			잔교에 파도가 <<print either("부딪히는", "부서지는")>> 것을 바라본다.<<stress -1>><<lstress>>
 		<</addinlineevent>>
 		<<addinlineevent 1>>
 			교각 주변에 거품이 <<print either("모여드는", "소용돌이치는")>> 것을 바라본다.<<stress -1>><<lstress>>
@@ -970,7 +970,7 @@
 		/* Raining */
 		<<if Weather.precipitation is "rain">>
 			<<addinlineevent 2>>
-				부두 나무를 두드리는 빗소리를 듣는다.
+				잔교 나무를 두드리는 빗소리를 듣는다.
 			<</addinlineevent>>
 			<<addinlineevent 6>>
 				정자 지붕을 두드리는 빗소리를 듣는다.
@@ -994,13 +994,13 @@
 
 			<<if Weather.dayState is "day">>
 				<<addinlineevent 1>>
-					부두 너머로 번개가 갈라지며 바다를 환히 비춘다.
+					잔교 너머로 번개가 갈라지며 바다를 환히 비춘다.
 				<</addinlineevent>>
 			<</if>>
 
 			<<if Weather.dayState is "dusk">>
 				<<addinlineevent 1>>
-					번개가 부두 위 하늘을 가른다.
+					번개가 잔교 위 하늘을 가른다.
 				<</addinlineevent>>
 			<</if>>
 		<</if>>
@@ -1015,7 +1015,7 @@
 		/* Working Day */
 		<<if Weather.dayState is "day" and Time.weekDay gte 2 and Time.weekDay lte 6>>
 			<<addinlineevent 1>>
-				부두를 따라 상자를 나르는 항만 노동자들을 바라본다.
+				잔교를 따라 상자를 나르는 항만 노동자들을 바라본다.
 			<</addinlineevent>>
 			<<addinlineevent 1>>
 				항만 노동자들이 물 너머로 서로 부르는 소리를 듣는다.
@@ -1034,7 +1034,7 @@
 		/* Dusk */
 		<<if Weather.dayState is "dusk">>
 			<<addinlineevent 1>>
-				부두에서 마지막 빛이 사라지는 것을 바라본다.
+				잔교에서 마지막 빛이 사라지는 것을 바라본다.
 			<</addinlineevent>>
 
 			<<if $docks.status gte 60>>
@@ -1050,7 +1050,7 @@
 		/* Night */
 		<<if Weather.dayState is "night">>
 			<<addinlineevent 1>>
-				그늘진 부두 아래로 물이 찰박이는 소리를 듣는다.
+				그늘진 잔교 아래로 물이 찰박이는 소리를 듣는다.
 			<</addinlineevent>>
 		<</if>>
 

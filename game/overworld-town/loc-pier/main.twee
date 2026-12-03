@@ -1,14 +1,14 @@
 :: Mer Pier
 <<set $outside to 1>><<set $location to "mer_pier">><<set $bus to "merPier">>
 <<run rollIfBaitShopRequestsFishToday()>>
-긴 부두가 바다 위로 뻗어 있고, 소금기에 바랜 널빤지들은 사람들의 발길에 닳아 매끄럽다. 널빤지 틈새로 아래에서 넘실거리는 파도가 보인다. 보행로 끝자락 근처에는 문 위에 "미끼"라는 단어가 걸려 있는 작은 오두막이 있다.
+긴 잔교가 바다 위로 뻗어 있고, 소금기에 바랜 널빤지들은 사람들의 발길에 닳아 매끄럽다. 널빤지 틈새로 아래에서 넘실거리는 파도가 보인다. 보행로 끝자락 근처에는 문 위에 "미끼"라는 단어가 걸려 있는 작은 오두막이 있다.
 <br><br>
 
 <<if $daily?.fishing?.fishingPier?.whitney?.phase is "idle">>
 	<<if ["dusk", "night"].includes(Weather.dayState)>>
 		<<set $daily.fishing.fishingPier.whitney.phase to "finished">>
 	<<elseif Weather.precipitation is "rain">>
-		휘트니와 <<nnpc_his "Whitney">> 친구들은 비를 피해 부두 끝에 있는 정자 아래에 옹기종기 모여앉아, 한 손에는 캔을 들고 가장자리 너머로 낚싯대를 드리우고 있다.
+		휘트니와 <<nnpc_his "Whitney">> 친구들은 비를 피해 잔교 끝에 있는 정자 아래에 옹기종기 모여앉아, 한 손에는 캔을 들고 가장자리 너머로 낚싯대를 드리우고 있다.
 		<br><br>
 	<<else>>
 		휘트니와 <<nnpc_his "Whitney">> 친구들은 손에 캔을 들고 가장자리 너머로 낚싯대를 드리운 채 저 멀리 난간을 따라 흩어져 있다.
