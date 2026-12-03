@@ -46,7 +46,7 @@ docker compose up -d --build       # 8080 포트, 세이브는 server/saves/
 docker compose logs -f
 ```
 
-브라우저로 서버 주소(예: Tailscale 주소 `http://<host>:8080/`)를 열면 `dist/`의 HTML 목록이 뜹니다. 서버는 `dist/`의 HTML과 `img/`만 정적으로 내보내고, 세이브는 `/api/*`로만 다룹니다.
+브라우저로 서버 주소를 열면 `dist/`의 HTML 목록이 뜹니다. compose는 호스트 8080을 `127.0.0.1`에만 묶고 외부 도커 네트워크 `caddy`에 참여하므로, 실제 접속은 별도로 띄운 Caddy 등 리버스 프록시(`reverse_proxy dol-save:8080`)를 거칩니다. 프록시 없이 쓰려면 `ports`를 `"${HOST_PORT:-8080}:8080"`으로 되돌리고 `networks` 항목을 지우면 됩니다. 서버는 `dist/`의 HTML과 `img/`만 정적으로 내보내고, 세이브는 `/api/*`로만 다룹니다.
 
 선택 설정은 `server/.env`에 둡니다.
 
