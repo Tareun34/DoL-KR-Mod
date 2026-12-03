@@ -607,8 +607,7 @@ function applyGeneralSettings(general) {
 
 function applyBeastSettings(settings) {
 	C.beastSettingTypes.forEach(type => {
-		const incoming = settings.beastSettings?.[type];
-		if (!incoming) return;
+		const incoming = settings.beastSettings[type];
 		const target = V.settings.beastSettings[type];
 		target.monsterChance = incoming.monsterChance ?? target.monsterChance;
 		target.hallucinationsOnly = incoming.hallucinationsOnly ?? target.hallucinationsOnly;
@@ -621,8 +620,7 @@ function applyBeastSettings(settings) {
 	});
 
 	C.namedBeasts.forEach(beast => {
-		const incoming = settings.namedBeasts?.[beast];
-		if (!incoming) return;
+		const incoming = settings.namedBeasts[beast];
 		const target = V.settings.namedBeasts[beast];
 		target.monsterChance = incoming.monsterChance ?? target.monsterChance;
 		target.hallucinationsOnly = incoming.hallucinationsOnly ?? target.hallucinationsOnly;
