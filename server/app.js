@@ -1,5 +1,10 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import express from 'express';
+
+// Web app manifest + icons so phones can install the game as a standalone app (no address bar).
+const PWA_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'pwa');
 
 const SLOT_PARAM = /^\d+$/;
 
@@ -126,6 +131,15 @@ export function createApp({ store, distDir, imgDir, token = '' }) {
   // only reachable through the authenticated API.
   app.use(express.static(distDir, { index: false }));
   app.use('/img', express.static(imgDir, { index: false }));
+  app.use(
+    '/pwa',
+    express.static(PWA_DIR, {
+      index: false,
+      setHeaders: (res, file) => {
+        if (file.endsWith('.webmanifest')) res.type('application/manifest+json');
+      },
+    }),
+  );
 
   return app;
 }

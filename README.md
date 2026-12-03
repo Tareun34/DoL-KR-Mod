@@ -48,6 +48,8 @@ docker compose logs -f
 
 브라우저로 서버 주소를 열면 `dist/`의 HTML 목록이 뜹니다. compose는 호스트 8080을 `127.0.0.1`에만 묶고 외부 도커 네트워크 `caddy`에 참여하므로, 실제 접속은 별도로 띄운 Caddy 등 리버스 프록시(`reverse_proxy dol-save:8080`)를 거칩니다. 프록시 없이 쓰려면 `ports`를 `"${HOST_PORT:-8080}:8080"`으로 되돌리고 `networks` 항목을 지우면 됩니다. 서버는 `dist/`의 HTML과 `img/`만 정적으로 내보내고, 세이브는 `/api/*`로만 다룹니다.
 
+휴대폰에서는 HTTPS 주소로 연 뒤 Chrome 메뉴의 "앱 설치"(iOS Safari는 공유 → "홈 화면에 추가")를 누르면 주소창 없는 독립 창으로 열립니다. 서버가 `/pwa/manifest.webmanifest`와 아이콘을 내주고 `devTools/head.html`이 이를 가리킵니다. 서비스 워커는 두지 않으므로 캐시가 없고, 앱은 늘 서버의 현재 `dist/` HTML을 그대로 엽니다(빌드별 버전 관리 불필요).
+
 선택 설정은 `server/.env`에 둡니다.
 
 ```

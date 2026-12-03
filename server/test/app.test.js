@@ -224,3 +224,24 @@ test('only dist and img are served', async () => {
     await close();
   }
 });
+
+test('serves the web app manifest and icons for mobile install', async () => {
+  const { base, close } = await startApp();
+  try {
+    let res = await fetch(`${base}/pwa/manifest.webmanifest`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /application\/manifest\+json/);
+    const manifest = await res.json();
+    assert.equal(manifest.start_url, '/');
+    assert.equal(manifest.display, 'standalone');
+    assert.ok(manifest.icons.some((i) => i.sizes === '192x192'));
+    assert.ok(manifest.icons.some((i) => i.sizes === '512x512'));
+    for (const icon of manifest.icons) {
+      res = await fetch(`${base}${icon.src}`);
+      assert.equal(res.status, 200, icon.src);
+      assert.match(res.headers.get('content-type'), /image\/png/);
+    }
+  } finally {
+    await close();
+  }
+});
