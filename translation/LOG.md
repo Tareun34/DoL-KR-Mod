@@ -76,6 +76,7 @@
 - (2026-12-01) loc-school/library.twee 146·150: 영어 grand<<nnpc_daughter>>를 "손<<nnpc_daughter>>"로 옮겨 "손딸/손아들"이 나오던 것 → 그윌란 성별에 따라 "손녀/손자"로 출력하는 <<print>>로 교체.
 - (2026-12-02) base-system/skill-difficulties.twee 431 `_successVars` 키가 0.5.13.8 자동 병합으로 영어("Physique"…)로 되돌아갔는데 래퍼 위젯(<<physiquedifficulty>> 등 8종)은 한국어 이름("체격"…)을 넘겨서 `$physiqueSuccess`/`$tendingSuccess` 등이 한 번도 설정되지 않음 → 체격·의지력·춤·수영·운동·관리·가사·영어 판정 1,059곳이 "매우 쉬움"이어도 전부 실패(보호소 빗자루 이벤트에서 발견). 병합 전처럼 키를 한국어로 복원. 회귀 테스트 tools/test/test_skill_difficulty_success_vars.py 추가(래퍼 이름 ↔ 키 대조).
 - (2026-12-02) loc-sewers/widgets.twee 363 "Darling, please come home." · morgan.twee 78 "This is for your own good darling." → 모건은 플레이어를 자기 아이(찰스/샬럿)로 착각하므로 연인 호칭 "자기야" 대신 "아가야"(사용자 지적). 같은 파일의 다른 대사는 이미 "얘야/아가".
+- (2026-12-03) loc-danube-homes/work.twee 275 과외 제안 보수 "£10~£150" → 원문 0.5.13.8 "<<printmoney 1000>>~<<printmoney 7500>>"(£10~£75)로 수정. 옛 번역의 수치가 병합 후에도 남아 실제 지급(최대 £75)과 어긋났음(사용자 지적). 매크로 인자 변경이라 check_translation 구조 검사는 의도된 FAIL.
 
 ## 묶음
 
