@@ -741,7 +741,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<set $_slaps to ($consensual is 1 ? ["스친다","어루만진다"].random() : "찰싹 때린다")>>
 					<<if $consensual isnot 1>><<violence 5>><</if>>
 					<<He>>【이가】
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<his>> $_dildocolouredtext【으로로】 당신의 <<bottom>>【을를】
 					<<else>>
 						<<his>> <<print $_hand is "left" ? "왼손" : "오른손">>에 든 $_dildocolouredtext【으로로】 당신의 얼굴을 
@@ -1062,7 +1062,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 
 		<<switch _origin>>
 			<<case "waist">>
-				<<if $position is "wall" and $walltype isnot "front">>
+				<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 					<<combat-tug-clothing "over_lower" $_hand>>
 				<<else>>
 					<<if $_target is "upper">>
@@ -1095,7 +1095,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<neutral 3 _n>>
 		<</switch>>
 
-	<<elseif $walltype isnot "front">>
+	<<elseif !npcWallFront($NPCList[_n])>>
 		<<combat-tug-clothing $_targetslot $_hand>>
 	<</if>>
 <</widget>>
@@ -1171,7 +1171,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<neutral 3 _n>>
 		<</switch>>
 	<<else>>
-		<<if $walltype isnot "front" and $_slot.includes("upper")>>
+		<<if !npcWallFront($NPCList[_n]) and $_slot.includes("upper")>>
 			<<combat-tug-clothing $_slot $_hand>>
 		<</if>>
 	<</if>>
@@ -1755,15 +1755,15 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.under_upper.name【을를】 움켜쥔다.</span>
 			<<neutral 1 _n>>
 			<<set $handtarget to "underupperclothes">>
-		<<elseif $worn.over_lower.name isnot "naked" and $walltype isnot "front">>
+		<<elseif $worn.over_lower.name isnot "naked" and !npcWallFront($NPCList[_n])>>
 			<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.over_lower.name【을를】 움켜쥔다.</span>
 			<<neutral 1 _n>>
 			<<set $handtarget to "overlowerclothes">>
-		<<elseif $worn.lower.name isnot "naked" and $walltype isnot "front">>
+		<<elseif $worn.lower.name isnot "naked" and !npcWallFront($NPCList[_n])>>
 			<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.lower.name【을를】 움켜쥔다.</span>
 			<<neutral 1 _n>>
 			<<set $handtarget to "lowerclothes">>
-		<<elseif $worn.under_lower.name isnot "naked" and $worn.under_lower.state isnot "totheside" and $walltype isnot "front">>
+		<<elseif $worn.under_lower.name isnot "naked" and $worn.under_lower.state isnot "totheside" and !npcWallFront($NPCList[_n])>>
 			<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.under_lower.name【을를】 움켜쥔다.</span>
 			<<neutral 1 _n>>
 			<<set $handtarget to "underlowerclothes">>
@@ -1771,7 +1771,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<span class="purple"><<He>>【이가】 당신의 $worn.butt_plug.name에 <<his>> 손을 얹는다.</span>
 			<<neutral 1 _n>><<set $handtarget to "buttplug">>
 			<<set $handOnButtPlug to true>>
-		<<elseif $worn.genitals.name isnot "naked" and $walltype isnot "front">>
+		<<elseif $worn.genitals.name isnot "naked" and !npcWallFront($NPCList[_n])>>
 			<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.genitals.name【을를】 움켜쥔다.</span>
 			<<neutral 1 _n>>
 			<<set $handtarget to "genitals">>
@@ -1841,7 +1841,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<</if>>
 		<span class="purple">당신의 얼굴 앞에서 그것을 <<print $role is "islander" ? "흔든다" : "휘두른다">>.</span>
 	<<elseif $enemyanger + $rng lte 20>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 당신의 뺨을 쓰다듬는다.
 			<<neutral 10 _n>>
 		<<else>>
@@ -1874,7 +1874,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<</if>>
 	<<elseif $enemyanger + $rng lte 30>>
 		<<set $handtarget to 0>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<if $worn.over_lower.name isnot "naked">>
 				<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.over_lower.name【을를】 움켜쥔다.</span>
 				<<set $handtarget to "overlowerclothes">><<neutral 1 _n>>
@@ -1921,7 +1921,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance breasts>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 35>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 턱을 쥔다.
 			<<neutral 2 _n>>
 		<<else>>
@@ -1967,7 +1967,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance back>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 40>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 머리칼을 쓸어넘긴다.
 			<<neutral 2 _n>>
 		<<else>>
@@ -2019,7 +2019,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance pubic>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 45>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【은는】 벽에 기댄다.
 		<<else>>
 			<<He>>【이가】 당신의 배를 어루만진다.
@@ -2028,7 +2028,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<</if>>
 		<<bodypart_admire_chance back>>
 	<<elseif $enemyanger + $rng lte 50>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 허벅지를 붙잡고 당기지만, 당신은 단단히 끼어 있다.
 			<<neutral 1 _n>>
 			<<bodypart_admire_chance random_thigh>>
@@ -2038,7 +2038,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance forehead>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 55>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 허벅지를 붙잡고 당기지만, 당신은 단단히 끼어 있다.
 			<<neutral 1 _n>>
 			<<bodypart_admire_chance random_thigh>>
@@ -2051,7 +2051,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance forehead>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 60>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 다리를 잡아당기지만, 당신은 단단히 끼어 있다.
 			<<neutral 1 _n>>
 			<<bodypart_admire_chance back>>
@@ -2097,7 +2097,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<set $NPCList[_n].location.head to "head">><<set $mouthtarget to _n>>
 		<<bodypart_admire_chance forehead>>
 	<<elseif $enemyanger + $rng lte 80>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 어깨를 밀며, 얼마나 단단히 끼어 있는지 시험해 본다.
 			<<neutral 2 _n>>
 		<<else>>
@@ -2154,7 +2154,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<neutral 3 _n>>
 			<</if>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 100 and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 100 and !npcWallFront($NPCList[_n])>>
 		<<if !(($player.penisExist and !playerChastity("penis")) or ($player.vaginaExist and !playerChastity("vagina")))>>
 			<<if $worn.over_lower.state is "waist" and setup.clothes.over_lower[clothesIndex('over_lower', $worn.over_lower)].skirt is 0>>
 				<<if $worn.lower.state is "waist" and setup.clothes.lower[clothesIndex('lower', $worn.lower)].skirt is 0>>
@@ -2225,7 +2225,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 			<<bodypart_admire_chance pubic>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 110 and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 110 and !npcWallFront($NPCList[_n])>>
 		<<if $worn.over_lower.name isnot "naked" and !$worn.over_lower.cursed>>
 			<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.over_lower.name【을를】 움켜쥔다.</span>
 			<<combat-set-hand-target _args[0] "overlowerclothes">><<neutral 1 "genitals" _n>>
@@ -2250,7 +2250,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<</if>>
 		<<bodypart_admire_chance pubic>>
 	<<elseif $enemyanger + $rng lte 120>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 당신의 허벅지를 꽉 쥔다.
 			<<violence 1>><<hitstat>><<bruise thigh>>
 			<<bodypart_admire_chance random_thigh>>
@@ -2264,7 +2264,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<elseif $worn.upper.name isnot "naked" and $noupper isnot 1 and !$worn.upper.cursed>>
 				<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.upper.name【을를】 움켜쥔다.</span>
 				<<combat-set-hand-target _args[0] "upperclothes">><<neutral 1 _n>>
-			<<elseif $settings.asphyxiaLevel gte 1 and $nochoke isnot 1 and ($neckuse isnot "hand" or $otherNPChand is "throat") and ($position isnot "wall" or $walltype is "front")>>
+			<<elseif $settings.asphyxiaLevel gte 1 and $nochoke isnot 1 and ($neckuse isnot "hand" or $otherNPChand is "throat") and ($position isnot "wall" or npcWallFront($NPCList[_n]))>>
 				<<if $worn.neck.name is "familiar collar" and $worn.neck.cursed is 1 and $NPCList[_n].fullDescription isnot "Gwylan">>
 					<<set $nochoke to 1>>
 					<span class="purple"><<He>>【이가】 당신의 목을 움켜쥐지만,</span> <span class="green">목걸이에 달린 황금 하트가 <<him>>【을를】 감전시켜 즉시 뒤로 물러선다.</span>
@@ -2279,7 +2279,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 			<<bodypart_admire_chance random_shoulder>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 125 and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 125 and !npcWallFront($NPCList[_n])>>
 		<<if _skirtExposed>>
 			<<if $worn.under_lower.name isnot "naked" and $worn.under_lower.state isnot "totheside">>
 				<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.under_lower.name【을를】 움켜쥔다.</span>
@@ -2320,7 +2320,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 		<</if>>
 		<<bodypart_admire_chance random_bottom>>
-	<<elseif $enemyanger + $rng lte 130 and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 130 and !npcWallFront($NPCList[_n])>>
 		<<if _skirtExposed>>
 			<<if $worn.under_lower.name isnot "naked" and $worn.under_lower.state isnot "totheside">>
 				<span class="purple"><<He>>【이가】 <<his>> <<print _args[0] is "left" ? "왼손" : "오른손">>【으로로】 당신의 $worn.under_lower.name【을를】 움켜쥔다.</span>
@@ -2368,7 +2368,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<bodypart_admire_chance pubic>>
 
 	<<elseif $enemyanger + $rng lte 140>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 당신의 <<bottom>>【을를】 찰싹 때린다.
 			<<violence 1>><<bruise bottom>><<hitstat>>
 			<<bodypart_admire_chance random_bottom>>
@@ -2378,7 +2378,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance forehead>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 160>>
-		<<if $settings.asphyxiaLevel gte 4 and $nochoke isnot 1 and ($neckuse isnot "hand" or $otherNPChand is "throat") and random(1,2) is 1 and ($position isnot "wall" or $walltype is "front")>>
+		<<if $settings.asphyxiaLevel gte 4 and $nochoke isnot 1 and ($neckuse isnot "hand" or $otherNPChand is "throat") and random(1,2) is 1 and ($position isnot "wall" or npcWallFront($NPCList[_n]))>>
 			<<if $worn.neck.name is "familiar collar" and $worn.neck.cursed is 1 and $NPCList[_n].fullDescription isnot "Gwylan">>
 				<<set $nochoke to 1>>
 				<span class="purple"><<He>>【이가】 당신의 목을 움켜쥐지만,</span> <span class="green">목걸이에 달린 황금 하트가 <<him>>【을를】 감전시켜 즉시 뒤로 물러선다.</span>
@@ -2401,7 +2401,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 			<<bodypart_admire_chance random_shoulder>>
 		<<else>>
-			<<if $walltype is "front">>
+			<<if npcWallFront($NPCList[_n])>>
 				<<He>>【이가】 당신의 뺨을 갈긴다.
 				<<violence 10>><<bruise face>><<hitstat>><<set $speechPlayerBeaten to 1>>
 				<<bodypart_admire_chance random_cheek>>
@@ -2412,7 +2412,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 175>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【은는】 당신이 아프든 말든 신경도 쓰지 않고 손톱을 세워 <<breasts>>【을를】 꽉 움켜쥔다.
 			<<violence 10>><<bruise chest>><<hitstat>><<set $speechPlayerBeaten to 1>>
 			<<bodypart_admire_chance back>>
@@ -2422,7 +2422,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance back>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 180>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 당신의 <<breasts>>【을를】 세게 친다.
 			<<violence 10>><<bruise chest>><<hitstat>><<set $speechPlayerBeaten to 1>>
 			<<bodypart_admire_chance back>>
@@ -2432,7 +2432,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance random_thigh>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 185 and !(playerBellySize(true) gte 8)>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 당신의 허벅지를 때린다.
 			<<bruise thigh>><<hitstat>><<violence 10>><<set $speechPlayerBeaten to 1>>
 			<<bodypart_admire_chance random_thigh>>
@@ -2442,7 +2442,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance back>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 190>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>> <<print either("spanks","whacks","slaps","smacks","thwacks")>> your <<bottom>>.
 			<<violence 20>><<bruise bottom>><<hitstat>><<set $speechPlayerBeaten to 1>>
 			<<bodypart_admire_chance random_bottom>>
@@ -2452,7 +2452,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<bodypart_admire_chance breasts>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 195>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 당신의 얼굴에 침을 뱉는다.
 			<<neutral 5 _n>>
 		<<else>>
@@ -2477,7 +2477,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<</if>>
 	<<elseif $enemyanger + $rng gte 196>>
 		<<if _args[0] is "left">>
-			<<if $position is "wall" and $walltype isnot "front">>
+			<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 				<<if $player.penisExist>>
 					<<He>>【이가】 속수무책인 당신의 <<bottom>>【을를】 할퀸다.
 					<<violence 20>><<bruise bottom>><<hitstat>><<set $speechPlayerBeaten to 1>>
@@ -2511,7 +2511,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<</if>>
 			<</if>>
 		<<else>>
-			<<if $position is "wall" and $walltype isnot "front">>
+			<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 				<<if $player.penisExist and (!$player.vaginaExist or random(0,100) gte 50)>>
 					<<He>>【이가】 당신의 회음부를 찌른다.
 					<<violence 20>><<bruise penis>><<hitstat>><<set $speechPlayerBeaten to 1>>
@@ -2577,6 +2577,30 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 	<<elseif $NPCList[_n].state is "chased">>
 		<<man-chased>>
 	<<else>>
+		<!-- 벽 자세 앞/뒤 배치 (KR 모드): 형틀은 이동 가능, 승강기는 0번 앞 고정. front 벽은 전원 앞이라 건너뛴다 -->
+		<<if $position is "wall" and $walltype isnot "front">>
+			<<if $wallSideInit isnot 1>>
+				<<set $wallSideInit to 1>>
+				<<if $walltype is "lift">>
+					<<set $NPCList[0].wallSide to "front">>
+				<<elseif wallSideEnabled() and random(1, 2) is 1>>
+					<<set _wallFrontIndex to random(0, $enemyno - 1)>>
+					<<set $NPCList[_wallFrontIndex].wallSide to "front">>
+					<<print window.KR.getDescriptionKr($NPCList[_wallFrontIndex].fullDescription)>>【이가】 당신 앞에 자리를 잡는다.
+				<</if>>
+			<</if>>
+			<<if npcCanMoveFront($NPCList[_n]) and random(1, 4) is 1>>
+				<<set $NPCList[_n].wallSide to "front">>
+				<<switch random(1, $enemyno gte 2 ? 3 : 2)>>
+				<<case 1>><<He>>【이가】 형틀을 돌아 당신 앞으로 온다.
+				<<case 2>><<He>>【이가】 당신의 머리 쪽으로 걸어와 선다.
+				<<default>><<He>>【이가】 다른 이들에게 자리를 내주고, 당신 앞으로 돌아온다.
+				<</switch>>
+			<<elseif npcCanMoveBack($NPCList[_n]) and random(1, 4) is 1>>
+				<<set $NPCList[_n].wallSide to 0>>
+				<<if random(1, 2) is 1>><<He>>【이가】 다시 당신 뒤로 돌아간다.<<else>><<He>>【이가】 자리를 내주고 당신 뒤쪽으로 물러난다.<</if>>
+			<</if>>
+		<</if>>
 		<!-- HAND SECTION -->
 
 		<<hand_section>>
@@ -5514,7 +5538,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<He>>【은는】 당신의 몸을 ?admires.
 					<<neutral 1 _n>>
 				<<elseif $enemyanger + $rng lte 25>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 <<bottom>>【을를】 ?admires.
 						<<neutral 1 _n>>
 						<<bodypart_admire random_bottom>>
@@ -5524,7 +5548,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire_chance random_shoulder>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 30>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 골반을 ?admires.
 						<<neutral 1 _n>>
 						<<bodypart_admire pubic>>
@@ -5534,7 +5558,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire breasts>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 35>>
-					<<if $walltype is "front">>
+					<<if npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 당신의 얼굴을 ?admires.
 						<<neutral 1 _n>>
 						<<bodypart_admire random_cheek>>
@@ -5544,7 +5568,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire random_thigh>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 40>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 다리를 ?admires.
 						<<neutral 1 _n>>
 						<<bodypart_admire random_thigh>>
@@ -5559,7 +5583,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<He>>【은는】 당신의 <<breasts>>【을를】 음흉하게 쳐다본다.
 					<</if>>
 				<<elseif $enemyanger + $rng lte 45>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 허벅지에 입을 맞춘다.
 						<<neutral 3 _n>>
 						<<bodypart_admire random_thigh>>
@@ -5571,7 +5595,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<namedNpcReaction _n "kissSkin" "forehead">>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 50>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 당신의 골반에 입을 맞춘다.
 						<<neutral 3 _n>>
 						<<bodypart_admire random_bottom>>
@@ -5589,7 +5613,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire random_cheek>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 55>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 허벅지를 핥는다.
 						<<neutral 3 _n>>
 						<<bodypart_admire random_thigh>>
@@ -5607,7 +5631,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire breasts>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 60>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 골반을 핥는다.
 						<<neutral 3 _n>>
 						<<bodypart_admire random_bottom>>
@@ -5616,7 +5640,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<</if>>
 				<<elseif $enemyanger + $rng lte 80>>
 					<<neutral 10 _n>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 다리를 핥는다.
 						<<neutral 3 _n>>
 						<<bodypart_admire random_thigh>>
@@ -5634,7 +5658,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 							<<cheeklick _n>>
 						<</if>>
 					<</if>>
-				<<elseif $enemyanger + $rng lte 84 and $anususe is 0 and $settings.analingusReceivingEnabled and $NPCList[_n].location.head is 0 and $NPCList[_n].location.genitals isnot "genitals" and $walltype isnot "front">>
+				<<elseif $enemyanger + $rng lte 84 and $anususe is 0 and $settings.analingusReceivingEnabled and $NPCList[_n].location.head is 0 and $NPCList[_n].location.genitals isnot "genitals" and !npcWallFront($NPCList[_n])>>
 					<<neutral 10 _n>>
 					<<if $NPCList[_n].location.genitals is "head">>
 						<span class="blue"><<him>>【이가】 당신의 몸 위로 몸을 숙이는 것이 느껴지더니, 이내 당신의 <<bottom>>에 <<his>> 숨결이 닿는 것이 느껴진다.</span>
@@ -5644,7 +5668,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<set $anususe to "othermouth">><<set $anusstate to "othermouthentrance">><<set $NPCList[_n].mouth to "anusentrance">>
 					<<sex 1 "anal" _n>><<set $NPCList[_n].location.head to "genitals">><<set $anustarget to _n>>
 					<<namedNpcReaction _n "kissSkin" "bottom">>
-				<<elseif $enemyanger + $rng lte 92 and $NPCList[_n].location.head is 0 and $NPCList[_n].location.genitals isnot "genitals" and $walltype isnot "front">>
+				<<elseif $enemyanger + $rng lte 92 and $NPCList[_n].location.head is 0 and $NPCList[_n].location.genitals isnot "genitals" and !npcWallFront($NPCList[_n])>>
 					<<neutral 10 _n>>
 					<<if $vaginause is 0 and $NPCList[_n].vagina is 0 and $player.vaginaExist>>
 						<span class="blue"><<He>>【이가】 당신의 옆에 무릎을 꿇는다. 당신의 <<pussy>>에 <<his>> 숨결이 닿는 것이 느껴진다.</span>
@@ -5662,7 +5686,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<He>>【이가】 당신의 피부에 숨을 내쉬자 솜털이 쭈뼛 선다.
 						<<neutral 1>>
 					<</if>>
-				<<elseif $enemyanger + $rng lte 100 and $NPCList[_n].location.head is 0 and $NPCList[_n].location.genitals isnot "genitals" and $walltype isnot "front">>
+				<<elseif $enemyanger + $rng lte 100 and $NPCList[_n].location.head is 0 and $NPCList[_n].location.genitals isnot "genitals" and !npcWallFront($NPCList[_n])>>
 					<<neutral 10 _n>>
 					<<if $penisuse is 0 and $NPCList[_n].penis is 0 and $player.penisExist>>
 						<<if $player.condom>>
@@ -5711,7 +5735,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<neutral 1 _n>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 105>>
-					<<if $position is "wall" and $walltype isnot "front" and $NPCList[_n].location.genitals isnot "genitals">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals isnot "genitals">>
 						<<He>>【은는】 무방비한 당신의 허벅지에 입을 맞추고 <<his>> 혀로 애무한다.
 						<<neutral 10 _n>>
 						<<bodypart_admire random_thigh>>
@@ -5721,7 +5745,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire breasts>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 110>>
-					<<if $position is "wall" and $walltype isnot "front" and $NPCList[_n].location.genitals isnot "genitals">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals isnot "genitals">>
 						<<He>>【은는】 무방비한 당신의 <<bottom>>에 입을 맞추고 부드럽게 깨문다.
 						<<neutral 10 _n>>
 						<<bodypart_admire random_bottom>>
@@ -5739,7 +5763,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire breasts>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 115>>
-					<<if $walltype is "front">>
+					<<if npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 당신의 얼굴에 침을 뱉는다.
 						<<neutral 5 _n>>
 						<<bodypart_admire forehead>>
@@ -5749,7 +5773,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire pubic>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 120>>
-					<<if $walltype is "front">>
+					<<if npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 당신의 등에 침을 뱉는다.
 						<<neutral 5 _n>>
 						<<bodypart_admire back>>
@@ -5759,7 +5783,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire random_bottom>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 130>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 당신의 배에 침을 뱉는다.
 						<<neutral 5 _n>>
 						<<bodypart_admire back>>
@@ -5773,7 +5797,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<namedNpcReaction _n "kissSkin" "chest">>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 135 and $NPCList[_n].location.genitals isnot "genitals">>
-					<<if $walltype is "front">>
+					<<if npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 <<his>> 혀로 당신의 뺨과 턱을 훑는다.
 						<<neutral 5 _n>>
 						<<bodypart_admire random_cheek>>
@@ -5783,7 +5807,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire random_thigh>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 55>>
-					<<if $position is "wall" and $walltype isnot "front">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 무방비한 당신의 허벅지에 침을 뱉는다.
 						<<neutral 5 _n>>
 						<<bodypart_admire random_thigh>>
@@ -5792,8 +5816,8 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<neutral 5 _n>>
 						<<bodypart_admire random_cheek>>
 					<</if>>
-				<<elseif $enemyanger + $rng lte 145 and ($walltype isnot "front" or ($walltype is "front" and $NPCList[_n].location.genitals isnot "head"))>>
-					<<if $walltype is "front">>
+				<<elseif $enemyanger + $rng lte 145 and (!npcWallFront($NPCList[_n]) or (npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals isnot "head"))>>
+					<<if npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 당신의 이마에 <<his>> 입을 맞댄다.
 						<<neutral 5 _n>>
 						<<bodypart_admire forehead>>
@@ -5804,7 +5828,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire random_bottom>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 150>>
-					<<if $walltype isnot "front">>
+					<<if !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 당신의 뺨을 깨문다.
 						<<violence 10>><<hitstat>><<bruise face>>
 						<<bodypart_admire random_cheek>>
@@ -5814,7 +5838,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire random_bottom>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 155>>
-					<<if $walltype isnot "front">>
+					<<if !npcWallFront($NPCList[_n])>>
 						<<He>>【은는】 갈증으로 가득 찬 눈으로 당신의 <<breasts>>【을를】 ?admires.
 						<<neutral 5 _n>>
 						<<bodypart_admire chest>>
@@ -5824,7 +5848,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire pubic>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 160>>
-					<<if $position is "wall" and $walltype isnot "front" and $NPCList[_n].location.genitals isnot "genitals">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals isnot "genitals">>
 						<<He>>【은는】 당신의 허벅지를 깨문다.
 						<<violence 10>><<hitstat>><<bruise thigh>>
 						<<bodypart_admire random_thigh>>
@@ -5838,7 +5862,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<violence 10>><<hitstat>><<bruise tummy>>
 					<<bodypart_admire back>>
 				<<elseif $enemyanger + $rng lte 170>>
-					<<if $position is "wall" and $walltype isnot "front" and $NPCList[_n].location.genitals isnot "genitals">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals isnot "genitals">>
 						<<He>>【은는】 당신의 골반을 깨문다.
 						<<violence 10>><<hitstat>><<bruise tummy>>
 						<<bodypart_admire pubic>>
@@ -5856,7 +5880,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire breasts>>
 					<</if>>
 				<<elseif $enemyanger + $rng lte 180>>
-					<<if $position is "wall" and $walltype isnot "front" and $NPCList[_n].location.genitals isnot "genitals">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals isnot "genitals">>
 						<<He>>【은는】 당신의 허벅지를 깨문다.
 						<<violence 10>><<hitstat>><<bruise thigh>>
 						<<bodypart_admire random_thigh>>
@@ -5874,7 +5898,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 						<<bodypart_admire random_cheek>>
 					<</if>>
 				<<elseif $enemyanger + $rng gte 190>>
-					<<if $position is "wall" and $walltype isnot "front" and $NPCList[_n].location.genitals isnot "genitals">>
+					<<if $position is "wall" and !npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals isnot "genitals">>
 						<<He>>【은는】 당신의 <<bottom>>【을를】 깨문다.
 						<<violence 10>><<hitstat>><<bruise bottom>>
 						<<bodypart_admire random_bottom>>
@@ -5930,7 +5954,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<submission 3 _n>>
 			<</if>>
 		<<else>>
-			<<if $walltype is "front">>
+			<<if npcWallFront($NPCList[_n])>>
 				<<He>>【이가】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【으로로】 당신의 뺨을 철썩 친다.
 				<<submission 2 _n>>
 			<<else>>
@@ -5939,7 +5963,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 25>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 허벅지에 문지른다.
 			<<submission 2 _n>>
 		<<else>>
@@ -5948,7 +5972,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<if playerBellyVisible()>><<set $speechPregnant to 1>><</if>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 30>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 허벅지에 문지른다.
 			<<submission 2 _n>>
 		<<elseif $player.breastsize gte 3>>
@@ -5959,7 +5983,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<submission 2 _n>><<playWithBreasts>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 35>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【으로로】 당신의 뺨을 철썩 친다.
 			<<submission 2 _n>>
 		<<else>>
@@ -5967,7 +5991,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<submission 2 _n>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 40>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【이가】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 허벅지에 문지른다.
 			<<submission 2 _n>>
 		<<elseif $NPCList[_n].mouth is 0>>
@@ -5977,7 +6001,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<He>>【이가】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 허벅지에 문지른다.
 			<<submission 2 _n>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 45 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 45 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<!-- anal -->
 		<<if $player.penisExist or playerHasStrapon()>>
 			<<if $penisuse is 0>>
@@ -6001,7 +6025,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 	<<elseif $enemyanger + $rng lte 60 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head">>
 		<<if $mouthuse is 0>>
 			<<if $penisbitten is 0>>
-				<<if $position isnot "wall">>
+				<<if $position isnot "wall" or npcWallFront($NPCList[_n])>>
 					<<if wearingCondom(_n)>>
 						<<He>>【이가】 <<his>> 자지에서 <<condomDesc _n "the">>【을를】 벗긴다.
 						<<removeNPCCondom _n>>
@@ -6015,7 +6039,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<</if>>
 			<</if>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 70 and $penisuse is 0 and ($player.penisExist or (playerHasStrapon() and !npcHasStrapon(_n))) and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 70 and $penisuse is 0 and ($player.penisExist or (playerHasStrapon() and !npcHasStrapon(_n))) and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<<set $penisuse to "otherpenis">><<set $penisstate to "otherpenisentrance">><<set $NPCList[_n].penis to "penisentrance">><<sex 5 "genital" _n>><<set $penistarget to _n>>
 		<<if $NPCList[_n].chastity.penis.includes("chastity")>>
 			<span class="blue"><<He>>【이가】 구속된 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 자지 가까이 가져간다.</span>
@@ -6024,7 +6048,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<else>>
 			<span class="blue"><<He>>【이가】 <<his>> <<= window.KR.getPenisDescKr($NPCList[_n].penisdesc)>>【을를】 당신의 <<penis>> 가까이 가져간다.</span>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 100 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 100 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<<if $player.vaginaExist and $vaginause is 0 and ($anususe isnot 0 or random(0,100) gte 50)>>
 			<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 				<<if $NPCList[_n].chastity.penis.includes("chastity")>>
@@ -6196,7 +6220,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<</if>>
 	<<elseif $enemyanger + $rng lte 140>>
 		<<if $penisbitten is 0>>
-			<<if $position isnot "wall">>
+			<<if $position isnot "wall" or npcWallFront($NPCList[_n])>>
 				<<if $mouthuse is 0 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head"and !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
 					<<if wearingCondom(_n)>>
 						<<He>>【이가】 <<his>> 자지에서 <<condomDesc _n "the">>【을를】 벗긴다.
@@ -6217,7 +6241,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<neutral 1 _n>>
 			<</if>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 150 and ($penisuse is 0 or $vaginause is 0) and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $settings.footFetishEnabled and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 150 and ($penisuse is 0 or $vaginause is 0) and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $settings.footFetishEnabled and !npcWallFront($NPCList[_n])>>
 		<span class="purple"><<He>>【이가】 <<his>> 발로 당신의 <<genitals>>【을를】 꾹 누른다.</span>
 		<<neutral 5 "genitals" _n>><<violence 1>><<set $NPCList[_n].penis to "footjob">>
 		<<if $player.penisExist and $penisuse is 0>>
@@ -6229,7 +6253,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 				<<set $speechVaginaFoot to 1>>
 			<</if>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 170 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 170 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<<if $anususe is 0 and $settings.analEnabled>>
 			<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 				<<if $NPCList[_n].chastity.penis.includes("chastity")>>
@@ -6263,7 +6287,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 			<<set $NPCList[_n].location.genitals = "genitals">>
 		<</if>>
-	<<elseif $enemyanger + $rng gte 171 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng gte 171 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<<if $player.vaginaExist and $vaginause is 0 and (!$player.penisExist or $anususe isnot 0 or random(0,100) gte 50)>>
 			<<if $NPCList[_n].condom?.willUse is true and $NPCList[_n].condom.worn is false and !$NPCList[_n].penisdesc.includes("strap-on")>>
 				<<if $NPCList[_n].chastity.penis.includes("chastity")>>
@@ -6349,7 +6373,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<<He>>【은는】 <<his>> 보지를 문지른다.
 		<<neutral 3 _n>><<set $speechVaginaFlaunt to 1>>
 	<<elseif $enemyanger + $rng lte 50 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals"
-			and ($player.penisExist or playerHasStrapon()) and $penisuse is 0 and $settings.analEnabled and $walltype isnot "front">>
+			and ($player.penisExist or playerHasStrapon()) and $penisuse is 0 and $settings.analEnabled and !npcWallFront($NPCList[_n])>>
 		<<if $NPCList[_n].condom?.willUse is true and !$player.condom and $parasite.penis.name is undefined and
 		$worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1>>
 			<<if playerChastity("penis")>>
@@ -6363,7 +6387,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<span class="blue"><<He>>【이가】 당신의 위에 올라타, <<his>> 엉덩이를 당신의 <<penis>>에 비빈다.</span>
 		<<neutral 5 "genitals">><<set $penisuse to "otheranus">><<set $NPCList[_n].vagina to "otheranusentrance">><<set $penisstate to "otheranusentrance">><<set $speechNPCAnusEntrance to 1>><<set $penistarget to _n>>
 		<<set $NPCList[_n].location.genitals = "genitals">>
-	<<elseif $enemyanger + $rng lte 60 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head" and $mouthuse is 0 and ($position isnot "wall" or $walltype is "front") and !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
+	<<elseif $enemyanger + $rng lte 60 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head" and $mouthuse is 0 and ($position isnot "wall" or npcWallFront($NPCList[_n])) and !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
 		<<if $rng % 5 is 0 and $settings.facesitEnabled>>
 			<<if $position is "doggy">>
 				<<He>>【은는】 부드럽게 당신을 뒤로 눕힌다.
@@ -6387,7 +6411,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<span class="pink">입구에서 넥타르가 반짝인다.</span>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 70>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【은는】 당신의 뺨에 <<his>> 보지를 문지른다.
 			<<neutral 10 _n>>
 		<<else>>
@@ -6401,14 +6425,14 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<span class="lblue"><<He>>【이가】 <<his>> 손가락으로 <<his>> 음순을 누른다.</span>
 		<<neutral 1 _n>><<set $enemyarousal += 10>><!-- <<set $NPCList[_n].vagina to "righthand">><<set $NPCList[_n].righthand to "othervagina">> -->
 	<<elseif $enemyanger + $rng lte 80>>
-		<<if $walltype is "front">>
+		<<if npcWallFront($NPCList[_n])>>
 			<<He>>【은는】 당신의 뺨에 <<his>> 보지를 문지른다.
 			<<neutral 10 _n>>
 		<<else>>
 			<<He>>【은는】 당신의 허벅지에 <<his>> 보지를 문지른다.
 			<<neutral 10 _n>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 100 and $penisuse is 0 and ($player.penisExist or playerHasStrapon()) and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 100 and $penisuse is 0 and ($player.penisExist or playerHasStrapon()) and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<!-- mount and prepare for vaginal sex -->
 		<<set $penisuse to "othervagina">><<set $NPCList[_n].vagina to "penisentrance">><<set $penisstate to "entrance">><<set $penistarget to _n>>
 		<<if $NPCList[_n].condom?.willUse is true and !$player.condom and $parasite.penis.name is undefined>>
@@ -6422,12 +6446,12 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 		<</if>>
 		<span class="blue"><<He>>【이가】 당신의 위에 올라타고, <<his>> 보지가 당신의 <<penis>> 가까이 맴돈다.</span>
 		<<set $NPCList[_n].location.genitals = "genitals">>
-	<<elseif $enemyanger + $rng lte 100 and $vaginause is 0 and $player.vaginaExist and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 100 and $vaginause is 0 and $player.vaginaExist and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<!-- tribbing -->
 		<<set $vaginause to "othervagina">><<set $vaginastate to "othervaginaentrance">><<set $NPCList[_n].vagina to "vaginaentrance">><<sex 5 "genital" _n>><<set $vaginatarget to _n>>
 		<span class="blue"><<He>>【이가】 <<his>> 보지를 당신의 것에 가까이 댄다.</span>
 		<<set $NPCList[_n].location.genitals = "genitals">><<set $speechTribEntrance to 1>>
-	<<elseif $enemyanger + $rng lte 120 and $penisuse is 0 and ($player.penisExist or playerHasStrapon()) and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !playerChastity("penis") and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 120 and $penisuse is 0 and ($player.penisExist or playerHasStrapon()) and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !playerChastity("penis") and !npcWallFront($NPCList[_n])>>
 		<!-- forceful vaginal sex -->
 		<<set $penisuse to "othervagina">><<set $NPCList[_n].vagina to "penisimminent">><<set $penisstate to "imminent">><<set $penistarget to _n>>
 		<<if $NPCList[_n].condom?.willUse is true and !$player.condom and $parasite.penis.name is undefined>>
@@ -6447,13 +6471,13 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<span class="purple"><<He>>【이가】 당신의 골반에 다리를 감고, 당신의 <<genitals>>에 <<his>> 보지를 밀착시킨다.</span>
 		<</if>>
 		<<set $NPCList[_n].location.genitals = "genitals">>
-	<<elseif $enemyanger + $rng lte 120 and $vaginause is 0 and $player.vaginaExist and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 120 and $vaginause is 0 and $player.vaginaExist and $worn.under_lower.vagina_exposed is 1 and $worn.lower.vagina_exposed is 1 and $worn.over_lower.vagina_exposed is 1 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !npcWallFront($NPCList[_n])>>
 		<!-- forceful tribbing -->
 		<<set $vaginause to "othervagina">><<set $vaginastate to "othervaginaimminent">><<set $NPCList[_n].vagina to "vaginaimminent">><<sex 20 "genital" _n>><<set $vaginatarget to _n>>
 		<span class="purple"><<He>>【이가】 <<his>> 보지를 당신의 것에 가까이 갖다댄다.</span>
 		<<set $NPCList[_n].location.genitals = "genitals">>
 	<<elseif $enemyanger + $rng lte 140 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals">>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【은는】 당신의 튀어나온 <<bottom>> 위에 앉아, 고통스러울 정도로 짓누른다.
 			<<violence 3>>
 		<<elseif $mouthuse is 0>>
@@ -6463,7 +6487,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<He>>【은는】 <<his>> 허벅지로 당신의 허벅지를 꽉 조이며 비벼댄다.
 			<<violence 3>>
 		<</if>>
-	<<elseif $enemyanger + $rng lte 160 and ($penisuse is 0 or $vaginause is 0) and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $settings.footFetishEnabled and $walltype isnot "front">>
+	<<elseif $enemyanger + $rng lte 160 and ($penisuse is 0 or $vaginause is 0) and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and $settings.footFetishEnabled and !npcWallFront($NPCList[_n])>>
 		<!-- foot job -->
 		<span class="purple"><<He>>【이가】 당신의 <<genitals>>에 <<his>> 발을 짓누른다.</span>
 		<<neutral 5 "genitals" _n>><<violence 1>><<set $NPCList[_n].vagina to "footjob">>
@@ -6477,7 +6501,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 		<</if>>
 	<<elseif $enemyanger + $rng lte 180 and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals" and !(playerBellySize(true) gte 8)>>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<He>>【은는】 당신의 <<bottom>>【을를】 걷어찬다.
 			<<violence 10>><<hitstat>><<bruise bottom>>
 		<<else>>
@@ -6489,7 +6513,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<<set $pullaway to 0>>
 			<<his>> 보지에서 타액이 뚝뚝 떨어진다.
 		<<else>>
-			<<if $position is "wall" and $walltype isnot "front" and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals">>
+			<<if $position is "wall" and !npcWallFront($NPCList[_n]) and $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals">>
 				<<if $player.penisExist>>
 					<<He>>【은는】 당신의 <<penis>>【을를】 걷어찬다.
 					<<violence 20>><<hitstat>><<bruise penis>><<set $speechPlayerBeaten to 1>>
@@ -6497,7 +6521,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<He>>【은는】 당신의 <<pussy>>【을를】 걷어찬다.
 					<<violence 20>><<hitstat>><<bruise vagina>><<set $speechPlayerBeaten to 1>>
 				<</if>>
-			<<elseif $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head" and $mouthuse is 0 and ($position isnot "wall" or $walltype is "front") and !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
+			<<elseif $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head" and $mouthuse is 0 and ($position isnot "wall" or npcWallFront($NPCList[_n])) and !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
 				<<if $rng % 2 is 0 and $settings.facesitEnabled>>
 					<<if $position is "doggy">>
 						<<He>>【은는】 당신을 뒤로 눕힌다.
@@ -6524,7 +6548,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 			<</if>>
 		<</if>>
 	<<elseif $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "genitals">>
-		<<if $position is "wall" and $walltype isnot "front">>
+		<<if $position is "wall" and !npcWallFront($NPCList[_n])>>
 			<<if $player.penisExist>>
 				<<He>>【은는】 당신의 <<penis>>【을를】 걷어찬다.
 				<<violence 20>><<hitstat>><<bruise penis>><<set $speechPlayerBeaten to 1>>

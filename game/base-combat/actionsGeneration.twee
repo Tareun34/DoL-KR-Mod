@@ -1318,7 +1318,7 @@
 	<<else>>
 		<<switch _mouthOptions>>
 			<<case "free">>
-				<<if $head isnot "grappled" and $head isnot "bound" and ($position isnot "wall" or $walltype is "front")>>
+				<<if $head isnot "grappled" and $head isnot "bound" and $position isnot "wall">>
 					<<if !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
 						<<if $chestuse is "penis">>
 							<<set _mouthaction["키스한다"] to "peniskiss">>

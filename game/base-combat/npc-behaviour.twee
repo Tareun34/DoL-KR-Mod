@@ -41,6 +41,8 @@
 <<widget "stuck_in_wall_oral">>
 	<<set $position to "wall">>
 	<<set $walltype to "front">>
+	<!-- KR 모드: 앞 노출 전제 장면. 경찰서 Pillory Oral처럼 walltype을 pillory로 덮어써도 0번은 앞에서 시작한다 -->
+	<<set $NPCList[0].wallSide to "front">><<set $wallSideInit to 1>>
 	<<set $anususe to "none">>
 	<<set $vaginause to "none">>
 	<<set $penisuse to "none">>

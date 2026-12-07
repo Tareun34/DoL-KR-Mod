@@ -78,6 +78,13 @@
 			<<else>>
 				당신은 벽 안에 갇힌 채, 무방비한 상태로 뒤태를 훤히 내놓고 있다.
 			<</if>>
+			<<if $walltype isnot "front">>
+				<<for _wallSideI to 0; _wallSideI lt $enemyno; _wallSideI++>>
+					<<if $NPCList[_wallSideI].wallSide is "front">>
+						<<print window.KR.getDescriptionKr($NPCList[_wallSideI].fullDescription)>>【이가】 당신 앞에 서 있다.
+					<</if>>
+				<</for>>
+			<</if>>
 		<</if>>
 
 		<<effectspain>>
