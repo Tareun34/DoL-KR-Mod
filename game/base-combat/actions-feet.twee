@@ -47,7 +47,7 @@
 		<<if $consensual is 1 and (!hasSexStat("promiscuity", 3) and $enemytype is "man" or !hasSexStat("deviancy", 3) and $enemytype isnot "man") and !$promiscuityIgnore>>
 			<!-- Do Nothing -->
 		<<elseif _stanceCheck isnot "topface">>
-			<<if $NPCList[$feettarget].penis is 0>>
+			<<if $NPCList[$feettarget].penis is 0 and $NPCList[$feettarget].location.genitals is 0>>
 				<<if $NPCList[$feettarget].chastity.penis.includes("chastity")>>
 					<<set _feetaction["상대의 " + $NPCList[$feettarget].chastity.penis + "【을를】 발로 누른다"] to "grab">>
 				<<elseif !($leftleg isnot 0 or $rightleg isnot 0)>>
@@ -55,7 +55,7 @@
 				<</if>>
 			<</if>>
 
-			<<if $NPCList[$feettarget].vagina is 0>>
+			<<if $NPCList[$feettarget].vagina is 0 and $NPCList[$feettarget].location.genitals is 0>>
 				<<if $NPCList[$feettarget].chastity.vagina.includes("chastity")>>
 					<<set _feetaction["상대의 " + $NPCList[$feettarget].chastity.vagina + "【을를】 발로 누른다"] to "vaginagrab">>
 				<<else>>
