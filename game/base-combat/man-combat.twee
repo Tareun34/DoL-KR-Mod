@@ -6497,7 +6497,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 					<<He>>【은는】 당신의 <<pussy>>【을를】 걷어찬다.
 					<<violence 20>><<hitstat>><<bruise vagina>><<set $speechPlayerBeaten to 1>>
 				<</if>>
-			<<elseif $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head" and $mouthuse is 0 and !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
+			<<elseif $NPCList[_n].location.genitals is 0 and $NPCList[_n].location.head isnot "head" and $mouthuse is 0 and ($position isnot "wall" or $walltype is "front") and !$worn.face.type.includes("face_covering") and !$worn.face.type.includes("gag")>>
 				<<if $rng % 2 is 0 and $settings.facesitEnabled>>
 					<<if $position is "doggy">>
 						<<He>>【은는】 당신을 뒤로 눕힌다.

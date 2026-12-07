@@ -125,6 +125,8 @@
 
 	<<if $consensual is 1 and (!hasSexStat("promiscuity", 4) and $enemytype is "man" or !hasSexStat("deviancy", 4) and $enemytype isnot "man") and !$promiscuityIgnore>>
 		<!-- Do Nothing -->
+	<<elseif $position is "wall" and $walltype isnot "front">>
+		<!-- 뒤 노출형 벽 자세(형틀 등): 머리가 고정돼 플레이어가 먼저 입을 가져갈 수 없다 -->
 	<<elseif _stanceCheck is "top">>
 		<!-- Do Nothing -->
 	<<else>>
@@ -148,6 +150,8 @@
 
 	<<if $consensual is 1 and (!hasSexStat("promiscuity", 3) and $enemytype is "man" or !hasSexStat("deviancy", 3) and $enemytype isnot "man") and !$promiscuityIgnore>>
 		<!-- Do Nothing -->
+	<<elseif $position is "wall" and $walltype isnot "front">>
+		<!-- 뒤 노출형 벽 자세: 가슴에도 먼저 입을 가져갈 수 없다 -->
 	<<elseif _stanceCheck is "topface">>
 		<!-- Do Nothing -->
 	<<elseif !$gloryhole>>

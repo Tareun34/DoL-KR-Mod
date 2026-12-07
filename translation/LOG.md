@@ -83,6 +83,7 @@
 - (2026-12-03) 학교 탈의실 "No one gives you a second glance, assuming you're one of the girls" 4곳을 "다들 당신을 여학생 중 한 명으로 여기는지, 아무도 눈여겨보지 않는다"로 손봄. 줄 끝에 따로 붙던 "지난 임신 소문 때문에"는 문장 앞으로 옮김 (loc-school/changing-rooms.twee).
 - (2026-12-03) 휴대폰 설치형 앱(PWA): server/pwa/에 manifest·아이콘(16px 파비콘을 정수배 확대한 192/512px) 추가, app.js가 /pwa/로 서빙, head.html에 manifest·apple-touch-icon·web-app-capable 메타 추가. 서비스 워커 없음(캐시 없음).
 - (2026-12-07) 전투 발 행동: 양성 NPC가 자지(또는 보지)를 PC에 쓰는 중에도 다른 쪽 성기를 발로 잡는 선택지가 뜨던 것 수정. feetgrabnew의 자지·보지 분기에 location.genitals is 0 조건 추가 (base-combat/actions-feet.twee, 2줄). 원본도 같은 구멍이며 손·입 선택지와 동일한 검사로 맞춤.
+- (2026-12-07) 벽 자세(형틀·엘리베이터·일반 벽 등 뒤 노출형, front 제외) 구조 정리 1단계: 플레이어가 먼저 입을 가져가는 선택지(상대의 자지/보지/가슴에 입술을 가져간다, 피부에 입맞춘다, 입술을 가져간다)를 숨김 (actions-mouth.twee oralnew 2분기, actionsGeneration.twee 1줄). NPC 보지가 PC 입으로 떨어지던 vaginainit 일반 분기에도 같은 벽 검사 추가 (man-combat.twee 6500행). 원본은 벽 자세를 "뒤만 노출"로 가정하면서 플레이어 입 선택지만 빠져 있어 한 NPC가 앞뒤에 동시에 서는 69 자세가 났었음.
 
 ## 묶음
 
