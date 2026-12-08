@@ -496,7 +496,7 @@ setup.pills = [
 		onTakeMessage: "정신병원에서 처방받은 알약을 삼킨다. 머리가 멍해진다.",
 		warning_label:
 			"<span class='hpi_notice_label'>알림: 이 약의 실험 단계에서 확인된 부작용은 없었으며, 모든 안전 규정을 통과했습니다. <span class='hpi_blur unselectable'>이 제약회사 때문에 내가 끝장날 것 같군. 부작용이 없다고? 대체 누굴 속이려는 거야?!</span></span>",
-		indicators: ["<span class='hpi_indic_green'>++ 통제력</span>", "<span class='hpi_indic_blue'>- 성지식</span>"],
+		indicators: ["<span class='hpi_indic_green'>++ 통제력</span>", "<span class='hpi_indic_blue'>- 자각</span>"],
 		autoTake() {
 			return V.sexStats.pills["pills"][this.name].autoTake;
 		},
@@ -526,7 +526,7 @@ setup.pills = [
 		onTakeMessage: "하퍼 의사가 처방한 알약을 삼킨다. 어지럽다.",
 		warning_label:
 			"경고: 최대 용량에 도달했을 때의 부작용은 충분히 연구되지 않았습니다. 신중히 복용하십시오. <span class='hpi_blur'></span>",
-		indicators: ["<span class='hpi_indic_green'>+ 통제력</span>", "<span class='hpi_indic_blue'>- 성지식</span>"],
+		indicators: ["<span class='hpi_indic_green'>+ 통제력</span>", "<span class='hpi_indic_blue'>- 자각</span>"],
 		autoTake() {
 			return V.sexStats.pills["pills"][this.name].autoTake;
 		},

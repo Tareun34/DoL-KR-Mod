@@ -72,7 +72,7 @@ setup.shopDetails = {
 	dark: {
 		name: "타락",
 		desc: "마을의 신앙심으론 받아들이기 힘든 복장입니다.",
-		details: "성지식의 증감 폭을 키워줍니다.",
+		details: "자각의 증감 폭을 키워줍니다.",
 	},
 	binding: {
 		name: "구속",
@@ -256,7 +256,7 @@ setup.shopDetails = {
 	esoteric: {
 		name: "계몽",
 		desc: "있을 수 없는 것을 보여줍니다.",
-		details: "성지식 수치, 트라우마, 환각제 복용 여부와 상관없이 환각을 보게 합니다.",
+		details: "자각 수치, 트라우마, 환각제 복용 여부와 상관없이 환각을 보게 합니다.",
 	},
 	unstealthy: {
 		name: "눈에 띔",

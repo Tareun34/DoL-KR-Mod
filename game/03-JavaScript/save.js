@@ -1171,7 +1171,7 @@ window.settingNameFromVarName = function (varName) {
 		case "hairlength":
 			return "머리 길이";
 		case "awareselect":
-			return "성지식";
+			return "자각";
 		case "background":
 			return "배경";
 		case "startingseason":

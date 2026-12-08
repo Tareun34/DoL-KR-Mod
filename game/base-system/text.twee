@@ -2409,7 +2409,7 @@
 <<widget "combataware">>
 	<<if !$settings.blindStatsEnabled>>
 		<<set _color to ["","teal","lblue","blue","purple","pink"][_args[0]]>>
-		<span @class="_color">성지식 _args[0]</span>
+		<span @class="_color">자각 _args[0]</span>
 	<</if>>
 <</widget>>
 
@@ -6774,7 +6774,7 @@ Argument 2, where appropriate, determines whether it's the player undressing the
 			<<case "beauty">><<set $_statText to "미모가">>
 			<<case "physique">><<set $_statText to "체격이">>
 			<<case "willpower">><<set $_statText to "의지력이">>
-			<<case "awareness">><<set $_statText to "성지식이">>
+			<<case "awareness">><<set $_statText to "자각이">>
 			<<case "skulduggery">><<set $_statText to "속임수 실력이">>
 			<<case "dancing">><<set $_statText to "춤 실력이">>
 			<<case "swimming">><<set $_statText to "수영 실력이">>

@@ -455,7 +455,7 @@
 					name: "거울의 광기",
 					colour: () => V.awareness < 200 ? "blue" : "blue",
 					has: $asylum_mirror gte 5,
-					text: "거울을 보면 하루에 한 번 경계심과 트라우마가 감소합니다. 경계심이 낮을 때만 활성화됩니다.",
+					text: "거울을 보면 하루에 한 번 자각과 트라우마가 감소합니다. 자각이 낮을 때만 활성화됩니다.",
 					textColour: () => V.awareness < 200 ? "blue" : "black",
 				},
 				{
@@ -1250,7 +1250,7 @@
 					colour: "",
 					style: `background: linear-gradient(to right,rgb(187, 214, 221) 0%,rgb(255, 252, 217) 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;`,
 					has: V.hypnosis_traits.insight gte 1,
-					text: "높은 인식은 더 이상 환각을 일으키지 않습니다. 대신 낮은 인식이 환각을 유발합니다.",
+					text: "높은 자각은 더 이상 환각을 일으키지 않습니다. 대신 낮은 자각이 환각을 유발합니다.",
 					meter: {
 						has: V.hypnosisTimers.insight,
 						hide: V.hypnosis_traits.devotion >= 5,
@@ -1327,7 +1327,7 @@
 					name: "엘크의 흉터",
 					colour: "red",
 					has: $auriga_scar is 1,
-					text: "보이지 않는 상처가 당신의 심장 주위를 맴돕니다. 트라우마와 인식이 시간이 지남에 따라 증가합니다. 순결도가 시간이 지남에 따라 감소합니다.",
+					text: "보이지 않는 상처가 당신의 심장 주위를 맴돕니다. 트라우마와 자각이 시간이 지남에 따라 증가합니다. 순결도가 시간이 지남에 따라 감소합니다.",
 					textColour: "red",
 				},
 				{

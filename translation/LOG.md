@@ -85,6 +85,7 @@
 - (2026-12-07) 전투 발 행동: 양성 NPC가 자지(또는 보지)를 PC에 쓰는 중에도 다른 쪽 성기를 발로 잡는 선택지가 뜨던 것 수정. feetgrabnew의 자지·보지 분기에 location.genitals is 0 조건 추가 (base-combat/actions-feet.twee, 2줄). 원본도 같은 구멍이며 손·입 선택지와 동일한 검사로 맞춤.
 - (2026-12-07) 벽 자세(형틀·엘리베이터·일반 벽 등 뒤 노출형, front 제외) 구조 정리 1단계: 플레이어가 먼저 입을 가져가는 선택지(상대의 자지/보지/가슴에 입술을 가져간다, 피부에 입맞춘다, 입술을 가져간다)를 숨김 (actions-mouth.twee oralnew 2분기, actionsGeneration.twee 1줄). NPC 보지가 PC 입으로 떨어지던 vaginainit 일반 분기에도 같은 벽 검사 추가 (man-combat.twee 6500행). 원본은 벽 자세를 "뒤만 노출"로 가정하면서 플레이어 입 선택지만 빠져 있어 한 NPC가 앞뒤에 동시에 서는 69 자세가 났었음.
 - (2026-12-07) 벽 자세 2단계: 앞/뒤 판정을 장면 단위(`$walltype is "front"`)에서 NPC 단위(`npcWallFront($NPCList[_n])`, combat.js 도우미 5개 + tools/test/wall-side.test.js)로 바꿔 man-combat.twee 가드 86곳을 치환. 앞쪽 NPC는 기존 front 분기(머리·상체·입에 들이대기)를, 뒤쪽 NPC는 기존 벽 분기를 그대로 씀. 형틀(pillory/cleanpillory)은 조우 시 50%로 한 명이 앞에서 시작하고 매 턴 25%로 앞으로/뒤로 오감(NPC가 완전히 놀고 있고 앞자리가 비고 PC 입이 빌 때, 1:1 포함). 승강기(lift)는 원문대로 0번 앞·1번 뒤 고정. wall·horse_pillory·front 장면은 동작 불변. stuck_in_wall_oral이 0번에 앞 표시를 남겨 경찰서 Pillory Oral(walltype을 pillory로 덮어씀)도 0번이 앞에서 시작. NPC 자지→입 진입(penisinit 2곳)을 앞쪽 NPC에 허용. 플레이어 입 시작 차단은 front 포함 모든 벽으로 확대. 야수 전투(beast.twee)는 미반영. 결정 기록은 위키 DoL-KR-Mod 주제.
+- (2026-12-08) 용어: Awareness 스탯 이름을 "성지식"에서 "자각"으로 변경. 원문은 성지식에 한정되지 않고 고수치에서 환각·초자연 인지까지 겸하는 완곡한 이름이라 그 폭을 살림. "성지식" 20곳(특성 창·증감 표시·알약·상점·팁·설정·통계·디버그·save.js)과 같은 스탯을 "인식"(정신병원 안내, 호수 환각제 안내, 특성 2건, 치트, 디버그)·"경계심"(거울의 광기 특성)으로 달리 옮겼던 8곳을 통일. 단계별 설명문과 설정 툴팁("성에 대해 어느 정도 알고 있는지")은 그대로.
 
 ## 묶음
 

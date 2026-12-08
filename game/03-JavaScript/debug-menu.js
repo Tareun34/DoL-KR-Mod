@@ -1334,11 +1334,11 @@ setup.debugMenu.eventList = {
 			widgets: [`<<set $physique += 2000>>`],
 		},
 		{
-			link: [`성지식 증가`, stayOnPassageFn],
+			link: [`자각 증가`, stayOnPassageFn],
 			widgets: [`<<set $awareness += 200>>`],
 		},
 		{
-			link: [`성지식 감소`, stayOnPassageFn],
+			link: [`자각 감소`, stayOnPassageFn],
 			widgets: [`<<set $awareness -= 200>>`],
 		},
 		{

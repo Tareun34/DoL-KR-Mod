@@ -475,37 +475,37 @@ statDisplay.create("lawareness", () => {
 	if (V.innocencestate === 1) {
 		return statDisplay.statChange("순수함", 1, "blue");
 	}
-	return statDisplay.statChange("성지식", -1, "blue");
+	return statDisplay.statChange("자각", -1, "blue");
 });
 statDisplay.create("llawareness", () => {
 	if (V.innocencestate === 1) {
 		return statDisplay.statChange("순수함", 2, "blue");
 	}
-	return statDisplay.statChange("성지식", -2, "blue");
+	return statDisplay.statChange("자각", -2, "blue");
 });
 statDisplay.create("lllawareness", () => {
 	if (V.innocencestate === 1) {
 		return statDisplay.statChange("순수함", 3, "blue");
 	}
-	return statDisplay.statChange("성지식", -3, "blue");
+	return statDisplay.statChange("자각", -3, "blue");
 });
 statDisplay.create("gawareness", () => {
 	if (V.innocencestate === 1) {
 		return statDisplay.statChange("순수함", -1, "blue");
 	}
-	return statDisplay.statChange("성지식", 1, "lblue");
+	return statDisplay.statChange("자각", 1, "lblue");
 });
 statDisplay.create("ggawareness", () => {
 	if (V.innocencestate === 1) {
 		return statDisplay.statChange("순수함", -2, "blue");
 	}
-	return statDisplay.statChange("성지식", 2, "lblue");
+	return statDisplay.statChange("자각", 2, "lblue");
 });
 statDisplay.create("gggawareness", () => {
 	if (V.innocencestate === 1) {
 		return statDisplay.statChange("순수함", -3, "blue");
 	}
-	return statDisplay.statChange("성지식", 3, "lblue");
+	return statDisplay.statChange("자각", 3, "lblue");
 });
 
 statDisplay.create("lspurity", () => {
