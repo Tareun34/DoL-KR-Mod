@@ -1203,6 +1203,15 @@
 				<<set _bodyPartOptions[_text_output.toUpperFirst()] to _label>>
 			<</if>>
 		<</for>>
+		<<set _listBoxOptions to {}>>
+		<<for _k, _v range _bodyWritingOptions[$bodywritingSet]>>
+			<<if $bodywritingSet is "Debug">>
+				<<set _label to (_v.writingKr ? _v.writingKr : _k)>>
+				<<set _listBoxOptions[_label] to _v>>
+			<<else>>
+				<<set _listBoxOptions[_k] to _v>>
+			<</if>>
+		<</for>>
 		<<if $debug>>
 			적을 내용:
 			<<listbox "_bodyWritingDebugSelected">>
