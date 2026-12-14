@@ -39,18 +39,18 @@
 	<<set _rng to random(1, 5)>>
 	<<switch _rng>>
 		<<case 1>>
-			하지만 바닥에 빈티지 잡지가 한 권 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 10>>
+			하지만 바닥에 빈티지 잡지가 한 권 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 1>>
 		<<case 2>>
 			<<wearProp "cash two">>
-			하지만 옆 테이블에 외국 지폐 £20가 놓여 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 20>>
+			하지만 옆 테이블에 외국 지폐 £20가 놓여 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 2>>
 		<<case 3>>
 			<<wearProp "pearl necklace">>
-			하지만 옆 테이블에 진주 목걸이가 놓여 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 30>>
+			하지만 옆 테이블에 진주 목걸이가 놓여 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 5>>
 		<<case 4>>
-			하지만 옆 테이블에 금 커프스 단추 한 쌍이 놓여 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 40>>
+			하지만 옆 테이블에 금 커프스 단추 한 쌍이 놓여 있다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 10>>
 		<<default>>
 			<<wearProp "honeycomb ring">>
-			하지만 옆 테이블에 빈티지 반지가 하나 있다. 이상한 벌집 모양이지만 진짜 금으로 만들어졌다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 80>>
+			하지만 옆 테이블에 빈티지 반지가 하나 있다. 이상한 벌집 모양이지만 진짜 금으로 만들어졌다. 암시장에서 어느 정도 가치가 있을지도 모른다.<<set _blackmoney += 30>>
 	<</switch>>
 	<br><br>
 
@@ -87,10 +87,10 @@
 		<<link [[이 아파트를 조사한다|Flats Sneak Investigate]]>><</link>>
 		<br>
 	<<else>>
-		아파트에서 귀중품을 찾아보니, 매트리스 밑에서 <<printmoney 3000>>을 발견한다.
+		아파트에서 귀중품을 찾아보니, 매트리스 밑에서 <<printmoney 500>>을 발견한다.
 		<br><br>
 
-		<<link [[가져간다|Flats]]>><<moneyGain 30>><<crimeUp 30 "petty">><</link>><<crime "petty">>
+		<<link [[가져간다|Flats]]>><<moneyGain 5>><<crimeUp 5 "petty">><</link>><<crime "petty">>
 		<br>
 		<<link [[그대로 둔다|Flats]]>><</link>>
 		<br>
@@ -139,7 +139,7 @@
 	소파에서 <<person>>【이가】 코를 골고 있다. 당신은 발소리를 죽이며 훔칠 만한 것을 찾는다. 침실에서 보석 상자를 발견한다. 대단한 것은 아니지만, 암시장에서 어느 정도 값은 쳐줄지도 모른다.
 	<br><br>
 
-	<<link [[가져간다|Flats Sneak Snore]]>><<set $blackmoney += 30>><<crimeUp 30 "thievery">><</link>><<crime "thievery">>
+	<<link [[가져간다|Flats Sneak Snore]]>><<set $blackmoney += 10>><<crimeUp 10 "thievery">><</link>><<crime "thievery">>
 	<br>
 	<<link [[나간다|Flats]]>><<endevent>><</link>>
 	<br>
@@ -150,20 +150,20 @@
 	구운 채소 냄새가 풍겨온다. <<person>>【이가】 부엌에 서서, 창밖을 내다보며 통화 중이다.
 	<br><br>
 
-	<<him>>에게서 그리 멀지 않은 테이블 위에 <<his>> <<wallet>>【이가】 놓여 있다. 안에는 <<printmoney 4000>>【이가】 들어 있다.
+	<<him>>에게서 그리 멀지 않은 테이블 위에 <<his>> <<wallet>>【이가】 놓여 있다. 안에는 <<printmoney 1000>>【이가】 들어 있다.
 	<br><br>
 
-	<<link [[가져간다|Flats Sneak Wallet]]>><<moneyGain 40>><<crimeUp 40 "petty">><</link>><<crime "petty">>
+	<<link [[가져간다|Flats Sneak Wallet]]>><<moneyGain 10>><<crimeUp 10 "petty">><</link>><<crime "petty">>
 	<br>
 	<<link [[나간다|Flats]]>><<endevent>><</link>>
 	<br>
 <</addinlineevent>>
 
 <<addinlineevent "flats_sneak_8" 1>>
-	벽에 골동품 총이 걸려 있지만, 너무 단단히 고정되어 있어 떼어낼 수 없다. 당신은 주위를 뒤져 서랍에서 <<printmoney 2000>>【을를】 찾아낸다.
+	벽에 골동품 총이 걸려 있지만, 너무 단단히 고정되어 있어 떼어낼 수 없다. 당신은 주위를 뒤져 서랍에서 <<printmoney 500>>【을를】 찾아낸다.
 	<br><br>
 
-	<<link [[가져간다|Flats]]>><<moneyGain 20>><<crimeUp 20 "petty">><</link>><<crime "petty">>
+	<<link [[가져간다|Flats]]>><<moneyGain 5>><<crimeUp 5 "petty">><</link>><<crime "petty">>
 	<br>
 	<<link [[나간다|Flats]]>><<endevent>><</link>>
 	<br>
@@ -174,7 +174,7 @@
 	구석에서 라바 램프가 빛나며 구식 가구들을 은은하게 비춘다. 신발 상자에 숨겨진 보석 몇 점을 찾아내긴 했지만, 챙겨 갈 만한 귀중품은 거의 없다.
 	<br><br>
 
-	<<link [[가져간다|Flats]]>><<set $blackmoney += 30>><<crimeUp 30 "thievery">><</link>><<crime "thievery">>
+	<<link [[가져간다|Flats]]>><<set $blackmoney += 10>><<crimeUp 10 "thievery">><</link>><<crime "thievery">>
 	<br>
 	<<link [[나간다|Flats]]>><</link>>
 	<br>
@@ -599,7 +599,7 @@
 	<<tearful>> 당신은 몸을 일으켜 선다.
 	<br><br>
 <<elseif $enemyhealth lte 0>>
-	당신은 <<person1>><<person>>【을를】 밀쳐내고, <<he>>【이가】 넘어질 때 시계를 움켜쥔다. 그 힘에 <<his>> 손목에서 시계가 뜯겨 나간다.<<set $blackmoney += 80>><<crimeUp 80 "thievery">><<crimeUp 20 "assault">><<crimes "assault" "thievery">>
+	당신은 <<person1>><<person>>【을를】 밀쳐내고, <<he>>【이가】 넘어질 때 시계를 움켜쥔다. 그 힘에 <<his>> 손목에서 시계가 뜯겨 나간다.<<set $blackmoney += 20>><<crimeUp 20 "thievery">><<crimeUp 20 "assault">><<crimes "assault" "thievery">>
 	<br><br>
 	<<tearful>> 당신은 아파트에서 탈출한다.
 	<br><br>
@@ -655,10 +655,10 @@
 :: Flats Sneak Investigate
 <<effects>>
 
-당신은 아파트에서 귀중품을 찾다가 매트리스 밑에서 <<printmoney 3000>>【을를】 발견한다.
+당신은 아파트에서 귀중품을 찾다가 매트리스 밑에서 <<printmoney 500>>【을를】 발견한다.
 <br><br>
 
-<<link [[가져간다|Flats]]>><<moneyGain 30>><<crimeUp 30 "petty">><</link>><<crime "petty">>
+<<link [[가져간다|Flats]]>><<moneyGain 5>><<crimeUp 5 "petty">><</link>><<crime "petty">>
 <br>
 <<link [[내버려 둔다|Flats]]>><</link>>
 <br>

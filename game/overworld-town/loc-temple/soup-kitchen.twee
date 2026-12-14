@@ -50,12 +50,12 @@
 "한 그릇 더 먹어도 돼요?" 고아원에서 본 적 있는 <<person2>><<person>>【이가】 끼어든다. <<He>>【은는】 빈 그릇을 카운터 위에 올려놓는다. 리버는 잠시 망설이다가 그릇을 채워준다. 그 <<person>>【은는】 종종걸음으로 사라진다.
 <br><br>
 <<person1>>
-"하지만." 리버가 말을 잇는다. "주방을 하나 더 만들 수는 있어. 여기도 이미 붐비니까. 비용은 <<printmoney 2000000>> 들 거야. 음식은 추가 비용 없이 보내줄게."
+"하지만." 리버가 말을 잇는다. "주방을 하나 더 만들 수는 있어. 여기도 이미 붐비니까. 비용은 <<printmoney 1000000>> 들 거야. 음식은 추가 비용 없이 보내줄게."
 <br><br>
 <i>주방이 있으면 고아들이 베일리의 눈을 피해 식사를 준비할 수 있고, 희망을 올리기가 더 쉬워질 것이다.</i>
 <br><br>
-<<if $money gte 2000000>>
-	<<link [[주방을 설치한다 (£20000 3:00)|River Loft 2]]>><<set $loft_river to 1>><<set $loftIngredients to {}>><<set $loft_upgrade += 1>><<money -2000000 "orphanageUpgrades">><</link>>
+<<if $money gte 1000000>>
+	<<link [[주방을 설치한다 (£10000 3:00)|River Loft 2]]>><<set $loft_river to 1>><<set $loftIngredients to {}>><<set $loft_upgrade += 1>><<money -1000000 "orphanageUpgrades">><</link>>
 	<br>
 <</if>>
 <<link [[떠난다|Soup Kitchen]]>><<endevent>><<endevent>><</link>>
