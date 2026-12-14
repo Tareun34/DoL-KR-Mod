@@ -2872,8 +2872,7 @@
 <</if>>
 
 <<set $bornChildrenIds to []>>
-<<run getPregnancyObject().fetus.forEach(child => $bornChildrenIds.push(child.childId))>>
-<<set $recentBirthId to getPregnancyObject().fetus[0].birthId>>
+<<run getLabouringLitter("pc").forEach(child => $bornChildrenIds.push(child.childId))>>
 <<birthUi "pc" "asylum" "home" "Pregnancy Birth Asylum 4" 120>>
 
 :: Pregnancy Birth Asylum 4
@@ -3073,7 +3072,7 @@
 <</if>>
 
 <<set $bornChildrenIds to []>>
-<<run getPregnancyObject().fetus.forEach(child => $bornChildrenIds.push(child.childId))>>
+<<run _litter.forEach(child => $bornChildrenIds.push(child.childId))>>
 
 <<birthUi "pc" "asylum" "wolf_cave" "Pregnancy Birth Asylum Wolf 2" 180>>
 

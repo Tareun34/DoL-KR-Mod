@@ -1579,7 +1579,7 @@
 <<if $money gte 200000>>
 	<<for _active_bodypart range setup.bodyparts>>
 		<<if $skin[_active_bodypart].pen is "tattoo">>
-			<<capture _active_bodypart>><<link [[제거한다|Hospital Tattoo Removal 2]]>><<pass 2 hours>><<money -200000 "hospitalTattooRemoval">><<set $remove_tattoo to _active_bodypart>><</link>><</capture>> 당신의 <<bodypart _active_bodypart>>에 있는 <<tattoo _active_bodypart>> 문신.
+			<<capture _active_bodypart>><<link [[제거한다|Hospital Tattoo Removal 2]]>><<pass 3 hours>><<money -200000 "hospitalTattooRemoval">><<set $remove_tattoo to _active_bodypart>><</link>><</capture>> 당신의 <<bodypart _active_bodypart>>에 있는 <<tattoo _active_bodypart>> 문신.
 			<br>
 		<</if>>
 	<</for>>

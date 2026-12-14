@@ -144,7 +144,7 @@
 					<<if ["leftgrabtentacle"].includes(_actionsSet[_set]) and $leftactionTarget isnot undefined>>
 						<<for _i to 0; _i lt $tentacles.max; _i++>>
 							<<if $tentacles[_i].shaft isnot "finished">>
-								<<if $regrab and $tentacles[_i].head is 0>>
+								<<if ($regrab or $regrab is 1) and $tentacles[_i].head is 0>>
 									<<set $leftactiondefault to clone(_actionsSet[_set])>>
 									<<set $leftactionTarget to $tentacles[_i].id>>
 									<<set _pass to true>>
@@ -451,7 +451,7 @@
 					<<if ["rightgrabtentacle"].includes(_actionsSet[_set]) and $rightactionTarget isnot undefined>>
 						<<for _i to 0; _i lt $tentacles.max; _i++>>
 							<<if $tentacles[_i].shaft isnot "finished">>
-								<<if $regrab and $tentacles[_i].head is 0>>
+								<<if ($regrab or $regrab is 1) and $tentacles[_i].head is 0>>
 									<<set $rightactiondefault to clone(_actionsSet[_set])>>
 									<<set $rightactionTarget to $tentacles[_i].id>>
 									<<set _pass to true>>
@@ -722,7 +722,7 @@
 						<<if ["feetgrab"].includes(_actionsSet[_set]) and $feetactionTarget isnot undefined>>
 							<<for _i to 0; _i lt $tentacles.max; _i++>>
 								<<if $tentacles[_i].shaft isnot "finished">>
-									<<if $regrab and $tentacles[_i].head is 0>>
+									<<if ($regrab or $regrab is 1) and $tentacles[_i].head is 0>>
 										<<set $feetactiondefault to clone(_actionsSet[_set])>>
 										<<set $feetactionTarget to $tentacles[_i].id>>
 										<<set _pass to true>>
