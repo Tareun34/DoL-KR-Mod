@@ -246,7 +246,7 @@ setup.feats = {
 	},
 	"50 Shades of Tan": {
 		title: "태닝의 50가지 그림자",
-		desc: "동시에 5가지의 뚜렷한 태닝 자국 얻기.",
+		desc: "동시에 서로 다른 태닝 자국 5가지 얻기.",
 		difficulty: 2,
 		series: "",
 		filter: ["All", "Special"],
