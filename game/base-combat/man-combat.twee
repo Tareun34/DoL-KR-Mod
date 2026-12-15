@@ -1289,13 +1289,13 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
 
 	<<He>>【이가】 <<print ($_hand is "left" ? "왼손" : "오른손")>>으로 당신의 $_clothing.name【을를】 걷어 올려, 당신의
 	<<if !_bottomlessExposed>>
-		<<exposedlower>>.
+		<<exposedlower>>【을를】 드러낸다.
 		<<neutral 2 _n>>
 	<<elseif $worn.genitals.name isnot "naked">>
 		$worn.genitals.name【을를】 드러낸다.
 		<<neutral 2 _n>>
 	<<else>>
-		<span class="lewd"><<genitals>>.</span>
+		<span class="lewd"><<genitals>>【을를】 드러낸다.</span>
 		<<neutral 5 _n>><<set $speechExposeGenitals to 1>>
 	<</if>>
 <</widget>>
