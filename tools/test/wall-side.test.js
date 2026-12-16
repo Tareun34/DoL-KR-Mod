@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const SRC = fs.readFileSync(path.join(here, '..', '..', 'game', 'base-combat', 'combat.js'), 'utf8');
+const SRC = fs.readFileSync(path.join(here, '..', '..', 'features', 'wall', 'src', 'wall-side.js'), 'utf8');
 
 function loadCombat(V) {
   const window = {};

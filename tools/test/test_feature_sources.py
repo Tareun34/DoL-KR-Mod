@@ -1,4 +1,4 @@
-"""Source-level guards for the futa feature (NPCs with both a penis and a vagina).
+"""Source-level guards for the features kept out of game/ (futa, wall).
 
 The feature lives in features/futa/game.patch. game/ alone must carry none of it, so the
 translation-only builds behave like the plain translation; the patched copy must carry all of it.
@@ -69,6 +69,13 @@ class FutaTests(unittest.TestCase):
             ("game/base-system/persistent-npcs.twee", 2),
         ):
             self.assertEqual(read(self.staged, rel).count("HermChance || 0)"), count, rel)
+
+    def test_game_alone_has_no_wall_code(self):
+        res = subprocess.run(
+            ["git", "-C", REPO, "grep", "-l", "-E", "npcWallFront|npcWallIdle|wallSide|npcCanMove", "--", "game"],
+            capture_output=True, text=True,
+        )
+        self.assertEqual(res.stdout, "")
 
     def test_genital_slot_is_released_through_the_helper(self):
         for rel in ("game/base-combat/effects.twee", "game/base-system/disable.twee", "game/base-combat/man-combat.twee"):

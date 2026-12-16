@@ -3,24 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
-import os from 'node:os';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.join(here, '..', '..');
-// The function lives in features/futa/game.patch, so read combat.js from a patched copy of game/.
-const STAGE = fs.mkdtempSync(path.join(os.tmpdir(), 'futa-stage-'));
-execFileSync('python3', [path.join(ROOT, 'tools', 'features.py'), 'plan', '--stage', path.join(STAGE, 's'), '--game', 'game', 'futa'], { cwd: ROOT });
-const SRC = fs.readFileSync(path.join(STAGE, 's', 'game', 'base-combat', 'combat.js'), 'utf8');
-fs.rmSync(STAGE, { recursive: true, force: true });
+const SRC = fs.readFileSync(path.join(here, '..', '..', 'features', 'futa', 'src', 'genital-slot.js'), 'utf8');
 
 function loadCombat() {
   const window = {};
   const ctx = { window, console, setup: {}, V: {}, Macro: { has: () => false }, DefineMacroS: () => {} };
   ctx.globalThis = ctx;
   vm.createContext(ctx);
-  vm.runInContext(SRC, ctx, { filename: 'combat.js' });
+  vm.runInContext(SRC, ctx, { filename: 'genital-slot.js' });
   return window;
 }
 

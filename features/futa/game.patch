@@ -145,38 +145,10 @@ diff --git a/game/base-combat/beast-generation.twee b/game/base-combat/beast-gen
  				<<set $NPCList[_n].penis to 0>>
  			<<else>>
  				<<set $NPCList[_n].vagina to 0>>
-diff --git a/game/base-combat/combat.js b/game/base-combat/combat.js
---- a/game/base-combat/combat.js
-+++ b/game/base-combat/combat.js
-@@ -27,6 +27,24 @@ function namedNpcEjaculation(index, ...args) {
- window.namedNpcEjaculation = namedNpcEjaculation;
- DefineMacroS("namedNpcEjaculation", namedNpcEjaculation);
- 
-+/**
-+ * Clears an NPC's genital location slot only when neither genital is still in use.
-+ *
-+ * Herm NPCs (futa feature) share one `location.genitals` slot between penis and vagina.
-+ * Upstream resets the slot whenever the single genital is released; for a herm that
-+ * would free the slot while the other genital is still on the player, letting the
-+ * NPC engage a second body part (e.g. penis at the mouth while the vagina rides the penis).
-+ *
-+ * @param {object} npc NPC entry from $NPCList.
-+ */
-+function npcReleaseGenitalLocation(npc) {
-+	if (!npc || !npc.location) return;
-+	const idle = [0, "none", "clothed", "idle", undefined, null];
-+	if (idle.includes(npc.penis) && idle.includes(npc.vagina)) npc.location.genitals = 0;
-+}
-+
-+window.npcReleaseGenitalLocation = npcReleaseGenitalLocation;
-+
- /**
-  * Wall-position sides (KR mod, wall stage 2).
-  *
 diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
 --- a/game/base-combat/effects.twee
 +++ b/game/base-combat/effects.twee
-@@ -2548,7 +2548,7 @@
+@@ -2541,7 +2541,7 @@
  			<<elseif $NPCList[$feettarget].penis is "feet">>
  				<<set $feetactiondefault to "grab">><<personselect $feettarget>>
  				<span class="blue">당신은 양발 사이에 <<hisselect $feettarget>> 자지를 비벼대려 하지만 <<he>>【은는】 피해버린다.</span>
@@ -185,7 +157,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  			<</if>>
  		<</if>>
  
-@@ -3810,7 +3810,7 @@
+@@ -3803,7 +3803,7 @@
  					<<elseif $NPCList[$mouthtarget].penis is "mouthimminent">>
  						<<set $NPCList[$mouthtarget].penis to "mouthentrance">><<set $mouthstate to "entrance">><span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
  					<<elseif $NPCList[$mouthtarget].penis is "mouthentrance">>
@@ -194,7 +166,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  						<span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
  					<</if>>
  				<<else>>
-@@ -3848,7 +3848,7 @@
+@@ -3841,7 +3841,7 @@
  				<<if combatSkillCheck("oral", $mouthtarget, $NPCList[$mouthtarget].fullDescription)>>
  					<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $pullaway to 1>>
  					<<set $NPCList[$mouthtarget].vagina to 0>><span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
@@ -203,7 +175,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  				<<else>>
  					<<if $consensual is 1>>
  						<<set $consensual to 0>><<molested>><<controlloss>>
-@@ -3871,7 +3871,7 @@
+@@ -3864,7 +3864,7 @@
  					아무 효과도 없다.
  				<<else>>
  					<<he>>【은는】 <<if $enemytype is "man">>비명을 지르며<<elseif $enemytype is "beast">>으르렁거리며<<else>>날카로운 비명을 지르며<</if>> 고통스러워하며 물러난다.
@@ -212,7 +184,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  					<<defiance 20 $mouthtarget>><<attackstat>><<control 15>><<set $mouthuse to 0>><<set $penisbitten to 1>><<set $mouthstate to 0>>
  					<<if $transformationParts.traits.fangs isnot "disabled">>
  						<<defiance 20 $mouthtarget>>
-@@ -3889,7 +3889,7 @@
+@@ -3882,7 +3882,7 @@
  			<<else>>
  				<<set $mouthaction to 0>><<set $mouthactiondefault to "bitepussy">><<personselect $mouthtarget>>
  				당신은 <<hisselect $mouthtarget>> 음순을 꽉 깨문다. <<He>>【은는】 <<if $enemytype is "man">>비명을 지르며<<elseif $enemytype is "beast">>으르렁거리며<<else>>날카로운 비명을 지르며<</if>> 고통스러워하며 물러난다.
@@ -221,7 +193,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  				<<defiance 20 $mouthtarget>><<attackstat>><<control 15>><<set $mouthuse to 0>><<set $penisbitten to 1>><<set $mouthstate to 0>><<set $speechPlayerHits to 1>>
  				<<if $transformationParts.traits.fangs isnot "disabled">>
  					<<defiance 20 $mouthtarget>>
-@@ -3956,7 +3956,7 @@
+@@ -3949,7 +3949,7 @@
  				<<set $mouthstate to 0>><<set $mouthuse to 0>>
  				<<if $NPCList[$mouthtarget].penis is "mouthotheranus">><<set $NPCList[$mouthtarget].penis to 0>><</if>>
  				<<if $NPCList[$mouthtarget].vagina is "mouthotheranus">><<set $NPCList[$mouthtarget].vagina to 0>><</if>>
@@ -230,7 +202,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  			<<else>>
  				<span class="red">하지만, <<combatperson>>【은는】 이를 허락하지 않고,</span> 당신의 얼굴을 <<his>> 엉덩이에 강제로 파묻게 한다.
  				<<violence 1>>
-@@ -5446,16 +5446,16 @@
+@@ -5439,16 +5439,16 @@
  				<<set $NPCList[_npcA].penis to "vaginaentrancedouble">><<set $NPCList[_npcA].speechvaginaescape to 1>>
  
  			<<elseif $NPCList[_npcA].penis is "vaginaentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
@@ -251,7 +223,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcB].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcB].penisdesc)>>에서 빠져나온다.</span>
  			<</if>>
  
-@@ -5794,16 +5794,16 @@
+@@ -5787,16 +5787,16 @@
  				<<set $NPCList[$anustarget].penis to "anusentrancedouble">><<set $NPCList[$anustarget].speechanusescape to 1>>
  
  			<<elseif $NPCList[_npcA].penis is "anusentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
@@ -272,7 +244,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcB].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcB].penisdesc)>>에서 빠져나온다.</span>
  			<</if>>
  
-@@ -5984,7 +5984,7 @@
+@@ -5977,7 +5977,7 @@
  					<span class="blue">당신은 허벅지 사이에 <<hisselect $thightarget>> 자지를 끼우려 시도하지만 <<he>>【은는】 대신 그것을 당신의 <<genitals>> 쪽으로 향하게 한다.</span>
  				<<else>>
  					<<personselect $thightarget>>
@@ -281,7 +253,7 @@ diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
  					<span class="blue">당신은 허벅지 사이에 <<hisselect $thightarget>> 자지를 끼우려 시도하지만 <<he>>【은는】 그것을 치워버린다.</span>
  				<</if>>
  			<</if>>
-@@ -5999,7 +5999,7 @@
+@@ -5992,7 +5992,7 @@
  				<<set $NPCList[$thightarget].penis to "vaginaentrance">><<set $vaginastate to "entrance">><<set $vaginause to "penis">>
  				<span class="blue"><<He>>【은는】 당신의 <<genitals>> 쪽으로 향하게 한다.</span>
  			<<else>>
@@ -312,7 +284,7 @@ diff --git a/game/base-combat/init.twee b/game/base-combat/init.twee
 diff --git a/game/base-combat/man-combat.twee b/game/base-combat/man-combat.twee
 --- a/game/base-combat/man-combat.twee
 +++ b/game/base-combat/man-combat.twee
-@@ -4014,7 +4014,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
+@@ -3990,7 +3990,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
  			<<else>>
  				<span class="purple"><<He>>【은는】 당신의 얼굴에서 엉덩이를 뗀다.</span>
  				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[_n].penis to 0>>
@@ -321,7 +293,7 @@ diff --git a/game/base-combat/man-combat.twee b/game/base-combat/man-combat.twee
  			<</if>>
  		<</if>>
  
-@@ -4761,7 +4761,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
+@@ -4737,7 +4737,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
  			<<else>>
  				<span class="purple"><<He>>【은는】 당신의 얼굴에서 엉덩이를 뗀다.</span>
  				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[_n].penis to 0>>
@@ -333,7 +305,7 @@ diff --git a/game/base-combat/man-combat.twee b/game/base-combat/man-combat.twee
 diff --git a/game/base-combat/npc-behaviour.twee b/game/base-combat/npc-behaviour.twee
 --- a/game/base-combat/npc-behaviour.twee
 +++ b/game/base-combat/npc-behaviour.twee
-@@ -214,13 +214,13 @@
+@@ -212,13 +212,13 @@
  	<<run npcMakeNaked($NPCList[0], "lower")>>
  	<<if $NPCList[0].penis isnot "none">>
  		<<if $player.vaginaExist>>
@@ -350,7 +322,7 @@ diff --git a/game/base-combat/npc-behaviour.twee b/game/base-combat/npc-behaviou
  		<</if>>
  	<</if>>
  <</widget>>
-@@ -250,7 +250,7 @@
+@@ -248,7 +248,7 @@
  		<<set $NPCList[0].location.genitals = "genitals">>
  	<<else>>
  		<<if $NPCList[0].penis isnot "none" and $settings.analEnabled>>
