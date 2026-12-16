@@ -3,10 +3,17 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const SRC = fs.readFileSync(path.join(here, '..', '..', 'game', 'base-combat', 'combat.js'), 'utf8');
+const ROOT = path.join(here, '..', '..');
+// The function lives in features/futa/game.patch, so read combat.js from a patched copy of game/.
+const STAGE = fs.mkdtempSync(path.join(os.tmpdir(), 'futa-stage-'));
+execFileSync('python3', [path.join(ROOT, 'tools', 'features.py'), 'plan', '--stage', path.join(STAGE, 's'), '--game', 'game', 'futa'], { cwd: ROOT });
+const SRC = fs.readFileSync(path.join(STAGE, 's', 'game', 'base-combat', 'combat.js'), 'utf8');
+fs.rmSync(STAGE, { recursive: true, force: true });
 
 function loadCombat() {
   const window = {};

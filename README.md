@@ -3,7 +3,7 @@
 [Degrees of Lewdity](https://vrelnir.blogspot.com/) 한국어 번역판 소스(번역은 0.5.12.13 기준)에 영문 0.5.13.8을 병합하고 두 가지 모드를 더한 저장소입니다.
 빌드 스크립트 하나로 네 가지 HTML을 만들 수 있고, 같은 저장소의 세이브 서버로 원격 저장을 운영합니다.
 
-- **Herm NPC**: NPC가 자지와 보지를 모두 가질 수 있게 하는 설정 두 개를 추가합니다.
+- **양성 NPC**(개조 `futa`): NPC가 자지와 보지를 모두 가질 수 있게 하는 설정 두 개를 추가합니다.
 - **원격 저장**: 브라우저 대신 세이브 서버에 저장해서 어느 기기에서 열어도 같은 세이브를 씁니다.
 
 ## 네 가지 빌드
@@ -12,12 +12,12 @@
 |---|---|---|
 | `DoL-KR 0.5.13.8.html` | 번역판 그대로 | 모드 없이 번역판만 |
 | `DoL-KR 0.5.13.8 remote.html` | 원격 저장 | 서버에 세이브를 두고 여러 기기에서 |
-| `DoL-KR 0.5.13.8 herm.html` | Herm NPC | 로컬 저장 + Herm 설정 |
-| `DoL-KR 0.5.13.8 herm-remote.html` | 둘 다 | 서버 운영자의 기본 선택 |
+| `DoL-KR 0.5.13.8 full.html` | 번역 + 모든 개조 | 로컬 저장 + 개조 |
+| `DoL-KR 0.5.13.8 full-remote.html` | 개조 + 원격 저장 | 서버 운영자의 기본 선택 |
 
 하나만 빌드하면 파일 이름은 늘 `DoL-KR.html`입니다(개조를 더하거나 버전이 올라도 접속 주소가 바뀌지 않게). 위 이름은 `./build.sh all`처럼 여럿을 한꺼번에 빌드할 때만 붙습니다.
 
-원본 빌드에도 Herm 코드는 들어 있지만 설정 화면에 보이지 않고, 불러온 세이브에 Herm 비율이 있어도 0으로 되돌립니다.
+번역판(`base`, `remote`)에는 개조 코드가 들어가지 않습니다. 개조는 `features/<이름>/`에 패치로 있고, 어느 변형에 무엇을 넣는지는 `features/variants.json`이 정합니다.
 `remote` 변형은 세이브 서버에서 열어야 동작합니다(파일을 직접 열면 저장이 실패합니다).
 
 ## 영문 0.5.13.8 추종 상태
@@ -26,13 +26,13 @@
 
 - 번역 작업 기록은 [`translation/LOG.md`](translation/LOG.md)(묶음별 결과·용어 결정·코드 측 보정), 자리별 기록은 `translation/pending/`, 요약은 [`translation/STATUS.md`](translation/STATUS.md)에 있습니다. 완료 판정은 문자열 일치에 기대는 근사치입니다.
 - 번역은 검수 없이 들어갔습니다. 플레이 중 어색한 문장이나 영어로 남은 자리를 발견하면 파일과 문장을 알려 주세요. 개발자 주석·패시지 이름·코드 값은 의도적으로 영어입니다.
-- 로컬 세이브 서버의 `dist/`에는 `herm-remote` 변형 하나만 `DoL-KR.html`로 둡니다. 다른 변형은 `./build.sh all`로 만듭니다. 옛 0.5.12.13 빌드는 보관하지 않습니다(필요하면 영문 병합 전 커밋 `28e20b96`를 체크아웃해 다시 빌드). 영문이 이미지 19개의 경로를 바꿨고 `img/`는 하나뿐이라 옛 빌드는 홍조·스토킹 아이콘 등 일부 이미지가 깨지고, 0.5.13.8에서 저장한 세이브는 0.5.12.13에서 열리지 않을 수 있습니다.
-- 빌드 검증 기준: 원본 변형과 영문 0.5.13.8 빌드의 패시지 이름 집합이 같습니다(허용 목록 없음, 16,455개). Herm 변형과 원본 변형은 패시지 차이가 없고 스크립트 차이는 `features/herm-ui/features.js` 3줄뿐입니다. 원본과 원격 변형은 `idb` 모듈 교체분만 다릅니다.
+- 로컬 세이브 서버의 `dist/`에는 `full-remote` 변형 하나만 `DoL-KR.html`로 둡니다. 다른 변형은 `./build.sh all`로 만듭니다. 옛 0.5.12.13 빌드는 보관하지 않습니다(필요하면 영문 병합 전 커밋 `28e20b96`를 체크아웃해 다시 빌드). 영문이 이미지 19개의 경로를 바꿨고 `img/`는 하나뿐이라 옛 빌드는 홍조·스토킹 아이콘 등 일부 이미지가 깨지고, 0.5.13.8에서 저장한 세이브는 0.5.12.13에서 열리지 않을 수 있습니다.
+- 빌드 검증 기준: 원본 변형과 영문 0.5.13.8 빌드의 패시지 이름 집합이 같습니다(허용 목록 없음, 16,455개). 원본과 원격 변형은 `idb` 모듈 교체분만 다릅니다.
 
 ## 빌드
 
 ```bash
-./build.sh                         # 기본 변형(herm-remote) 하나를 dist/DoL-KR.html 로 생성
+./build.sh                         # 기본 변형(full-remote) 하나를 dist/DoL-KR.html 로 생성
 ./build.sh base                    # 지정한 변형 하나를 dist/DoL-KR.html 로 생성 (base = 원본)
 ./build.sh all                     # 모든 변형을 "DoL-KR <버전> <변형>.html" 로 생성
 ./build.sh base remote             # 지정한 여러 변형을 같은 이름 규칙으로 생성
@@ -72,15 +72,14 @@ SAVE_TOKEN=비밀번호    # 비워 두면 인증 없음 (Tailscale 등 네트�
 - 세이브 메뉴의 "구형 저장소 사용" 버튼은 원격 변형에서 제거했습니다.
 - 옵션·설정을 바꾼 뒤 바로 저장하면 세이브에 안 들어갑니다(원본 엔진 동작). 다른 화면으로 한 번 이동한 뒤 저장하세요.
 
-## Herm NPC 설정
+## 양성 NPC 설정 (개조 `futa`)
 
 - 설정 화면의 NPC 성별 항목에 "자지와 보지가 모두 있는 여성/남성의 비율" 슬라이더가 생깁니다.
 - 새로 생성되는 랜덤 NPC, 짐승, 네임드 NPC, 지속 NPC에 적용됩니다. 기존 "자지가 있는 여성의 비율" 등이 먼저 적용되고, "둘 다"는 남는 범위 안에서만 적용됩니다. 두 값의 합이 100을 넘으면 "둘 다"가 잘립니다.
 - "둘 다" 비율이 20 이상이면 양성 플레이어의 생식기를 본 NPC의 놀라는 반응이 사라집니다.
 - 기존 세이브에서도 설정은 보이지만, 이미 성별이 정해진 NPC는 바뀌지 않고 새로 만나는 NPC부터 적용됩니다.
 - 네임드 NPC 항목에서 생식기를 "양성"으로 직접 고를 수 있습니다(원본은 개발자 모드에서만 보이던 선택지). 설정 내보내기·가져오기도 이 값을 보존합니다.
-- Herm 빌드가 아니면 두 비율은 가져오기·내보내기·"조우 무작위"에서 제외되고, 가져오기 미리보기에는 변수 이름 그대로 표시됩니다.
-- Herm 세이브를 Herm이 아닌 빌드에서 열면, 이미 "양성"인 네임드 NPC에는 그 선택지가 그대로 보입니다. 다른 값으로 바꾸면 선택지는 사라집니다.
+- 이 개조가 빠진 빌드(`base`, `remote`)에는 위 기능이 아예 없습니다. 양성 NPC가 있는 세이브를 그런 빌드에서 열면 NPC는 양성으로 남지만, 전투에서 자지와 보지를 동시에 쓰지 못하게 하는 처리는 동작하지 않습니다.
 
 ## 개발
 
@@ -102,13 +101,15 @@ python3 tools/check_translation.py <파일들>              # 번역 전후 구�
 2. `python3 tools/check_kr_symbols.py snapshot --ours . --base <현재 기준 영문 트리> --out translation/kr-symbols.json` 으로 한글판 전용 정의를 다시 찍습니다.
 3. `python3 tools/merge_upstream.py --base <현재 기준 영문 트리> --new <새 영문 트리> --ours .` 를 실행하고 결과를 단독 커밋으로 남깁니다. 기준 트리는 **직전에 병합한 영문 버전**입니다. 보고서의 `unrecorded_new_lines`가 0이 아니면 도구가 1로 끝나며 기록이 불완전한 것이니 먼저 원인을 봅니다. 기존 `translation/pending` 기록 중 아직 번역되지 않은 것은 보존되고 새 기록이 뒤에 붙습니다. 기록만 다시 만들고 싶으면 옛 소스를 임시 디렉터리에 꺼내 `--ours <임시> --skip-img`로 돌린 뒤 `translation/pending/`만 가져옵니다.
 4. `check_kr_symbols.py check`가 0건이 될 때까지 밀려난 정의를 `translation/pending`의 `old_kr`에서 되살립니다.
-5. Herm 규칙(`docs/specs/2026-10-30-herm-npcs-design.md`)을 다시 점검합니다. `tools/test/test_herm_gating.py`가 실패하면 빠진 규칙이 있는 것입니다.
-6. `./build.sh` 후 `tools/verify_build.py <영문 HTML> "dist/DoL-KR <태그>.html" --names-only` 와 위의 Herm·원격 비교를 통과시킵니다.
+5. `python3 tools/features.py check`로 개조 패치가 새 `game/`에 맞는지 봅니다. 안 맞으면 `python3 tools/features.py rebase`로 다시 맞추고, 충돌은 `.feature-work/<이름>/game/`에서 풀어 `capture`합니다.
+6. `./build.sh` 후 `tools/verify_build.py <영문 HTML> "dist/DoL-KR <태그>.html" --names-only` 를 통과시킵니다.
 
 구조:
 
-- `game/` 번역 소스. Herm 규칙이 들어 있고, 설정 UI는 `setup.features?.herm`로 가립니다.
-- `features/herm-ui/features.js` Herm 빌드에만 포함되는 스위치 한 줄.
+- `game/` 번역 소스. 개조 코드는 들어 있지 않습니다.
+- `features/<이름>/` 개조. `game.patch`(game/에 대한 패치), `feature.json`(설명·의존). 지금은 `fixes`(영문 원본 버그 수정)와 `futa`(자지와 보지가 모두 있는 NPC).
+- `features/variants.json` 빌드 변형(접미사, 스토리 포맷, 넣을 개조).
+- `tools/features.py` 개조 목록(`list`), 패치 검사(`check`), 개조 코드 고치기(`edit <이름>` → `.feature-work/<이름>/game/` 수정 → `capture <이름>`), 번역 변경 뒤 패치 다시 맞추기(`rebase`).
 - `devTools/tweego/storyFormats/sugarcube-2-remote/` 원격 저장용 스토리 포맷. `idb` 저장 모듈이 게임 소스가 아니라 SugarCube 번들 안에 있어서, `tools/make_remote_format.py`가 원본 포맷의 `source`에 `tools/remote-idb.js`를 입혀 만듭니다. `remote-idb.js`나 원본 `format.js`를 바꾸면 다시 생성해 커밋합니다.
 - `tools/verify_build.py A.html B.html [--allow ...] [--max-script-diff N] [--names-only]` 두 빌드를 passage 단위로 비교합니다.
 - `tools/merge_upstream.py` 영문 새 버전을 파일 단위 3-way로 병합하고 `translation/pending/`에 기록을 남깁니다. `tools/translation_status.py`가 그 기록으로 `translation/STATUS.md`를 만들고, `tools/check_kr_symbols.py`가 한글판 전용 정의의 유실을 잡습니다.

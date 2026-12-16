@@ -1,0 +1,550 @@
+diff --git a/game/03-JavaScript/save.js b/game/03-JavaScript/save.js
+--- a/game/03-JavaScript/save.js
++++ b/game/03-JavaScript/save.js
+@@ -736,6 +736,8 @@ function applyGameplaySettings(settings) {
+ 	V.settings.maleVictimChance = settings.maleVictimChance ?? V.settings.maleVictimChance;
+ 	V.settings.maleChance = settings.maleChance ?? V.settings.maleChance;
+ 	V.settings.femaleNPCPenisChance = settings.femaleNPCPenisChance ?? V.settings.femaleNPCPenisChance;
++	V.settings.femaleNPCHermChance = settings.femaleNPCHermChance ?? V.settings.femaleNPCHermChance;
++	V.settings.maleNPCHermChance = settings.maleNPCHermChance ?? V.settings.maleNPCHermChance;
+ 	V.settings.straponChance = settings.straponChance ?? V.settings.straponChance;
+ 	V.settings.plantsEnabled = settings.plantsEnabled ?? V.settings.plantsEnabled;
+ 	V.settings.playerPregnancyEggLayingEnabled = settings.playerPregnancyEggLayingEnabled ?? V.settings.playerPregnancyEggLayingEnabled;
+@@ -957,6 +959,8 @@ function settingsToExportObject() {
+ 				maleVictimChance: V.settings.maleVictimChance,
+ 				maleChance: V.settings.maleChance,
+ 				femaleNPCPenisChance: V.settings.femaleNPCPenisChance,
++				femaleNPCHermChance: V.settings.femaleNPCHermChance,
++				maleNPCHermChance: V.settings.maleNPCHermChance,
+ 				straponChance: V.settings.straponChance,
+ 				plantsEnabled: V.settings.plantsEnabled,
+ 				playerPregnancyEggLayingEnabled: V.settings.playerPregnancyEggLayingEnabled,
+@@ -1327,6 +1331,10 @@ window.settingNameFromVarName = function (varName) {
+ 			return "당신에게 끌리는 사람 중 남성 비율";
+ 		case "femaleNPCPenisChance":
+ 			return "자지를 가진 여성 비율";
++		case "femaleNPCHermChance":
++			return "자지와 보지를 모두 가진 여성 비율";
++		case "maleNPCHermChance":
++			return "자지와 보지를 모두 가진 남성 비율";
+ 		case "straponChance":
+ 			return "페니스 밴드를 가진 여성 비율";
+ 		case "plantsEnabled":
+@@ -2376,6 +2384,8 @@ function settingValueNameFromValue(varName, value) {
+ 			return `${value} (${setup.colours.getSkinToneLabel(value)})`;
+ 	}
+ 
++	if (varName === "femaleNPCHermChance" || varName === "maleNPCHermChance") return value + "%";
++
+ 	switch (varName) {
+ 		case "rentCostModifier":
+ 		case "clothingCostModifier":
+@@ -2527,6 +2537,8 @@ function randomiseEncounterSettings() {
+ 	V.settings.maleChance = random(0, 100);
+ 	V.settings.femaleNPCPenisChance = random(0, 100);
+ 	V.settings.straponChance = random(0, 100);
++	V.settings.femaleNPCHermChance = random(0, 100);
++	V.settings.maleNPCHermChance = random(0, 100);
+ 
+ 	V.genericBeastSettings.beastMaleChance = random(0, 100);
+ 	V.genericBeastSettings.beastMaleChanceMale = random(0, 100);
+diff --git a/game/04-Variables/variables-start.twee b/game/04-Variables/variables-start.twee
+--- a/game/04-Variables/variables-start.twee
++++ b/game/04-Variables/variables-start.twee
+@@ -521,6 +521,8 @@
+ 
+ 	<<set $settings.femaleNPCPenisChance to 5>>
+ 	<<set $settings.maleNPCVaginaChance to 5>>
++	<<set $settings.femaleNPCHermChance to 0>>
++	<<set $settings.maleNPCHermChance to 0>>
+ 	<<set $settings.straponChance to 5>>
+ 	<<set $settings.breastModifier to 0>>
+ 	<<set $settings.penisModifier to 0>>
+diff --git a/game/04-Variables/variables-versionUpdate.twee b/game/04-Variables/variables-versionUpdate.twee
+--- a/game/04-Variables/variables-versionUpdate.twee
++++ b/game/04-Variables/variables-versionUpdate.twee
+@@ -6605,6 +6605,10 @@
+ 	<<set $options.combatLightTFColor ??= 0.2>>
+ 	<<unset $options.lightCombat>>
+ 
++	<!-- futa: 옛 세이브에 없는 양성 NPC 비율 설정을 채운다 -->
++	<<set $settings.femaleNPCHermChance ??= 0>>
++	<<set $settings.maleNPCHermChance ??= 0>>
++
+ 	<!-- 0.5.6.8  Fix for very old saves with beastMaleChance never defined -->
+ 	<<if $settings.maleChanceMale is undefined>>
+ 		<<set $settings.maleChanceMale to 50>>
+diff --git a/game/base-combat/actions-feet.twee b/game/base-combat/actions-feet.twee
+--- a/game/base-combat/actions-feet.twee
++++ b/game/base-combat/actions-feet.twee
+@@ -47,7 +47,7 @@
+ 		<<if $consensual is 1 and (!hasSexStat("promiscuity", 3) and $enemytype is "man" or !hasSexStat("deviancy", 3) and $enemytype isnot "man") and !$promiscuityIgnore>>
+ 			<!-- Do Nothing -->
+ 		<<elseif _stanceCheck isnot "topface">>
+-			<<if $NPCList[$feettarget].penis is 0>>
++			<<if $NPCList[$feettarget].penis is 0 and $NPCList[$feettarget].location.genitals is 0>>
+ 				<<if $NPCList[$feettarget].chastity.penis.includes("chastity")>>
+ 					<<set _feetaction["상대의 " + $NPCList[$feettarget].chastity.penis + "【을를】 발로 누른다"] to "grab">>
+ 				<<elseif !($leftleg isnot 0 or $rightleg isnot 0)>>
+@@ -55,7 +55,7 @@
+ 				<</if>>
+ 			<</if>>
+ 
+-			<<if $NPCList[$feettarget].vagina is 0>>
++			<<if $NPCList[$feettarget].vagina is 0 and $NPCList[$feettarget].location.genitals is 0>>
+ 				<<if $NPCList[$feettarget].chastity.vagina.includes("chastity")>>
+ 					<<set _feetaction["상대의 " + $NPCList[$feettarget].chastity.vagina + "【을를】 발로 누른다"] to "vaginagrab">>
+ 				<<else>>
+diff --git a/game/base-combat/actions-hands.twee b/game/base-combat/actions-hands.twee
+--- a/game/base-combat/actions-hands.twee
++++ b/game/base-combat/actions-hands.twee
+@@ -1750,7 +1750,7 @@
+ 							"그리고 <<him>>의 아래에서 빠져나올 수 있을 만큼 <<his>> 골반을 들어 올린다.",
+ 							"그리고 얼굴에서 <<him>>【을를】 기울여 떨어뜨려 낸다."
+ 						)>>
+-						<<set _npc.vagina to 0>><<set _npc.location.genitals to 0>>
++						<<set _npc.vagina to 0>><<run npcReleaseGenitalLocation(_npc)>>
+ 					<<elseif $mouthstate is "nipple">>
+ 						<<print either(
+ 							"그리고 <<his>> <<= window.KR.getBreastSizeKr(_npc.breastdesc)>>에서 입을 빼낸다.",
+@@ -1801,7 +1801,7 @@
+ 						<<if _npc.vagina is "mouthotheranus">>
+ 							<<set _npc.vagina to 0>>
+ 						<</if>>
+-						<<set _npc.location.genitals to 0>>
++						<<run npcReleaseGenitalLocation(_npc)>>
+ 					<</if>>
+ 				</span>
+ 				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $mouthaction to 0>><<set $head to 0>>
+diff --git a/game/base-combat/beast-generation.twee b/game/base-combat/beast-generation.twee
+--- a/game/base-combat/beast-generation.twee
++++ b/game/base-combat/beast-generation.twee
+@@ -296,19 +296,19 @@
+ 
+ 		<<rng>>
+ 		<<if $NPCList[_n].gender is "m">>
+-			<<if $rng lte $settings.maleNPCVaginaChance and $debugEnableHerms>>
+-				<<set $NPCList[_n].penis to 0>>
++			<<if $rng lte $settings.maleNPCVaginaChance>>
+ 				<<set $NPCList[_n].vagina to 0>>
+-			<<elseif $rng lte $settings.maleNPCVaginaChance>>
++			<<elseif $rng lte $settings.maleNPCVaginaChance + ($settings.maleNPCHermChance || 0)>>
++				<<set $NPCList[_n].penis to 0>>
+ 				<<set $NPCList[_n].vagina to 0>>
+ 			<<else>>
+ 				<<set $NPCList[_n].penis to 0>>
+ 			<</if>>
+ 		<<elseif $NPCList[_n].gender is "f">>
+-			<<if $rng lte $settings.femaleNPCPenisChance and $debugEnableHerms>>
+-				<<set $NPCList[_n].vagina to 0>>
++			<<if $rng lte $settings.femaleNPCPenisChance>>
+ 				<<set $NPCList[_n].penis to 0>>
+-			<<elseif $rng lte $settings.femaleNPCPenisChance>>
++			<<elseif $rng lte $settings.femaleNPCPenisChance + ($settings.femaleNPCHermChance || 0)>>
++				<<set $NPCList[_n].vagina to 0>>
+ 				<<set $NPCList[_n].penis to 0>>
+ 			<<else>>
+ 				<<set $NPCList[_n].vagina to 0>>
+diff --git a/game/base-combat/combat.js b/game/base-combat/combat.js
+--- a/game/base-combat/combat.js
++++ b/game/base-combat/combat.js
+@@ -27,6 +27,24 @@ function namedNpcEjaculation(index, ...args) {
+ window.namedNpcEjaculation = namedNpcEjaculation;
+ DefineMacroS("namedNpcEjaculation", namedNpcEjaculation);
+ 
++/**
++ * Clears an NPC's genital location slot only when neither genital is still in use.
++ *
++ * Herm NPCs (futa feature) share one `location.genitals` slot between penis and vagina.
++ * Upstream resets the slot whenever the single genital is released; for a herm that
++ * would free the slot while the other genital is still on the player, letting the
++ * NPC engage a second body part (e.g. penis at the mouth while the vagina rides the penis).
++ *
++ * @param {object} npc NPC entry from $NPCList.
++ */
++function npcReleaseGenitalLocation(npc) {
++	if (!npc || !npc.location) return;
++	const idle = [0, "none", "clothed", "idle", undefined, null];
++	if (idle.includes(npc.penis) && idle.includes(npc.vagina)) npc.location.genitals = 0;
++}
++
++window.npcReleaseGenitalLocation = npcReleaseGenitalLocation;
++
+ /**
+  * Wall-position sides (KR mod, wall stage 2).
+  *
+diff --git a/game/base-combat/effects.twee b/game/base-combat/effects.twee
+--- a/game/base-combat/effects.twee
++++ b/game/base-combat/effects.twee
+@@ -2548,7 +2548,7 @@
+ 			<<elseif $NPCList[$feettarget].penis is "feet">>
+ 				<<set $feetactiondefault to "grab">><<personselect $feettarget>>
+ 				<span class="blue">당신은 양발 사이에 <<hisselect $feettarget>> 자지를 비벼대려 하지만 <<he>>【은는】 피해버린다.</span>
+-				<<set $feetuse to 0>><<set $NPCList[$feettarget].penis to 0>><<set $NPCList[$feettarget].location.genitals to 0>>
++				<<set $feetuse to 0>><<set $NPCList[$feettarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$feettarget])>>
+ 			<</if>>
+ 		<</if>>
+ 
+@@ -3810,7 +3810,7 @@
+ 					<<elseif $NPCList[$mouthtarget].penis is "mouthimminent">>
+ 						<<set $NPCList[$mouthtarget].penis to "mouthentrance">><<set $mouthstate to "entrance">><span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
+ 					<<elseif $NPCList[$mouthtarget].penis is "mouthentrance">>
+-						<<set $NPCList[$mouthtarget].penis to 0>><<set $mouthstate to 0>><<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[$mouthtarget].location.genitals to 0>>
++						<<set $NPCList[$mouthtarget].penis to 0>><<set $mouthstate to 0>><<set $mouthuse to 0>><<set $mouthstate to 0>><<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
+ 						<span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
+ 					<</if>>
+ 				<<else>>
+@@ -3848,7 +3848,7 @@
+ 				<<if combatSkillCheck("oral", $mouthtarget, $NPCList[$mouthtarget].fullDescription)>>
+ 					<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $pullaway to 1>>
+ 					<<set $NPCList[$mouthtarget].vagina to 0>><span class="green"><<He>>【은는】 당신을 말리지 않는다.</span>
+-					<<set $NPCList[$mouthtarget].location.genitals to 0>>
++					<<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
+ 				<<else>>
+ 					<<if $consensual is 1>>
+ 						<<set $consensual to 0>><<molested>><<controlloss>>
+@@ -3871,7 +3871,7 @@
+ 					아무 효과도 없다.
+ 				<<else>>
+ 					<<he>>【은는】 <<if $enemytype is "man">>비명을 지르며<<elseif $enemytype is "beast">>으르렁거리며<<else>>날카로운 비명을 지르며<</if>> 고통스러워하며 물러난다.
+-					<<set $NPCList[$mouthtarget].penis to 0>><<set $NPCList[$mouthtarget].location.genitals to 0>>
++					<<set $NPCList[$mouthtarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
+ 					<<defiance 20 $mouthtarget>><<attackstat>><<control 15>><<set $mouthuse to 0>><<set $penisbitten to 1>><<set $mouthstate to 0>>
+ 					<<if $transformationParts.traits.fangs isnot "disabled">>
+ 						<<defiance 20 $mouthtarget>>
+@@ -3889,7 +3889,7 @@
+ 			<<else>>
+ 				<<set $mouthaction to 0>><<set $mouthactiondefault to "bitepussy">><<personselect $mouthtarget>>
+ 				당신은 <<hisselect $mouthtarget>> 음순을 꽉 깨문다. <<He>>【은는】 <<if $enemytype is "man">>비명을 지르며<<elseif $enemytype is "beast">>으르렁거리며<<else>>날카로운 비명을 지르며<</if>> 고통스러워하며 물러난다.
+-				<<set $NPCList[$mouthtarget].vagina to 0>><<set $NPCList[$mouthtarget].location.genitals to 0>>
++				<<set $NPCList[$mouthtarget].vagina to 0>><<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
+ 				<<defiance 20 $mouthtarget>><<attackstat>><<control 15>><<set $mouthuse to 0>><<set $penisbitten to 1>><<set $mouthstate to 0>><<set $speechPlayerHits to 1>>
+ 				<<if $transformationParts.traits.fangs isnot "disabled">>
+ 					<<defiance 20 $mouthtarget>>
+@@ -3956,7 +3956,7 @@
+ 				<<set $mouthstate to 0>><<set $mouthuse to 0>>
+ 				<<if $NPCList[$mouthtarget].penis is "mouthotheranus">><<set $NPCList[$mouthtarget].penis to 0>><</if>>
+ 				<<if $NPCList[$mouthtarget].vagina is "mouthotheranus">><<set $NPCList[$mouthtarget].vagina to 0>><</if>>
+-				<<set $NPCList[$mouthtarget].location.genitals to 0>>
++				<<run npcReleaseGenitalLocation($NPCList[$mouthtarget])>>
+ 			<<else>>
+ 				<span class="red">하지만, <<combatperson>>【은는】 이를 허락하지 않고,</span> 당신의 얼굴을 <<his>> 엉덩이에 강제로 파묻게 한다.
+ 				<<violence 1>>
+@@ -5446,16 +5446,16 @@
+ 				<<set $NPCList[_npcA].penis to "vaginaentrancedouble">><<set $NPCList[_npcA].speechvaginaescape to 1>>
+ 
+ 			<<elseif $NPCList[_npcA].penis is "vaginaentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
+-				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].location.genitals to 0>><<set $NPCList[_npcA].speechvaginaescape to 1>><<set $enemyanger += 15>>
+-				<<set $NPCList[_npcA].penis to 0>>
++				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].speechvaginaescape to 1>><<set $enemyanger += 15>>
++				<<set $NPCList[_npcA].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcA])>>
+ 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcA].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcA].penisdesc)>>에서 빠져나온다.</span>
+ 			<</if>>
+ 			<<if $NPCList[_npcB].penis is "vaginaimminentdouble">>
+ 				<<set $NPCList[_npcB].penis to "vaginaentrancedouble">><<set $NPCList[_npcB].speechvaginaescape to 1>>
+ 
+ 			<<elseif $NPCList[_npcB].penis is "vaginaentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular vaginal */
+-				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].location.genitals to 0>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
+-				<<set $NPCList[_npcB].penis to 0>>
++				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
++				<<set $NPCList[_npcB].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcB])>>
+ 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcB].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcB].penisdesc)>>에서 빠져나온다.</span>
+ 			<</if>>
+ 
+@@ -5794,16 +5794,16 @@
+ 				<<set $NPCList[$anustarget].penis to "anusentrancedouble">><<set $NPCList[$anustarget].speechanusescape to 1>>
+ 
+ 			<<elseif $NPCList[_npcA].penis is "anusentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
+-				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].location.genitals to 0>><<set $NPCList[_npcA].speechanusescape to 1>><<set $enemyanger += 15>>
+-				<<set $NPCList[_npcA].penis to 0>>
++				<<set _otherNPCindex to _npcB>><<set $NPCList[_npcA].speechanusescape to 1>><<set $enemyanger += 15>>
++				<<set $NPCList[_npcA].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcA])>>
+ 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcA].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcA].penisdesc)>>에서 빠져나온다.</span>
+ 			<</if>>
+ 			<<if $NPCList[_npcB].penis is "anusimminentdouble">>
+ 				<<set $NPCList[_npcB].penis to "anusentrancedouble">><<set $NPCList[_npcB].speechanusescape to 1>>
+ 
+ 			<<elseif $NPCList[_npcB].penis is "anusentrancedouble" and random(0,3) is 0>> /* Chance to drop one of them and switch to regular anal */
+-				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].location.genitals to 0>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
+-				<<set $NPCList[_npcB].penis to 0>>
++				<<set _otherNPCindex to _npcA>><<set $NPCList[_npcB].speechanusescape to 1>><<set $enemyanger += 15>>
++				<<set $NPCList[_npcB].penis to 0>><<run npcReleaseGenitalLocation($NPCList[_npcB])>>
+ 				<span class="green">당신은 <<print window.KR.getDescriptionKr($NPCList[_npcB].fullDescription) + "의 " + window.KR.getPenisDescKr($NPCList[_npcB].penisdesc)>>에서 빠져나온다.</span>
+ 			<</if>>
+ 
+@@ -5984,7 +5984,7 @@
+ 					<span class="blue">당신은 허벅지 사이에 <<hisselect $thightarget>> 자지를 끼우려 시도하지만 <<he>>【은는】 대신 그것을 당신의 <<genitals>> 쪽으로 향하게 한다.</span>
+ 				<<else>>
+ 					<<personselect $thightarget>>
+-					<<set $NPCList[$thightarget].penis to 0>><<set $NPCList[$thightarget].location.genitals to 0>>
++					<<set $NPCList[$thightarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$thightarget])>>
+ 					<span class="blue">당신은 허벅지 사이에 <<hisselect $thightarget>> 자지를 끼우려 시도하지만 <<he>>【은는】 그것을 치워버린다.</span>
+ 				<</if>>
+ 			<</if>>
+@@ -5999,7 +5999,7 @@
+ 				<<set $NPCList[$thightarget].penis to "vaginaentrance">><<set $vaginastate to "entrance">><<set $vaginause to "penis">>
+ 				<span class="blue"><<He>>【은는】 당신의 <<genitals>> 쪽으로 향하게 한다.</span>
+ 			<<else>>
+-				<<set $NPCList[$thightarget].penis to 0>><<set $NPCList[$thightarget].location.genitals to 0>>
++				<<set $NPCList[$thightarget].penis to 0>><<run npcReleaseGenitalLocation($NPCList[$thightarget])>>
+ 			<</if>>
+ 		<</if>>
+ 
+diff --git a/game/base-combat/init.twee b/game/base-combat/init.twee
+--- a/game/base-combat/init.twee
++++ b/game/base-combat/init.twee
+@@ -999,7 +999,15 @@
+ 		<<if $NPCList[0].teen is 1 and $location is "school" and !($npc.length is 1 and (["Kylar","Sydney"].includes($npc[0])))>>
+ 			<<schoolrep_naked>>
+ 		<</if>>
++		<<set _noReaction to false>>
+ 		<<if $genitalReactionDisable>>
++			<<set _noReaction to true>>
++		<<elseif $crossdressing is 2>>
++			<<if ($player.gender_appearance is "m" ? ($settings.maleNPCHermChance || 0) : ($settings.femaleNPCHermChance || 0)) gte 20>>
++				<<set _noReaction to true>>
++			<</if>>
++		<</if>>
++		<<if _noReaction>>
+ 			<!-- No reaction -->
+ 		<<elseif $crossdressing is 2>> <!-- Herm PC -->
+ 			<<if $npc.length is 1 and (["Kylar","Sydney","Gwylan","Avery"].includes($npc[0]))>>
+diff --git a/game/base-combat/man-combat.twee b/game/base-combat/man-combat.twee
+--- a/game/base-combat/man-combat.twee
++++ b/game/base-combat/man-combat.twee
+@@ -4014,7 +4014,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
+ 			<<else>>
+ 				<span class="purple"><<He>>【은는】 당신의 얼굴에서 엉덩이를 뗀다.</span>
+ 				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[_n].penis to 0>>
+-				<<set $NPCList[_n].location.genitals = 0>>
++				<<run npcReleaseGenitalLocation($NPCList[_n])>>
+ 			<</if>>
+ 		<</if>>
+ 
+@@ -4761,7 +4761,7 @@ Hands are 'inverted': NPC holds PC's left hand with their right one, and vice ve
+ 			<<else>>
+ 				<span class="purple"><<He>>【은는】 당신의 얼굴에서 엉덩이를 뗀다.</span>
+ 				<<set $mouthuse to 0>><<set $mouthstate to 0>><<set $NPCList[_n].penis to 0>>
+-				<<set $NPCList[_n].location.genitals = 0>>
++				<<run npcReleaseGenitalLocation($NPCList[_n])>>
+ 			<</if>>
+ 		<</if>>
+ 
+diff --git a/game/base-combat/npc-behaviour.twee b/game/base-combat/npc-behaviour.twee
+--- a/game/base-combat/npc-behaviour.twee
++++ b/game/base-combat/npc-behaviour.twee
+@@ -214,13 +214,13 @@
+ 	<<run npcMakeNaked($NPCList[0], "lower")>>
+ 	<<if $NPCList[0].penis isnot "none">>
+ 		<<if $player.vaginaExist>>
+-			<<set $NPCList[0].penis to "vaginaentrance">><<set $vaginause to "penis">><<set $vaginastate to "entrance">><<set $vaginatarget to 0>>
++			<<set $NPCList[0].penis to "vaginaentrance">><<set $vaginause to "penis">><<set $vaginastate to "entrance">><<set $vaginatarget to 0>><<set $NPCList[0].location.genitals to "genitals">>
+ 		<<elseif $settings.analEnabled>>
+-			<<set $NPCList[0].penis to "anusentrance">><<set $anususe to "penis">><<set $anusstate to "entrance">><<set $anustarget to 0>>
++			<<set $NPCList[0].penis to "anusentrance">><<set $anususe to "penis">><<set $anusstate to "entrance">><<set $anustarget to 0>><<set $NPCList[0].location.genitals to "genitals">>
+ 		<</if>>
+ 	<<else>>
+ 		<<if $player.penisExist>>
+-			<<set $NPCList[0].vagina to "penisentrance">><<set $penisuse to "othervagina">><<set $penisstate to "entrance">><<set $penistarget to 0>>
++			<<set $NPCList[0].vagina to "penisentrance">><<set $penisuse to "othervagina">><<set $penisstate to "entrance">><<set $penistarget to 0>><<set $NPCList[0].location.genitals to "genitals">>
+ 		<</if>>
+ 	<</if>>
+ <</widget>>
+@@ -250,7 +250,7 @@
+ 		<<set $NPCList[0].location.genitals = "genitals">>
+ 	<<else>>
+ 		<<if $NPCList[0].penis isnot "none" and $settings.analEnabled>>
+-			<<set $penisuse to "otheranus">><<set $NPCList[0].penis to "otheranusentrance">><<set $penisstate to "otheranusentrance">><<set $penistarget to 0>>
++			<<set $penisuse to "otheranus">><<set $NPCList[0].penis to "otheranusentrance">><<set $penisstate to "otheranusentrance">><<set $penistarget to 0>><<set $NPCList[0].location.genitals to "genitals">>
+ 		<<elseif $NPCList[0].vagina isnot "none">>
+ 			<<set $penisuse to "othervagina">><<set $NPCList[0].vagina to "penisentrance">><<set $penisstate to "entrance">><<set $penistarget to 0>>
+ 			<<set $NPCList[0].location.genitals = "genitals">>
+diff --git a/game/base-combat/npc-generation.twee b/game/base-combat/npc-generation.twee
+--- a/game/base-combat/npc-generation.twee
++++ b/game/base-combat/npc-generation.twee
+@@ -670,25 +670,25 @@
+ 	<<else>>
+ 		<<rng>>
+ 		<<if $NPCList[_n].pronoun is "m">>
+-			<<if $rng lte $settings.maleNPCVaginaChance and $debugEnableHerms is 1>>
++			<<if $rng lte $settings.maleNPCVaginaChance>>
++				<<set $NPCList[_n].vagina to "clothed">>
++				<<set $NPCList[_n].gender to "f">>
++			<<elseif $rng lte $settings.maleNPCVaginaChance + ($settings.maleNPCHermChance || 0)>>
+ 				<<set $NPCList[_n].penis to "clothed">>
+ 				<<set $NPCList[_n].vagina to "clothed">>
+ 				<<set $NPCList[_n].gender to "h">>
+-			<<elseif $rng lte $settings.maleNPCVaginaChance>>
+-				<<set $NPCList[_n].vagina to "clothed">>
+-				<<set $NPCList[_n].gender to "f">>
+ 			<<else>>
+ 				<<set $NPCList[_n].penis to "clothed">>
+ 				<<set $NPCList[_n].gender to "m">>
+ 			<</if>>
+ 		<<elseif $NPCList[_n].pronoun is "f">>
+-			<<if $rng lte $settings.femaleNPCPenisChance and $debugEnableHerms is 1>>
++			<<if $rng lte $settings.femaleNPCPenisChance>>
++				<<set $NPCList[_n].penis to "clothed">>
++				<<set $NPCList[_n].gender to "m">>
++			<<elseif $rng lte $settings.femaleNPCPenisChance + ($settings.femaleNPCHermChance || 0)>>
+ 				<<set $NPCList[_n].vagina to "clothed">>
+ 				<<set $NPCList[_n].penis to "clothed">>
+ 				<<set $NPCList[_n].gender to "h">>
+-			<<elseif $rng lte $settings.femaleNPCPenisChance>>
+-				<<set $NPCList[_n].penis to "clothed">>
+-				<<set $NPCList[_n].gender to "m">>
+ 			<<else>>
+ 				<<set $NPCList[_n].vagina to "clothed">>
+ 				<<set $NPCList[_n].gender to "f">>
+diff --git a/game/base-system/disable.twee b/game/base-system/disable.twee
+--- a/game/base-system/disable.twee
++++ b/game/base-system/disable.twee
+@@ -14,7 +14,7 @@
+ 		<<set $penisuse to 0>><<set $penisstate to 0>>
+ 		<<if $NPCList[$penistarget].vagina is "frot">>
+ 			<<set $NPCList[$penistarget].vagina to 0>>
+-			<<set $NPCList[$penistarget].location.genitals to 0>>
++			<<run npcReleaseGenitalLocation($NPCList[$penistarget])>>
+ 		<</if>>
+ 	<</if>>
+ 
+@@ -23,11 +23,11 @@
+ 		<<set $penisstate to 0>>
+ 		<<if $NPCList[$penistarget].vagina is "otheranusfrot">>
+ 			<<set $NPCList[$penistarget].vagina to 0>>
+-			<<set $NPCList[$penistarget].location.genitals to 0>>
++			<<run npcReleaseGenitalLocation($NPCList[$penistarget])>>
+ 		<</if>>
+ 		<<if $NPCList[$penistarget].penis is "otheranusfrot">>
+ 			<<set $NPCList[$penistarget].penis to 0>>
+-			<<set $NPCList[$penistarget].location.genitals to 0>>
++			<<run npcReleaseGenitalLocation($NPCList[$penistarget])>>
+ 		<</if>>
+ 	<</if>>
+ 
+@@ -39,7 +39,7 @@
+ 		<<set $bottomuse to 0>><<set $anusstate to 0>><<set $anususe to 0>>
+ 		<<if $NPCList[$anustarget].penis is "cheeks">>
+ 			<<set $NPCList[$anustarget].penis to 0>>
+-			<<set $NPCList[$anustarget].location.genitals to 0>>
++			<<run npcReleaseGenitalLocation($NPCList[$anustarget])>>
+ 		<</if>>
+ 	<</if>>
+ 
+@@ -62,7 +62,7 @@
+ 		<<set $thighuse to 0>>
+ 		<<if $NPCList[$thightarget].penis is "thighs">>
+ 			<<set $NPCList[$thightarget].penis to 0>>
+-			<<set $NPCList[$thightarget].location.genitals to 0>>
++			<<run npcReleaseGenitalLocation($NPCList[$thightarget])>>
+ 		<</if>>
+ 	<</if>>
+ 
+@@ -85,7 +85,7 @@
+ 		<<set $chestuse to 0>>
+ 		<<if $NPCList[$chesttarget].penis is "chest">>
+ 			<<set $NPCList[$chesttarget].penis to 0>>
+-			<<set $NPCList[$chesttarget].location.genitals to 0>>
++			<<run npcReleaseGenitalLocation($NPCList[$chesttarget])>>
+ 		<</if>>
+ 	<</if>>
+ 
+diff --git a/game/base-system/named-npcs.twee b/game/base-system/named-npcs.twee
+--- a/game/base-system/named-npcs.twee
++++ b/game/base-system/named-npcs.twee
+@@ -260,17 +260,22 @@ Zohar
+ 			<<set $NPCName[_i].gender to "f">>
+ 		<</if>>
+ 	<<elseif !$NPCName[_i].gender or $NPCName[_i].gender is "none" or _args[1] is "genders">>
++		<<set _hermRoll to random(0, 99)>>
+ 		<<if $NPCName[_i].pronoun is "m">>
+-			<<if random(0, 99) gte $settings.maleNPCVaginaChance>>
+-				<<set $NPCName[_i].gender to "m">>
+-			<<else>>
++			<<if _hermRoll lt $settings.maleNPCVaginaChance>>
+ 				<<set $NPCName[_i].gender to "f">>
++			<<elseif _hermRoll lt $settings.maleNPCVaginaChance + ($settings.maleNPCHermChance || 0)>>
++				<<set $NPCName[_i].gender to "h">>
++			<<else>>
++				<<set $NPCName[_i].gender to "m">>
+ 			<</if>>
+ 		<<elseif $NPCName[_i].pronoun is "f">>
+-			<<if random(0, 99) gte $settings.femaleNPCPenisChance>>
+-				<<set $NPCName[_i].gender to "f">>
+-			<<else>>
++			<<if _hermRoll lt $settings.femaleNPCPenisChance>>
+ 				<<set $NPCName[_i].gender to "m">>
++			<<elseif _hermRoll lt $settings.femaleNPCPenisChance + ($settings.femaleNPCHermChance || 0)>>
++				<<set $NPCName[_i].gender to "h">>
++			<<else>>
++				<<set $NPCName[_i].gender to "f">>
+ 			<</if>>
+ 		<</if>>
+ 	<</if>>
+diff --git a/game/base-system/persistent-npcs.twee b/game/base-system/persistent-npcs.twee
+--- a/game/base-system/persistent-npcs.twee
++++ b/game/base-system/persistent-npcs.twee
+@@ -104,17 +104,22 @@
+ 			<</if>>
+ 			<!-- Set Gender -->
+ 			<<if $per_npc[$_i].gender is "none" or _args[0] is "genders">>
++				<<set _hermRoll to random(0, 99)>>
+ 				<<if $per_npc[$_i].pronoun is "m">>
+-					<<if random(0, 99) gte $settings.maleNPCVaginaChance>>
+-						<<set $per_npc[$_i].gender to "m">>
+-					<<else>>
++					<<if _hermRoll lt $settings.maleNPCVaginaChance>>
+ 						<<set $per_npc[$_i].gender to "f">>
++					<<elseif _hermRoll lt $settings.maleNPCVaginaChance + ($settings.maleNPCHermChance || 0)>>
++						<<set $per_npc[$_i].gender to "h">>
++					<<else>>
++						<<set $per_npc[$_i].gender to "m">>
+ 					<</if>>
+ 				<<elseif $per_npc[$_i].pronoun is "f">>
+-					<<if random(0, 99) gte $settings.femaleNPCPenisChance>>
+-						<<set $per_npc[$_i].gender to "f">>
+-					<<else>>
++					<<if _hermRoll lt $settings.femaleNPCPenisChance>>
+ 						<<set $per_npc[$_i].gender to "m">>
++					<<elseif _hermRoll lt $settings.femaleNPCPenisChance + ($settings.femaleNPCHermChance || 0)>>
++						<<set $per_npc[$_i].gender to "h">>
++					<<else>>
++						<<set $per_npc[$_i].gender to "f">>
+ 					<</if>>
+ 				<</if>>
+ 			<</if>>
+diff --git a/game/base-system/settings.twee b/game/base-system/settings.twee
+--- a/game/base-system/settings.twee
++++ b/game/base-system/settings.twee
+@@ -1573,10 +1573,22 @@
+ 				<span class="gold">자지가 있는 여성의 비율:</span>
+ 				<<numberslider "$settings.femaleNPCPenisChance" $settings.femaleNPCPenisChance 0 100 1>>
+ 			</div>
++			<div class="settingsToggleItem numberslider-inline">
++				<span class="gold">자지와 보지가 모두 있는 여성의 비율:
++				<mouse class="tooltip linkBlue">(?)<span>"자지가 있는 여성의 비율"이 먼저 적용되고, 이 값은 남는 범위 안에서만 적용됩니다. 두 값의 합이 100을 넘으면 이 값이 잘립니다. 새로 생성되는 NPC부터 적용됩니다.</span></mouse>
++				</span>
++				<<numberslider "$settings.femaleNPCHermChance" `$settings.femaleNPCHermChance || 0` 0 100 1>>
++			</div>
+ 			<div class="settingsToggleItem numberslider-inline">
+ 				<span class="gold">보지가 있는 남성의 비율:</span>
+ 				<<numberslider "$settings.maleNPCVaginaChance" $settings.maleNPCVaginaChance 0 100 1>>
+ 			</div>
++			<div class="settingsToggleItem numberslider-inline">
++				<span class="gold">자지와 보지가 모두 있는 남성의 비율:
++				<mouse class="tooltip linkBlue">(?)<span>"보지가 있는 남성의 비율"이 먼저 적용되고, 이 값은 남는 범위 안에서만 적용됩니다. 두 값의 합이 100을 넘으면 이 값이 잘립니다. 새로 생성되는 NPC부터 적용됩니다.</span></mouse>
++				</span>
++				<<numberslider "$settings.maleNPCHermChance" `$settings.maleNPCHermChance || 0` 0 100 1>>
++			</div>
+ 			<div class="settingsToggleItemWide numberslider-inline">
+ 				<span class="gold">페니스 밴드를 한 여성의 비율:</span>
+ 				<<numberslider "$settings.straponChance" $settings.straponChance 0 100 1>>
+@@ -2933,7 +2945,7 @@
+ 			<span data-target="npcname-pregnancy" data-disabledif="getActivePregnancies(V.NPCName[T.npcId].nam).length">
+ 				<label><<radiovar "$NPCName[_npcId].gender" "f">><<nnpcGenderSetByHand _npcId>><</radiovar>> 보지</label> |
+ 				<label><<radiovar "$NPCName[_npcId].gender" "m">><<nnpcGenderSetByHand _npcId>><</radiovar>> 자지</label>
+-				<<if $debug>>| <label><<radiovar "$NPCName[_npcId].gender" "h">><<nnpcGenderSetByHand _npcId>><</radiovar>> 양성</label><</if>>
++				| <label><<radiovar "$NPCName[_npcId].gender" "h">><<nnpcGenderSetByHand _npcId>><</radiovar>> 양성</label>
+ 			</span>
+ 		</div>
+ 		<div class="settingsToggleItem">

@@ -104,6 +104,7 @@
 - (2026-12-16) [도구] 개조를 번역에서 떼어 내기 위한 0단계. `tools/features.py`(list/check/plan/edit/capture/rebase)와 `features/variants.json`을 추가하고 `build.sh`가 변형별 개조 목록을 여기서 읽게 함. 개조에 `game.patch`가 있으면 game/ 사본에 적용해 빌드한다. 아직 패치로 옮긴 개조는 없어 빌드 결과는 이전과 바이트 단위로 같다(BUILD_FORCE_STAGE=1 로도 확인).
 - (2026-12-16) [구조] 개조 분리 1단계. 원본 버그 수정을 `features/fixes/`로 옮김(지금은 쇼핑센터 기절 장면 결박 1건). game/의 해당 4줄은 원본대로 되돌리고 `game.patch`가 빌드 때 넣는다. herm·herm-remote 변형에만 들어가고 base·remote에는 안 들어간다. 빌드 결과는 옮기기 전과 바이트 단위로 같다.
 - (2026-12-16) [빌드] 하나만 빌드할 때 결과 파일 이름을 `dist/DoL-KR.html`로 고정(사용자 결정: 개조를 더할 때마다 이름이 바뀌면 불편). 여러 변형을 한꺼번에 빌드할 때만 `DoL-KR <버전> <변형>.html`. 기본 변형은 variants.json의 `"default": true`. 검증 명령의 경로도 `dist/DoL-KR.html`로 바뀐다.
+- (2026-12-16) [구조] 개조 분리 2단계. 양성 NPC 개조를 `features/futa/game.patch`로 옮김(17개 파일: 설정·저장, NPC 생성, 전투의 성기 위치 슬롯 처리). game/에는 양성 NPC 코드가 없다. 이름은 herm → futa(폴더·변형). 세이브에 들어가는 설정 키 `maleNPCHermChance`/`femaleNPCHermChance`와 화면 문구는 그대로. `setup.features.herm` 스위치와 `features/herm-ui/`는 없앰(패치가 들어간 빌드에서는 늘 켜진 것이라 조건을 걷어냄). 변형은 base / remote / full / full-remote(기본). 옮기기만 한 시점의 빌드는 이전과 바이트 단위로 같았고, 정리 뒤 달라진 것은 걷어낸 조건문뿐.
 
 ## 묶음
 
