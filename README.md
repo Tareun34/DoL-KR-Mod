@@ -15,6 +15,8 @@
 | `DoL-KR 0.5.13.8 herm.html` | Herm NPC | 로컬 저장 + Herm 설정 |
 | `DoL-KR 0.5.13.8 herm-remote.html` | 둘 다 | 서버 운영자의 기본 선택 |
 
+하나만 빌드하면 파일 이름은 늘 `DoL-KR.html`입니다(개조를 더하거나 버전이 올라도 접속 주소가 바뀌지 않게). 위 이름은 `./build.sh all`처럼 여럿을 한꺼번에 빌드할 때만 붙습니다.
+
 원본 빌드에도 Herm 코드는 들어 있지만 설정 화면에 보이지 않고, 불러온 세이브에 Herm 비율이 있어도 0으로 되돌립니다.
 `remote` 변형은 세이브 서버에서 열어야 동작합니다(파일을 직접 열면 저장이 실패합니다).
 
@@ -24,16 +26,17 @@
 
 - 번역 작업 기록은 [`translation/LOG.md`](translation/LOG.md)(묶음별 결과·용어 결정·코드 측 보정), 자리별 기록은 `translation/pending/`, 요약은 [`translation/STATUS.md`](translation/STATUS.md)에 있습니다. 완료 판정은 문자열 일치에 기대는 근사치입니다.
 - 번역은 검수 없이 들어갔습니다. 플레이 중 어색한 문장이나 영어로 남은 자리를 발견하면 파일과 문장을 알려 주세요. 개발자 주석·패시지 이름·코드 값은 의도적으로 영어입니다.
-- 로컬 세이브 서버의 `dist/`에는 `herm-remote` 변형 하나만 둡니다. 다른 변형은 `./build.sh all`로 만듭니다. 옛 0.5.12.13 빌드는 보관하지 않습니다(필요하면 영문 병합 전 커밋 `28e20b96`를 체크아웃해 다시 빌드). 영문이 이미지 19개의 경로를 바꿨고 `img/`는 하나뿐이라 옛 빌드는 홍조·스토킹 아이콘 등 일부 이미지가 깨지고, 0.5.13.8에서 저장한 세이브는 0.5.12.13에서 열리지 않을 수 있습니다.
+- 로컬 세이브 서버의 `dist/`에는 `herm-remote` 변형 하나만 `DoL-KR.html`로 둡니다. 다른 변형은 `./build.sh all`로 만듭니다. 옛 0.5.12.13 빌드는 보관하지 않습니다(필요하면 영문 병합 전 커밋 `28e20b96`를 체크아웃해 다시 빌드). 영문이 이미지 19개의 경로를 바꿨고 `img/`는 하나뿐이라 옛 빌드는 홍조·스토킹 아이콘 등 일부 이미지가 깨지고, 0.5.13.8에서 저장한 세이브는 0.5.12.13에서 열리지 않을 수 있습니다.
 - 빌드 검증 기준: 원본 변형과 영문 0.5.13.8 빌드의 패시지 이름 집합이 같습니다(허용 목록 없음, 16,455개). Herm 변형과 원본 변형은 패시지 차이가 없고 스크립트 차이는 `features/herm-ui/features.js` 3줄뿐입니다. 원본과 원격 변형은 `idb` 모듈 교체분만 다릅니다.
 
 ## 빌드
 
 ```bash
-./build.sh                         # 로컬 배포용 herm-remote 하나만 dist/ 에 생성 (기본, 버전은 version 파일)
-./build.sh all                     # 네 변형 전부
-./build.sh base remote             # 지정한 변형만 (base = 원본)
-FORCE_VERSION=test ./build.sh      # 파일명의 버전 문자열만 바꿀 때
+./build.sh                         # 기본 변형(herm-remote) 하나를 dist/DoL-KR.html 로 생성
+./build.sh base                    # 지정한 변형 하나를 dist/DoL-KR.html 로 생성 (base = 원본)
+./build.sh all                     # 모든 변형을 "DoL-KR <버전> <변형>.html" 로 생성
+./build.sh base remote             # 지정한 여러 변형을 같은 이름 규칙으로 생성
+FORCE_VERSION=test ./build.sh all  # 파일명의 버전 문자열만 바꿀 때
 ```
 
 tweego는 `devTools/tweego/`에 번들된 바이너리를 씁니다(Linux x64/x86, macOS Intel/Apple Silicon, Windows x64/x86). PATH에 `tweego`가 있으면 그것을 우선 씁니다. 빌드하는 변형은 `dist/.build/`에 먼저 만들어지고 전부 성공했을 때만 `dist/`로 한꺼번에 교체되므로, 하나라도 실패하면 0이 아닌 코드로 끝나고 기존 `dist/` 파일은 그대로 남습니다.

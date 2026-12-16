@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# DoL-KR-Mod: 변형(원본 / remote / herm / herm-remote)을 dist/ 에 빌드한다.
-# 사용: ./build.sh                 로컬 배포용 herm-remote 하나만 (기본)
-#       ./build.sh all             네 변형 전부 (배포본 묶을 때)
-#       ./build.sh base remote     지정한 변형만 (base = 원본)
-#       버전은 version 파일, FORCE_VERSION 으로 덮어쓰기
+# DoL-KR-Mod: 변형을 dist/ 에 빌드한다.
+# 사용: ./build.sh                 기본 변형 하나 -> dist/DoL-KR.html
+#       ./build.sh base            지정한 변형 하나 -> dist/DoL-KR.html
+#       ./build.sh all             모든 변형 -> dist/DoL-KR <버전> <변형>.html (배포본 묶을 때)
+#       ./build.sh base remote     지정한 여러 변형 -> 위와 같은 이름
+# 하나만 빌드하면 결과 파일 이름이 늘 DoL-KR.html 이다(개조를 더하거나 버전이 올라도 주소가 안 바뀌게).
+# 여럿을 한꺼번에 빌드할 때만 이름에 버전과 변형이 들어간다. 버전은 version 파일, FORCE_VERSION 으로 덮어쓰기.
 # 변형은 features/variants.json 에 있다(접미사, 스토리 포맷, 넣을 개조 목록).
 # game/ 은 번역만 담고, 개조는 features/<이름>/ 에 있다(tools/features.py 참고).
 # 개조에 패치가 있으면 game/ 사본에 적용한 뒤 그 사본으로 빌드한다.
@@ -56,7 +58,8 @@ build_variant() {
 	spec="$(python3 tools/features.py variant "$variant")" || exit 2
 	# 개조가 없으면 셋째 줄이 비어 $(...) 가 잘라내므로, 마지막 read 는 실패해도 넘어간다.
 	{ IFS= read -r suffix; IFS= read -r format; IFS= read -r feats || true; } <<<"$spec"
-	local name="DoL-KR ${VER}${suffix:+ $suffix}.html"
+	local name="DoL-KR.html"
+	if [ "$MANY" = 1 ]; then name="DoL-KR ${VER}${suffix:+ $suffix}.html"; fi
 	if [ "${BUILD_BREAK:-}" = "${suffix:-base}" ]; then format="nope"; fi
 	# plan 첫 줄: tweego 를 돌릴 디렉터리(. 이면 저장소), 나머지 줄: 소스 경로
 	local plan workdir
@@ -77,8 +80,10 @@ build_variant() {
 }
 
 VARIANTS=("$@")
-if [ "${#VARIANTS[@]}" -eq 0 ]; then VARIANTS=(herm-remote); fi
+if [ "${#VARIANTS[@]}" -eq 0 ]; then VARIANTS=("$(python3 tools/features.py default-variant)"); fi
 if [ "${VARIANTS[0]}" = "all" ]; then read -r -a VARIANTS <<<"$(python3 tools/features.py variants)"; fi
+MANY=0
+if [ "${#VARIANTS[@]}" -gt 1 ]; then MANY=1; fi
 for v in "${VARIANTS[@]}"; do build_variant "$v"; done
 
 # 전부 성공: 한꺼번에 교체

@@ -83,6 +83,14 @@ def load_variants(root):
         return json.load(fh)
 
 
+def default_variant(root):
+    """The variant a bare ./build.sh makes: the one marked "default": true."""
+    marked = [name for name, spec in load_variants(root).items() if spec.get("default")]
+    if len(marked) != 1:
+        raise FeatureError("features/variants.json must mark exactly one variant as default (found %d)" % len(marked))
+    return marked[0]
+
+
 def resolve(features, names):
     """names plus everything they require, each after what it requires; ties by name."""
     ordered, state = [], {}
@@ -465,6 +473,7 @@ def main(argv=None):
     p_variant = sub.add_parser("variant")
     p_variant.add_argument("name")
     sub.add_parser("variants")
+    sub.add_parser("default-variant")
     sub.add_parser("edit").add_argument("name")
     sub.add_parser("capture").add_argument("name")
     sub.add_parser("rebase").add_argument("names", nargs="*")
@@ -496,6 +505,8 @@ def main(argv=None):
             print(" ".join(spec.get("features", [])))
         elif args.command == "variants":
             print(" ".join(load_variants(root)))
+        elif args.command == "default-variant":
+            print(default_variant(root))
         elif args.command == "edit":
             print(os.path.relpath(edit(root, args.name), root))
         elif args.command == "capture":

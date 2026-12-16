@@ -103,6 +103,7 @@
 - (2026-12-16) 정신병원에서 하퍼가 플레이어에게 반말하던 대사를 존댓말로 통일(병원 진료·최면·투약 장면의 기존 말투 기준). main.twee의 Asylum Intro·Eden Asylum Fail, events.twee의 Button Refuse 2·Sit Kiss Further·Fight Finish·Keycard·평가 응답 10개 패시지(Rape/Exhibit/Beast/Tentacles/Hurt의 Meek·Sub)·Masturbation Obey/Ignore/End. 하퍼가 직원에게 하는 말(기계 고장, 분만 지시, 독방 지시)은 그대로 둠. Asylum Intro 첫 입원 쪽에 따옴표가 하나 더 들어가 대사가 끊기던 것도 원문대로 이음.
 - (2026-12-16) [도구] 개조를 번역에서 떼어 내기 위한 0단계. `tools/features.py`(list/check/plan/edit/capture/rebase)와 `features/variants.json`을 추가하고 `build.sh`가 변형별 개조 목록을 여기서 읽게 함. 개조에 `game.patch`가 있으면 game/ 사본에 적용해 빌드한다. 아직 패치로 옮긴 개조는 없어 빌드 결과는 이전과 바이트 단위로 같다(BUILD_FORCE_STAGE=1 로도 확인).
 - (2026-12-16) [구조] 개조 분리 1단계. 원본 버그 수정을 `features/fixes/`로 옮김(지금은 쇼핑센터 기절 장면 결박 1건). game/의 해당 4줄은 원본대로 되돌리고 `game.patch`가 빌드 때 넣는다. herm·herm-remote 변형에만 들어가고 base·remote에는 안 들어간다. 빌드 결과는 옮기기 전과 바이트 단위로 같다.
+- (2026-12-16) [빌드] 하나만 빌드할 때 결과 파일 이름을 `dist/DoL-KR.html`로 고정(사용자 결정: 개조를 더할 때마다 이름이 바뀌면 불편). 여러 변형을 한꺼번에 빌드할 때만 `DoL-KR <버전> <변형>.html`. 기본 변형은 variants.json의 `"default": true`. 검증 명령의 경로도 `dist/DoL-KR.html`로 바뀐다.
 
 ## 묶음
 

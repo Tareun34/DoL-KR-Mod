@@ -169,6 +169,15 @@ class CheckTests(Fixture):
         self.assertEqual([label for label, _m in features.check(self.root)], ["variant v"])
 
 
+class DefaultVariantTests(Fixture):
+    def test_needs_exactly_one_mark(self):
+        write(self.root, "features/variants.json", json.dumps({"a": {}, "b": {}}))
+        with self.assertRaisesRegex(features.FeatureError, "exactly one"):
+            features.default_variant(self.root)
+        write(self.root, "features/variants.json", json.dumps({"a": {}, "b": {"default": True}}))
+        self.assertEqual(features.default_variant(self.root), "b")
+
+
 class PlanTests(Fixture):
     def test_without_patches_the_game_is_used_in_place(self):
         self.feature("ui", src={"features.js": "setup.x = 1;\n"})
@@ -262,6 +271,9 @@ class RepoTests(unittest.TestCase):
 
     def test_repo_features_apply_exactly(self):
         self.assertEqual(features.check(REPO), [])
+
+    def test_exactly_one_default_variant(self):
+        self.assertIn(features.default_variant(REPO), features.load_variants(REPO))
 
     def test_every_variant_names_known_features(self):
         known = features.load(REPO)
