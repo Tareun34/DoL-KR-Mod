@@ -422,33 +422,33 @@
 		/* Merge action text if resting a combination of arms and feet for better writing flow */
 		<<if $leftaction is "rest" and $rightaction is "rest" and $feetaction is "rest">>
 			<<set $leftaction to 0>><<set $rightaction to 0>><<set $feetaction to 0>><<set $leftactiondefault to "rest">><<set $rightactiondefault to "rest">><<set $feetactiondefault to "rest">>
-			당신은 팔다리를 쉬게 한다.
+			당신은 팔다리에 힘을 뺀다.
 		<</if>>
 
 		<<if $leftaction is "rest" and $rightaction is "rest">>
 			<<set $leftaction to 0>><<set $rightaction to 0>><<set $leftactiondefault to "rest">><<set $rightactiondefault to "rest">>
-			당신은 팔을 쉬게 한다.
+			당신은 팔에 힘을 뺀다.
 		<</if>>
 
 		<<if $leftaction is "rest" and $feetaction is "rest">>
 			<<set $leftaction to 0>><<set $feetaction to 0>><<set $leftactiondefault to "rest">><<set $feetactiondefault to "rest">>
-			당신은 다리와 왼팔을 쉬게 한다.
+			당신은 다리와 왼팔에 힘을 뺀다.
 		<</if>>
 
 		<<if $rightaction is "rest" and $feetaction is "rest">>
 			<<set $rightaction to 0>><<set $feetaction to 0>><<set $rightactiondefault to "rest">><<set $feetactiondefault to "rest">>
-			당신은 다리와 오른팔을 쉬게 한다.
+			당신은 다리와 오른팔에 힘을 뺀다.
 		<</if>>
 
 		/* Back to individual arm actions */
 		<<if $leftaction is "rest">>
 			<<set $leftaction to 0>><<set $leftactiondefault to "rest">>
-			당신은 왼팔을 쉬게 한다.
+			당신은 왼팔에 힘을 뺀다.
 		<</if>>
 
 		<<if $rightaction is "rest">>
 			<<set $rightaction to 0>><<set $rightactiondefault to "rest">>
-			당신은 오른팔을 쉬게 한다.
+			당신은 오른팔에 힘을 뺀다.
 		<</if>>
 
 		<<if $leftaction is "behind" and $rightaction is "behind">>
@@ -1256,7 +1256,7 @@
 		<<if $rightaction is "rightUndressOther" and $leftaction is "leftUndressOther" and $lefttarget is $righttarget and $undressLeftTarget is $undressRightTarget>>
 			<<if $undressLeftTarget is "rest">>
 				<<set $leftaction to 0>><<set $rightaction to 0>><<set $leftactiondefault to "rest">><<set $rightactiondefault to "rest">>
-				당신은 팔을 쉬게 한다.
+				당신은 팔에 힘을 뺀다.
 			<<else>>
 				<<set $rightaction to 0>><<set $leftaction to 0>><<set $rightactiondefault to "rightUndressOther">><<set $leftactiondefault to "leftUndressOther">>
 				<<handskilluse>><<combatpromiscuity2>><<brat 2 $righttarget>>
@@ -1292,7 +1292,7 @@
 		<<if $rightaction is "rightUndressOther">>
 			<<if $undressRightTarget is "rest">>
 				<<set $rightaction to 0>><<set $rightactiondefault to "rest">>
-				당신은 오른팔을 쉬게 한다.
+				당신은 오른팔에 힘을 뺀다.
 			<<else>>
 				<<set $rightaction to 0>><<set $rightactiondefault to "rightUndressOther">><<handskilluse>><<combatpromiscuity2>><<brat 1 $righttarget>>
 				<<set $_npc to $NPCList[$righttarget]>><<set $_clothesTarget to $undressRightTarget>>
@@ -1329,7 +1329,7 @@
 		<<if $leftaction is "leftUndressOther">>
 			<<if $undressLeftTarget is "rest">>
 				<<set $leftaction to 0>><<set $leftactiondefault to "rest">>
-				당신은 왼팔을 쉬게 한다.
+				당신은 왼팔에 힘을 뺀다.
 			<<else>>
 				<<set $leftaction to 0>><<set $leftactiondefault to "leftUndressOther">><<handskilluse>><<combatpromiscuity2>><<brat 1 $lefttarget>>
 				<<set $_npc to $NPCList[$lefttarget]>><<set $_clothesTarget to $undressLeftTarget>>
