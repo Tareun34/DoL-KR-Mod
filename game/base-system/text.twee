@@ -6083,7 +6083,7 @@
 	<<if !$NPCList[$_npcGen]>>
 		<<set _text_output to `<span class="red">오류-npcAnus-${$_npcGen}</span>`>>
 	<<elseif $NPCList[$_npcGen].chastity.anus.includes("shield")>>
-		<<set _text_output to $NPCList[$_npcGen].chastity.anus>>
+		<<set _text_output to window.KR.getChastityKr($NPCList[$_npcGen].chastity.anus)>>
 	<<else>>
 		<<set _text_output to "항문">>
 	<</if>>

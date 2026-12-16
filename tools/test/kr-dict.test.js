@@ -21,7 +21,7 @@ test('getChastityKr translates NPC chastity device names used in combat text', (
   const KR = loadKR();
   assert.equal(KR.getChastityKr('chastity belt'), '정조대');
   assert.equal(KR.getChastityKr('chastity cage'), '정조 케이지');
-  assert.equal(KR.getChastityKr('anal shield'), '애널 실드');
+  assert.equal(KR.getChastityKr('anal shield'), '항문 보호대');
 });
 
 test('getChastityKr leaves empty and unknown values untouched', () => {

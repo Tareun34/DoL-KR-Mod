@@ -1593,7 +1593,7 @@ window.KR.getChastityKr = function(name) {
     switch (name) {
         case "chastity belt": return "정조대";
         case "chastity cage": return "정조 케이지";
-        case "anal shield": return "애널 실드";
+        case "anal shield": return "항문 보호대";
         default: return name;
     }
 };
