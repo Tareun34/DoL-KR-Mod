@@ -106,6 +106,7 @@
 - (2026-12-16) [빌드] 하나만 빌드할 때 결과 파일 이름을 `dist/DoL-KR.html`로 고정(사용자 결정: 개조를 더할 때마다 이름이 바뀌면 불편). 여러 변형을 한꺼번에 빌드할 때만 `DoL-KR <버전> <변형>.html`. 기본 변형은 variants.json의 `"default": true`. 검증 명령의 경로도 `dist/DoL-KR.html`로 바뀐다.
 - (2026-12-16) [구조] 개조 분리 2단계. 양성 NPC 개조를 `features/futa/game.patch`로 옮김(17개 파일: 설정·저장, NPC 생성, 전투의 성기 위치 슬롯 처리). game/에는 양성 NPC 코드가 없다. 이름은 herm → futa(폴더·변형). 세이브에 들어가는 설정 키 `maleNPCHermChance`/`femaleNPCHermChance`와 화면 문구는 그대로. `setup.features.herm` 스위치와 `features/herm-ui/`는 없앰(패치가 들어간 빌드에서는 늘 켜진 것이라 조건을 걷어냄). 변형은 base / remote / full / full-remote(기본). 옮기기만 한 시점의 빌드는 이전과 바이트 단위로 같았고, 정리 뒤 달라진 것은 걷어낸 조건문뿐.
 - (2026-12-16) [구조] 개조 분리 3단계. 전투 벽 자세 개조를 `features/wall/`로 옮김(패치 6개 파일 + `src/wall-side.js`). futa의 `npcReleaseGenitalLocation`도 `features/futa/src/genital-slot.js`로 옮겨 두 개조가 `combat.js`의 같은 자리를 다투지 않게 함. `game/base-combat/combat.js`는 영문 원본과 같다. 빌드 차이는 이 두 함수 묶음이 다른 스크립트 파일로 옮겨 간 것뿐이고 패시지는 0개 변경.
+- (2026-12-16) [구조] 개조 분리 4단계. 원격 저장 빌드의 "세이브를 내보낸 지 오래되었습니다" 경고 숨김(`variables-passageFooter.twee` 2줄)을 `features/remote-save/`로 옮김. remote·full-remote 변형에 들어간다. 빌드 결과는 이전과 바이트 단위로 같다. 이로써 game/에 남은 원본과의 코드 차이는 한글판이 돌아가는 데 필요한 것뿐(kr_js, 한글 키, 날짜 형식 기본값 등).
 
 ## 묶음
 

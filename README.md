@@ -107,7 +107,7 @@ python3 tools/check_translation.py <파일들>              # 번역 전후 구�
 구조:
 
 - `game/` 번역 소스. 개조 코드는 들어 있지 않습니다.
-- `features/<이름>/` 개조. `game.patch`(game/에 대한 패치), `src/`(추가 소스 파일), `feature.json`(설명·의존). 지금은 `fixes`(영문 원본 버그 수정), `futa`(자지와 보지가 모두 있는 NPC), `wall`(전투 벽 자세).
+- `features/<이름>/` 개조. `game.patch`(game/에 대한 패치), `src/`(추가 소스 파일), `feature.json`(설명·의존). 지금은 `fixes`(영문 원본 버그 수정), `futa`(자지와 보지가 모두 있는 NPC), `wall`(전투 벽 자세), `remote-save`(원격 저장 빌드에서 세이브 내보내기 경고 숨김).
 - `features/variants.json` 빌드 변형(접미사, 스토리 포맷, 넣을 개조).
 - `tools/features.py` 개조 목록(`list`), 패치 검사(`check`), 개조 코드 고치기(`edit <이름>` → `.feature-work/<이름>/game/` 수정 → `capture <이름>`), 번역 변경 뒤 패치 다시 맞추기(`rebase`).
 - `devTools/tweego/storyFormats/sugarcube-2-remote/` 원격 저장용 스토리 포맷. `idb` 저장 모듈이 게임 소스가 아니라 SugarCube 번들 안에 있어서, `tools/make_remote_format.py`가 원본 포맷의 `source`에 `tools/remote-idb.js`를 입혀 만듭니다. `remote-idb.js`나 원본 `format.js`를 바꾸면 다시 생성해 커밋합니다.
