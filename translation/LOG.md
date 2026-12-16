@@ -101,6 +101,7 @@
 - (2026-12-16) [코드, 원본과 다름] 쇼핑센터 기절 장면(Molestation Shop)은 지문이 "양손이 밧줄로 묶여 있다"인데 팔을 묶는 처리가 없어 손을 쓸 수 있었음(영문 0.5.13.8도 같음). 시작에 `<<bind>>`를 넣고, 끝나는 네 갈래 중 `<<unbind>>`가 없던 세 곳(분노 높음·중간, 탈출)에 넣음.
 - (2026-12-16) 전투 문장의 pubic mound "불두덩" → "둔덕"(모건 장면 표기와 맞춤), 뒤 문장을 "그러고는 클리토리스를 애태운다."로 이음.
 - (2026-12-16) 정신병원에서 하퍼가 플레이어에게 반말하던 대사를 존댓말로 통일(병원 진료·최면·투약 장면의 기존 말투 기준). main.twee의 Asylum Intro·Eden Asylum Fail, events.twee의 Button Refuse 2·Sit Kiss Further·Fight Finish·Keycard·평가 응답 10개 패시지(Rape/Exhibit/Beast/Tentacles/Hurt의 Meek·Sub)·Masturbation Obey/Ignore/End. 하퍼가 직원에게 하는 말(기계 고장, 분만 지시, 독방 지시)은 그대로 둠. Asylum Intro 첫 입원 쪽에 따옴표가 하나 더 들어가 대사가 끊기던 것도 원문대로 이음.
+- (2026-12-16) [도구] 개조를 번역에서 떼어 내기 위한 0단계. `tools/features.py`(list/check/plan/edit/capture/rebase)와 `features/variants.json`을 추가하고 `build.sh`가 변형별 개조 목록을 여기서 읽게 함. 개조에 `game.patch`가 있으면 game/ 사본에 적용해 빌드한다. 아직 패치로 옮긴 개조는 없어 빌드 결과는 이전과 바이트 단위로 같다(BUILD_FORCE_STAGE=1 로도 확인).
 
 ## 묶음
 
